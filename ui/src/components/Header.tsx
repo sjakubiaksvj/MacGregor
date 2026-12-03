@@ -47,8 +47,8 @@ const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigat
 /** The logo: a white anchor on the Quote Audit gradient tile. */
 export function LogoTile({ size = 30 }: { size?: number }) {
   return (
-    <span className="bg-grad flex shrink-0 items-center justify-center rounded-[9px]" style={{ width: size, height: size }} aria-hidden="true">
-      <IconAnchor width={size * 0.62} height={size * 0.62} className="text-canvas" strokeWidth={2.2} />
+    <span className="flex shrink-0 items-center justify-center rounded-[9px] bg-white" style={{ width: size, height: size }} aria-hidden="true">
+      <IconAnchor width={size * 0.62} height={size * 0.62} className="text-[#0c2338]" strokeWidth={2.2} />
     </span>
   );
 }

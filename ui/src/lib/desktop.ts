@@ -16,24 +16,19 @@ export function getDesktop(): Promise<Desktop | null> {
   return cached;
 }
 
-/** The app icon: a dark anchor on the Quote Audit gradient tile (the same drawing as the favicon and the header). */
+/** The app icon: a navy anchor on a white tile (the same drawing as the favicon and the header). */
 export function drawAppIcon(size = 256): string {
   const c = document.createElement("canvas");
   c.width = c.height = size;
   const g = c.getContext("2d");
   if (!g) return "";
   const k = size / 32;
-  const grad = g.createLinearGradient(0, 0, size, size);
-  grad.addColorStop(0, "#5AA0DC");
-  grad.addColorStop(0.4, "#8FD6C9");
-  grad.addColorStop(0.7, "#F3C38A");
-  grad.addColorStop(1, "#F0784A");
-  g.fillStyle = grad;
+  g.fillStyle = "#FFFFFF";
   g.beginPath();
   g.roundRect(0, 0, size, size, 9 * k);
   g.fill();
   g.scale(k, k);
-  g.strokeStyle = "#07121D";
+  g.strokeStyle = "#0C2338";
   g.lineWidth = 2.3;
   g.lineCap = "round";
   g.lineJoin = "round";

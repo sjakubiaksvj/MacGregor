@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BeliefDrawer } from "@/components/BeliefDrawer";
 import { CommandMenu, type View } from "@/components/CommandMenu";
 import { Header } from "@/components/Header";
+import { Splash } from "@/components/Splash";
 import { F, HYP } from "@/data";
 import { setAppIcon } from "@/lib/desktop";
 import { isFilterCode } from "@/lib/explore";
@@ -95,6 +96,7 @@ export default function App() {
         </div>
       </footer>
 
+      <Splash />
       <BeliefDrawer id={route.open} onClose={closeBelief} onOpen={openBelief} />
       <CommandMenu
         open={searchOpen}

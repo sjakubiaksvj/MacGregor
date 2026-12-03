@@ -39,7 +39,11 @@ def main() -> int:
 
         page.goto(url)
         expect(page.get_by_test_id("belief-H1")).to_be_attached()
-        page.wait_for_timeout(700)
+        page.wait_for_timeout(500)
+        if page.get_by_test_id("splash").count() != 1:
+            problems.append("splash: not shown on load")
+        expect(page.get_by_test_id("splash")).to_have_count(0, timeout=4000)
+        page.wait_for_timeout(300)
         page.screenshot(path=SHOTS / "00-hero.png", full_page=False)
 
         # --- overview: hero counts, 100 quotes, charts, belief panel, try it ------------
@@ -48,8 +52,15 @@ def main() -> int:
         expect(page.get_by_test_id("stat-cannot")).to_contain_text("4")
         page.get_by_test_id("nav-outcomes").click()
         page.wait_for_timeout(900)
-        if page.get_by_test_id("waffle").locator("span").count() != 100:
+        if page.get_by_test_id("waffle").locator(".dot-cell").count() != 100:
             problems.append("waffle: expected 100 dots")
+        box = page.get_by_test_id("waffle").bounding_box()
+        page.mouse.move(box["x"] + box["width"] * 0.45, box["y"] + box["height"] * 0.55)
+        page.wait_for_timeout(400)
+        moved = page.get_by_test_id("waffle").locator(".dot-cell").evaluate_all("els => els.filter(e => e.style.transform).length")
+        if moved < 3:
+            problems.append(f"waffle: dots did not react to the mouse ({moved} moved)")
+        page.screenshot(path=SHOTS / "01a-dots-mouse.png", full_page=False)
         page.get_by_test_id("outcome-2").hover()
         page.wait_for_timeout(300)
         page.screenshot(path=SHOTS / "01-outcomes.png", full_page=False)

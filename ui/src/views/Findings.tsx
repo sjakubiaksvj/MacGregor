@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Area, AreaChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { CardBars, MissingNote } from "@/components/BeliefCard";
 import { IconArrow, ToneIcon } from "@/components/icons";
@@ -30,7 +30,7 @@ function Step({ id, n, title, lede, children }: { id: string; n: number; title: 
   return (
     <section id={id} className="scroll-mt-20 pt-20 sm:pt-24" data-testid={`section-${id}`}>
       <div className="flex items-center gap-3">
-        <span className="bg-grad flex h-7 w-7 items-center justify-center rounded-full text-[13px] font-bold text-canvas">{n}</span>
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[13px] font-bold text-[#0c2338]">{n}</span>
         <span className="text-[13px] font-medium text-ink-3">Step {n} of 4</span>
       </div>
       <h2 className="mt-3 max-w-[24ch] text-[30px] leading-[1.1] font-bold text-navy sm:text-[40px]">{title}</h2>
@@ -122,15 +122,62 @@ const OUTCOME_STYLE = [
 function Hundred() {
   const [hover, setHover] = useState<number | null>(null);
   const cells = S.outcomes.flatMap((o, k) => Array.from({ length: o.per100 }, () => k));
+  const grid = useRef<HTMLDivElement>(null);
+  const dots = useRef<Array<HTMLSpanElement | null>>([]);
+  const frame = useRef(0);
+
+  // The dots lean away from the cursor and swell a little: a ripple that follows the mouse.
+  const move = (e: React.PointerEvent) => {
+    if (reduceMotion() || e.pointerType !== "mouse") return;
+    const x = e.clientX;
+    const y = e.clientY;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      const R = 120;
+      for (const d of dots.current) {
+        if (!d) continue;
+        const b = d.parentElement?.getBoundingClientRect();
+        if (!b) continue;
+        const dx = b.left + b.width / 2 - x;
+        const dy = b.top + b.height / 2 - y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > R) {
+          d.style.transform = "";
+          continue;
+        }
+        const f = (1 - dist / R) ** 2;
+        const push = (14 * f) / Math.max(dist, 1);
+        d.style.transform = `translate(${dx * push}px, ${dy * push}px) scale(${1 + 0.4 * f})`;
+      }
+    });
+  };
+  const leave = () => {
+    cancelAnimationFrame(frame.current);
+    for (const d of dots.current) if (d) d.style.transform = "";
+    setHover(null);
+  };
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
   return (
     <Card className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:items-center">
-      <div className="grid grid-cols-10 gap-2 sm:gap-2.5" role="img" aria-label={S.outcomes.map((o) => `${o.per100} ${o.label}`).join(", ")} data-testid="waffle">
+      <div
+        ref={grid}
+        className="grid grid-cols-10 gap-2 sm:gap-2.5"
+        role="img"
+        aria-label={S.outcomes.map((o) => `${o.per100} ${o.label}`).join(", ")}
+        data-testid="waffle"
+        onPointerMove={move}
+        onPointerLeave={leave}
+      >
         {cells.map((k, i) => (
-          <span
-            key={i}
-            className={cn("waffle-cell aspect-square rounded-full transition-opacity duration-200", OUTCOME_STYLE[k].dot, hover !== null && hover !== k && "opacity-15")}
-            style={{ animationDelay: `${i * 8}ms` }}
-          />
+          <span key={i} className="waffle-cell aspect-square" style={{ animationDelay: `${i * 8}ms` }} onPointerEnter={() => setHover(k)}>
+            <span
+              ref={(el) => {
+                dots.current[i] = el;
+              }}
+              className={cn("dot-cell block h-full w-full rounded-full", OUTCOME_STYLE[k].dot, hover !== null && hover !== k && "opacity-15")}
+            />
+          </span>
         ))}
       </div>
       <ul className="space-y-2.5">
@@ -538,7 +585,7 @@ function FirstActions({ onPlaybook, onOpen }: { onPlaybook: () => void; onOpen: 
         {F.playbook.slice(0, 3).map((l) => (
           <li key={l.rank}>
             <Card className="flex h-full flex-col p-6">
-              <span className="bg-grad flex h-8 w-8 items-center justify-center rounded-full text-[14px] font-bold text-canvas">{l.rank}</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[14px] font-bold text-[#0c2338]">{l.rank}</span>
               <h4 className="mt-4 text-[17px] leading-snug font-bold text-ink">{l.lever}</h4>
               <p className="mt-2 flex-1 text-[14.5px] leading-6 text-ink-2">
                 <RefText text={l.do} onOpen={onOpen} />
@@ -744,7 +791,7 @@ export function Findings({
     <>
       <Hero onPick={pickTone} />
 
-      <Step id="outcomes" n={1} title="Out of every 100 quotes we send…" lede="Before asking why we lose, look at what actually happens to a quote. Hover a row to find its dots.">
+      <Step id="outcomes" n={1} title="Out of every 100 quotes we send…" lede="Before asking why we lose, look at what actually happens to a quote. Move the mouse over the dots, or hover a row to find its dots.">
         <Hundred />
       </Step>
 
