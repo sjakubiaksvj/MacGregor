@@ -2,7 +2,7 @@
 
     python run_pipeline.py              # clean -> statistics -> brief -> UI build -> MacGregor-Quote-Audit.html
     uv run python run_pipeline.py       # same, inside a uv-managed environment
-    python run_pipeline.py --desktop    # also copy the HTML to the Desktop (OneDrive-aware on Windows)
+    python run_pipeline.py --desktop    # also copy the HTML to the Desktop and, on Windows, add a "Quote Audit" app shortcut
     python run_pipeline.py --open       # open the HTML when done
     python run_pipeline.py --test       # run pytest before building the UI
     python run_pipeline.py --refresh-ai # regenerate the Claude caches (needs ANTHROPIC_API_KEY)
@@ -73,6 +73,36 @@ def desktop_dir() -> Path:
         if ctypes.windll.shell32.SHGetFolderPathW(None, CSIDL_DESKTOPDIRECTORY, None, 0, buf) == 0 and buf.value:
             return Path(buf.value)
     return Path.home() / "Desktop"
+
+
+APP_ICON = ROOT / "assets" / "quote-audit-app.ico"
+
+
+def make_app_shortcut(html: Path) -> Path | None:
+    """Windows only: a "Quote Audit" shortcut on the Desktop that opens the report in its own app window
+    (Edge or Chrome with --app) under the white anchor icon. Returns None where that is not possible."""
+    if sys.platform != "win32":
+        return None
+    browsers = [
+        Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")) / "Microsoft/Edge/Application/msedge.exe",
+        Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Microsoft/Edge/Application/msedge.exe",
+        Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Google/Chrome/Application/chrome.exe",
+        Path(os.environ.get("LOCALAPPDATA", "")) / "Google/Chrome/Application/chrome.exe",
+    ]
+    exe = next((b for b in browsers if b.is_file()), None)
+    if exe is None:
+        return None
+    lnk = html.parent / "Quote Audit.lnk"
+    q = lambda x: str(x).replace("'", "''")  # noqa: E731
+    ps = (
+        "$s = (New-Object -ComObject WScript.Shell).CreateShortcut('" + q(lnk) + "'); "
+        "$s.TargetPath = '" + q(exe) + "'; "
+        "$s.Arguments = '--app=\"" + q(html.as_uri()) + "\"'; "
+        "$s.IconLocation = '" + q(APP_ICON) + ",0'; "
+        "$s.Description = 'Quote Audit'; $s.Save()"
+    )
+    r = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", ps], capture_output=True, text=True, encoding="utf-8")
+    return lnk if r.returncode == 0 and lnk.is_file() else None
 
 
 def step(msg: str) -> float:
@@ -186,7 +216,7 @@ def open_file(path: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build the quote win/loss audit report.")
-    ap.add_argument("--desktop", action="store_true", help="also copy the HTML to the Desktop")
+    ap.add_argument("--desktop", action="store_true", help="also copy the HTML to the Desktop (and add a Quote Audit app shortcut on Windows)")
     ap.add_argument("--open", action="store_true", help="open the HTML when done")
     ap.add_argument("--test", action="store_true", help="run pytest before building the UI")
     ap.add_argument("--refresh-ai", action="store_true", help="regenerate Claude caches (needs ANTHROPIC_API_KEY)")
@@ -210,6 +240,9 @@ def main() -> None:
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(target, dest)
         print(f"\nCopied to Desktop: {dest}")
+        lnk = make_app_shortcut(dest)
+        if lnk:
+            print(f"App shortcut: {lnk} (opens the report in its own window)")
     print(f"\nReport: {target}")
     print("Analyst brief: outputs/CORRELATIONS_BRIEF.md · findings: outputs/findings.json")
     print(f"Total {time.perf_counter() - t0:.1f}s")

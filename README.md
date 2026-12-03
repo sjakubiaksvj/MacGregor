@@ -7,6 +7,10 @@ says which hold up, which show a real gap with the wrong explanation, and which 
 (no server, no network, fonts and data inlined) in any current browser on Windows and macOS. It is aimed at a regional sales manager reading
 alone. Analysts get the long form in [`outputs/CORRELATIONS_BRIEF.md`](outputs/CORRELATIONS_BRIEF.md).
 
+**Best way to open it: as the Quote Audit app.** On Windows run `python run_pipeline.py --desktop` once: it puts the report on
+the Desktop together with a **Quote Audit** shortcut (white anchor icon) that opens it in its own app window, with a short
+opening animation and no browser bars. Double-clicking the HTML gives the same page in a browser tab.
+
 The same page is also published as a private Claude artifact called **Quote Audit** (anchor logo), which claude.ai can share or
 install as a desktop app. It is the same build; links inside it use plain hashes (`#explore`, `#playbook`, `#findings-H5`) so they
 work there too.
@@ -97,7 +101,7 @@ rebuild takes about 20–30 seconds after the first `npm ci`.
 | Flag | What it does |
 |---|---|
 | `--open` | Open the report when done. |
-| `--desktop` | Also copy the HTML to the Desktop. On Windows the Desktop comes from `SHGetFolderPathW`, so OneDrive redirection works. A “Quote Audit” shortcut that opens it in its own window (Edge `--app`, icon `assets/quote-audit.ico`) can be made by hand; inside Claude the artifact offers *Add to desktop*. |
+| `--desktop` | Also copy the HTML to the Desktop. On Windows the Desktop comes from `SHGetFolderPathW`, so OneDrive redirection works. On Windows it also adds a **“Quote Audit” app shortcut** that opens the report in its own window (Edge or Chrome `--app`, icon `assets/quote-audit-app.ico`). Inside Claude the artifact offers *Add to desktop*. |
 | `--test` | Run pytest before the UI build. |
 | `--skip-ui` | Statistics only. Keeps the existing HTML, so Node is not needed. |
 | `--refresh-ai` | Regenerate the Claude caches through the API. Needs `ANTHROPIC_API_KEY`. Without the key it says so and keeps the committed caches. |

@@ -67,11 +67,7 @@ function Hero({ onPick }: { onPick: (tone: Tone) => void }) {
   ];
   return (
     <section className="hero-glow relative pt-14 pb-6 sm:pt-20">
-      <p className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-card/60 px-3.5 py-1.5 text-[12.5px] text-ink-2">
-        <span className="bg-grad h-1.5 w-1.5 rounded-full" aria-hidden="true" />
-        Dummy data · quotes Jan 2023 – Oct 2026
-      </p>
-      <h1 className="mt-6 max-w-[16ch] text-[44px] leading-[1.02] font-extrabold text-navy sm:text-[72px]">
+      <h1 className="max-w-[16ch] text-[44px] leading-[1.02] font-extrabold text-navy sm:text-[72px]">
         Why do we <span className="text-grad">win or lose</span> quotes?
       </h1>
       <p className="mt-6 max-w-[56ch] text-[17px] leading-7 text-ink-2 sm:text-[18px]">

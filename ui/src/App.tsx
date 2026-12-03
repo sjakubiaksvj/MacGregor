@@ -3,7 +3,7 @@ import { BeliefDrawer } from "@/components/BeliefDrawer";
 import { CommandMenu, type View } from "@/components/CommandMenu";
 import { Header } from "@/components/Header";
 import { Splash } from "@/components/Splash";
-import { F, HYP } from "@/data";
+import { HYP } from "@/data";
 import { setAppIcon } from "@/lib/desktop";
 import { isFilterCode } from "@/lib/explore";
 import { DataTrust } from "@/views/DataTrust";
@@ -87,14 +87,7 @@ export default function App() {
           {route.view === "data" && <DataTrust />}
         </div>
       </main>
-      <footer className="mt-24 border-t border-line">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-2 px-5 py-6 text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <span>
-            {F.meta.data_note} Generated {F.meta.generated_at}.
-          </span>
-          <span className="font-mono">facts {F.meta.facts_hash}</span>
-        </div>
-      </footer>
+      <div className="h-24" aria-hidden="true" />
 
       <Splash />
       <BeliefDrawer id={route.open} onClose={closeBelief} onOpen={openBelief} />
