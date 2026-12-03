@@ -57,8 +57,7 @@ with one message each: what really moves the win rate (each belief's gap, at fir
 to answer, why lost quotes are lost, win rate by office and by quarter. **Step 3** goes belief by belief: the belief in sales'
 words, the verdict, the numbers, why we say so, what to keep in mind and what to do, with the full analysis one click away.
 **Step 4** lets a manager pick a kind of quote (speed, lines, customer tier, product line) and see how past quotes like it
-ended: a simple win rate with n, never a forecast. *Can I trust this?* closes with what was fixed, what the data cannot say
-and how AI was used. The chart data is `findings.json` → `story` (descriptive counts, outside the facts hash). Chart colours
+ended: a simple win rate with n, never a forecast. *Can I trust this?* closes with what was fixed and what the data cannot say. The chart data is `findings.json` → `story` (descriptive counts, outside the facts hash). Chart colours
 were checked for colour-blind separation on the dark card.
 
 The **Explore** tab is an interactive dashboard in the spirit of Power BI, built for managers who want their own slice. Every
