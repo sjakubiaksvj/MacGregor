@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 // shadcn/ui Badge, re-tuned for verdict and severity chips. Colour always ships with a label and an icon.
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-0.5 text-xs font-semibold leading-5 whitespace-nowrap",
+  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold leading-5 whitespace-nowrap",
   {
     variants: {
       tone: {

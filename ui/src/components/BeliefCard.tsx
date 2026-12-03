@@ -22,7 +22,7 @@ function Bar({ row, max, strong, unit }: { row: CardRow; max: number; strong: bo
       </span>
       <div className="col-span-2 mt-1.5 h-2 bg-wash" aria-hidden="true">
         <div
-          className={cn("h-full rounded-r-[2px]", strong ? "bg-steel-chart" : "bg-[#9db4cc]")}
+          className={cn("h-full rounded-r-md", strong ? "bg-steel-chart" : "bg-[#35597c]")}
           style={{ width: `${Math.max(0, Math.min(1, v / max)) * 100}%` }}
         />
       </div>
@@ -59,7 +59,7 @@ export function CardBars({ h, className }: { h: Hypothesis; className?: string }
 
 export function MissingNote({ text }: { text: string }) {
   return (
-    <div className="rounded-[3px] border border-dashed border-line-strong bg-canvas px-4 py-3">
+    <div className="rounded-xl border border-dashed border-line-strong bg-canvas px-4 py-3">
       <p className="text-[13px] text-ink-3">Missing from the data</p>
       <p className="mt-0.5 text-[14px] leading-snug text-ink-2">{text}</p>
     </div>
@@ -84,12 +84,11 @@ export function BeliefCard({ h, onOpen }: { h: Hypothesis; onOpen: (id: string) 
 
         <p className="mt-4 text-[14.5px] leading-relaxed text-ink">{h.headline}</p>
       </div>
-      <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-2.5">
-        <span className="min-w-0 truncate text-xs text-ink-3">{h.business_title}</span>
+      <div className="flex items-center justify-end gap-3 border-t border-line px-5 py-2.5">
         <button
           type="button"
           onClick={() => onOpen(h.id)}
-          aria-label={`Open analysis: ${h.business_title}`}
+          aria-label={`Open analysis: ${h.card.short}`}
           className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 text-[13.5px] font-medium text-steel hover:underline"
         >
           See why <IconArrow />

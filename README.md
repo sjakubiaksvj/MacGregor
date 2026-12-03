@@ -46,12 +46,16 @@ These are patterns in past quotes, not proof that changing one thing changes the
 | H15 | Long delivery times lose quotes | Cannot test | **Cannot test** | The export has no quoted lead time. The proxies are reported but do not decide the question. |
 | H16 | Many "lost" quotes are abandoned projects | Looks true | **Partly confirmed** | 1,411 quotes ended with no decision and are not counted as losses; 49.6% of Closed Lost have no reason, so the rest cannot be judged. |
 
-The page opens on one screen a manager can read in a minute: the win rate, all 16 beliefs as tiles sorted into *true*,
-*real gap, other cause* and *can't tell yet*, and the three actions to start with. Each belief is a card with the belief as a
-plain question, at most two small comparisons and one sentence. "See why" opens the full story: what to do first, then the
-numbers both ways ("at first sight" as a pivot table shows them, and "comparing like with like"), what the data cannot say,
-and, folded away, the office breakdown and every statistic for analysts. H5, H8 and H13 are the beliefs where the two views
-disagree.
+The page is one dark "Quote Audit night" overview in four plain steps, coloured with the logo's gradient (sea blue → foam →
+sand → cargo orange). The hero counts the verdicts (8 hold up, 1 partly, 3 have another cause, 4 can't tell). **Step 1** shows
+what happens to 100 quotes (36 won, 27 lost with a reason, 27 lost with no reason, 10 never decided). **Step 2** has five charts
+with one message each: what really moves the win rate (each belief's gap, at first sight or like for like), win rate by days
+to answer, why lost quotes are lost, win rate by office and by quarter. **Step 3** goes belief by belief: the belief in sales'
+words, the verdict, the numbers, why we say so, what to keep in mind and what to do, with the full analysis one click away.
+**Step 4** lets a manager pick a kind of quote (speed, lines, customer tier, product line) and see how past quotes like it
+ended: a simple win rate with n, never a forecast. *Can I trust this?* closes with what was fixed, what the data cannot say
+and how AI was used. The chart data is `findings.json` → `story` (descriptive counts, outside the facts hash). Chart colours
+were checked for colour-blind separation on the dark card.
 
 The **Explore** tab is an interactive dashboard in the spirit of Power BI, built for managers who want their own slice. Every
 chart is also a filter: click a bar, a heat-map cell or an account and every other chart, the KPI tiles and the account table
@@ -93,7 +97,7 @@ rebuild takes about 20–30 seconds after the first `npm ci`.
 | Flag | What it does |
 |---|---|
 | `--open` | Open the report when done. |
-| `--desktop` | Also copy the HTML to the Desktop. On Windows the Desktop comes from `SHGetFolderPathW`, so OneDrive redirection works. |
+| `--desktop` | Also copy the HTML to the Desktop. On Windows the Desktop comes from `SHGetFolderPathW`, so OneDrive redirection works. A “Quote Audit” shortcut that opens it in its own window (Edge `--app`, icon `assets/quote-audit.ico`) can be made by hand; inside Claude the artifact offers *Add to desktop*. |
 | `--test` | Run pytest before the UI build. |
 | `--skip-ui` | Statistics only. Keeps the existing HTML, so Node is not needed. |
 | `--refresh-ai` | Regenerate the Claude caches through the API. Needs `ANTHROPIC_API_KEY`. Without the key it says so and keeps the committed caches. |
@@ -109,7 +113,8 @@ python qa/browser_qa.py                   # headless Chromium over file://, scre
 `qa/browser_qa.py` fails on any of these:
 
 - a console error or page error, or any network request;
-- H5, H8 and H13 not sorted under *real gap, other cause*, or a group with the wrong number of cards;
+- the overview: wrong verdict counts, a waffle without 100 dots, H5, H8 and H13 not shown as “no real gap” like for like, an
+  empty chart, the belief panel not switching, or *Try it* not showing a fast short quote beating a slow long one;
 - the analysis drawer not opening with its charts;
 - Ctrl+K search not finding a belief by its `H` number;
 - hash deep links not working;

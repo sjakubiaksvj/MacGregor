@@ -10,15 +10,15 @@ export const Switch = React.forwardRef<
   <SwitchPrimitive.Root
     ref={ref}
     className={cn(
-      "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-[3px] border border-navy/20 p-[2px] transition-colors duration-200",
-      "data-[state=checked]:bg-navy data-[state=unchecked]:bg-[#9aa6b2]",
+      "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-line-strong p-[2px] transition-colors duration-200",
+      "data-[state=checked]:bg-navy data-[state=unchecked]:bg-line-strong",
       className,
     )}
     {...props}
   >
     <SwitchPrimitive.Thumb
       className={cn(
-        "pointer-events-none block h-[18px] w-[18px] rounded-[2px] bg-white transition-transform duration-200",
+        "pointer-events-none block h-[18px] w-[18px] rounded-full bg-canvas transition-transform duration-200",
         "data-[state=checked]:translate-x-[20px] data-[state=unchecked]:translate-x-0",
       )}
     />

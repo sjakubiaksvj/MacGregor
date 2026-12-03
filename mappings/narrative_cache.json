@@ -1,7 +1,7 @@
 {
   "version": "2026-12-03",
   "generated_by": "claude-opus-5-5, drafted in-session in Claude Code from outputs/narrative_facts.json (no API key on the build machine; `python run_pipeline.py --refresh-ai` regenerates it through the Anthropic API)",
-  "facts_hash": "1683add8b1c45c8f",
+  "facts_hash": "d752d32f852df104",
   "executive_summary": "Across 13,262 decided quotes we win 40.2% of quotes (33.8% counted per part line). Of the 16 beliefs, 8 are confirmed, 1 partly confirmed, 3 show a real gap with the wrong explanation (H5, H8, H13) and 4 cannot be tested with this export (H7, H10, H14, H15). The clearest patterns: a quote at the part's usual price wins 40.3% against 33.7% at 10% above it; quotes answered in 0–3 days win 42.7% against 22.2% after 11–30 days; quotes with many lines win less; and Compressor quotes win 31.7% against 42.7% for other lines. These are patterns in past quotes, not proof that changing one thing will change the result; the suggested trials are how to find out.",
   "items": [
     {
@@ -56,7 +56,7 @@
       "id": "H9",
       "headline": "Customers who already buy from us win more: 43.8% with 11+ earlier wins vs 34.5% for first-time buyers.",
       "narrative": "Customers with 11 or more earlier wins convert 43.8% of quotes; first-time buyers convert 34.5%. Priority (A) accounts win 53.4%, unclassified customers 33.6%. Part of the gap is price: unclassified customers are quoted 3.8% above the part's usual price, Priority accounts 0.9% below it. Like for like (same price, size, product line and office), the history still matters: 33.7% for a first-time buyer vs 42.4% for a customer with 31 earlier wins.",
-      "action": "Quote unclassified customers at the part's usual price, not above it: today they are quoted 3.8% above it on average, Priority accounts 0.9% below."
+      "action": "Make it easier for new customers to start buying: quote unclassified customers at the part's usual price, not above it. Today they are quoted 3.8% above it on average, Priority accounts 0.9% below."
     },
     {
       "id": "H10",

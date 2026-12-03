@@ -12,40 +12,50 @@
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
 
-/* "Maritime Technical Editorial" tokens. Radius is overridden everywhere to 3px. */
+/* "Quote Audit night": deep sea canvas, one gradient taken from the logo (sea blue -> foam -> sand -> cargo orange). */
 @theme {
-  --color-canvas: #f6f5f1;
-  --color-card: #ffffff;
-  --color-line: #dedcd3;
-  --color-line-strong: #c9c6ba;
-  --color-wash: #efede6;
+  --color-canvas: #07121d;
+  --color-card: #0d1b29;
+  --color-card-2: #112236;
+  --color-line: #1b2f43;
+  --color-line-strong: #2a4560;
+  --color-wash: #132639;
 
-  --color-navy: #0c2338;
-  --color-steel: #2b5b84;
-  --color-steel-chart: #2a62a0;
-  --color-steel-soft: #e7eef5;
-  --color-cargo: #c84b24;
-  --color-cargo-ink: #a63d1c;
-  --color-cargo-soft: #f8e9e2;
-  --color-forest: #1e6b4b;
-  --color-forest-soft: #e4f0e9;
-  --color-fog: #7d848b;
-  --color-fog-soft: #ecebe6;
+  /* "navy" is the strong ink: headings, the filled button. On the dark canvas it is near-white. */
+  --color-navy: #eef3f8;
+  --color-steel: #8ec1ec;
+  --color-steel-chart: #5aa0dc;
+  --color-steel-soft: #15314b;
+  --color-cargo: #f0784a;
+  --color-cargo-ink: #f59a75;
+  --color-cargo-soft: #3a1f17;
+  --color-forest: #4cc690;
+  --color-forest-soft: #10342a;
+  --color-fog: #8b98a6;
+  --color-fog-soft: #172a3c;
+  --color-foam: #8fd6c9;
+  --color-sand: #f3c38a;
 
-  --color-ink: #0c2338;
-  --color-ink-2: #3f4a56;
-  --color-ink-3: #5c6570;
+  --color-ink: #eef3f8;
+  --color-ink-2: #b6c4d2;
+  --color-ink-3: #8698ab;
 
-  --radius-xs: 2px;
-  --radius-sm: 3px;
-  --radius: 3px;
-  --radius-md: 3px;
-  --radius-lg: 3px;
-  --radius-xl: 3px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --radius-3xl: 28px;
 
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+}
+
+:root {
+  --grad: linear-gradient(100deg, #5aa0dc 0%, #8fd6c9 38%, #f3c38a 68%, #f0784a 100%);
 }
 
 @layer base {
@@ -60,10 +70,19 @@
     font-family: var(--font-sans);
     font-feature-settings: "tnum" 1;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: var(--color-steel-soft);
+    background: #2a4560;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+  html {
+    color-scheme: dark;
   }
   :focus-visible {
     outline: 2px solid var(--color-steel);
@@ -80,9 +99,40 @@
   }
 }
 
+/* The logo gradient, for one headline phrase, the brand tile and thin accents. */
+.text-grad {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-grad {
+  background: var(--grad);
+}
+/* Soft sea glow behind the hero only: full-bleed and faded out at the bottom, so it has no edges. */
+.hero-glow {
+  isolation: isolate;
+}
+.hero-glow::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -96px;
+  bottom: -120px;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  pointer-events: none;
+  background:
+    radial-gradient(42% 55% at 25% 28%, rgba(90, 160, 220, 0.2), transparent 70%),
+    radial-gradient(32% 45% at 80% 30%, rgba(240, 120, 74, 0.12), transparent 70%),
+    radial-gradient(40% 40% at 55% 75%, rgba(143, 214, 201, 0.08), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
 /* Recharts: keep axis text on the text tokens and the grid recessive. */
 .recharts-cartesian-axis-tick-value {
-  fill: var(--color-ink-2);
+  fill: var(--color-ink-3);
   font-size: 12px;
 }
 .recharts-surface:focus,
@@ -102,4 +152,48 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-ink-3);
+}
+
+/* Motion: one load moment (the win picture fills), the fair-test bars moving between views, a short fade between tabs. */
+@keyframes waffle-in {
+  from {
+    opacity: 0.25;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.waffle-cell {
+  animation: waffle-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.fair-bar {
+  transition:
+    left 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+    width 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+    background-color 0.5s ease 0.35s;
+}
+@keyframes view-in {
+  /* never from 0: if a browser pauses animations (hidden tab, panel), the page must still be readable */
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.view-enter {
+  animation: view-in 0.28s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .waffle-cell,
+  .view-enter {
+    animation: none;
+  }
+  .fair-bar {
+    transition: none;
+  }
 }

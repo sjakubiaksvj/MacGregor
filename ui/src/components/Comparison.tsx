@@ -24,7 +24,7 @@ function Row({ side, max, strong }: { side: Side; max: number; strong: boolean }
       <div className="col-span-2 flex items-center gap-2">
         <div className="relative h-[6px] flex-1 bg-wash" aria-hidden="true">
           <div
-            className={cn("absolute inset-y-0 left-0 rounded-r-[2px] transition-[width] duration-500 ease-out", strong ? "bg-steel-chart" : "bg-[#9db4cc]")}
+            className={cn("absolute inset-y-0 left-0 rounded-r-md transition-[width] duration-500 ease-out", strong ? "bg-steel-chart" : "bg-[#35597c]")}
             style={{ width: `${Math.max(0, Math.min(1, (v ?? 0) / max)) * 100}%` }}
           />
         </div>

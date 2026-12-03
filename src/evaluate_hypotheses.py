@@ -899,7 +899,8 @@ def h9(c: Ctx, m: dict, rec: dict) -> dict:
             "Earlier wins only count quotes in this extract (from 2023); older history is invisible.",
             "Part of this runs the other way: customers become Priority accounts and pile up wins because they buy from us.",
         ],
-        "action": (f"Quote unclassified customers at the part's usual price, not above it: today they are quoted {uncl_above:.1f}% above it on average, "
+        "action": (f"Make it easier for new customers to start buying: quote unclassified customers at the part's usual price, not above it. "
+                   f"Today they are quoted {uncl_above:.1f}% above it on average, "
                    f"Priority accounts {prio_below:.1f}% below."),
     })
     rec["headline"] = (f"Customers who already buy from us win more: {pct(prior_cmp['b']['win_rate'])} with 11+ earlier wins "
@@ -1449,7 +1450,7 @@ def build_cards(H: dict) -> None:
                [("Part lines, by discount to list price", "line",
                  [_row(g("H2", "raw")["b"], "10%+ below list price"), _row(g("H2", "raw")["a"], "10%+ above list price")])]),
         "H3": ("Do we quote too slowly?", None,
-               [("Quotes, by days from request to quote", "quote",
+               [("Quotes with a logged request date (43% of quotes), by days to answer", "quote",
                  [_row(g("H3", "raw")["b"], "Answered in 0–3 days"), _row(g("H3", "raw")["a"], "Answered after 11–30 days")])]),
         "H4": ("Do some customers prefer competitors?", None,
                [("The 10 accounts that win far less than expected", "quote",
@@ -1496,9 +1497,38 @@ def build_cards(H: dict) -> None:
     for hid, (question, missing, views) in spec.items():
         H[hid]["card"] = {
             "question": question,
+            "short": SHORT_NAMES[hid],
             "missing": missing,
             "views": [{"title": t, "unit": u, "rows": rows} for t, u, rows in views],
+            "fair_test": _fair_test(H[hid]),
         }
+
+
+# Two- to four-word names a manager would use, for tiles, links and the overview chart.
+SHORT_NAMES = {
+    "H1": "Price too high", "H2": "Discount too low", "H3": "Slow answers", "H4": "Customers who prefer rivals",
+    "H5": "Easy-to-copy parts", "H6": "Many-line quotes", "H7": "Too little of the portfolio", "H8": "Large quotes",
+    "H9": "No relationship yet", "H10": "Some salespeople", "H11": "Weak product lines", "H12": "Risks stacking up",
+    "H13": "Package type", "H14": "Bought-in parts", "H15": "Long delivery times", "H16": "Abandoned, not lost",
+}
+
+# For the overview chart: how many points less the group sales blame wins, at first sight and like for like.
+# "a" is always the blamed group in the comparisons above. H4's first-sight view (lowest vs highest single
+# account) is not a fair picture of a belief about groups of customers, so it shows the tested gap twice.
+FAIR_TEST_FIRST_FROM_CONTROLLED = {"H4"}
+
+
+def _fair_test(rec: dict) -> dict | None:
+    if rec["tone"] not in ("driver", "myth"):
+        return None
+    raw, ctl = rec["raw"], rec["controlled"]
+    first = ctl if rec["id"] in FAIR_TEST_FIRST_FROM_CONTROLLED else raw
+    lower = lambda c: round((c["b"]["win_rate"] - c["a"]["win_rate"]) * 100, 1)  # noqa: E731
+    return {
+        "first": lower(first), "fair": lower(ctl),
+        "first_groups": [first["a"]["label"], first["b"]["label"]],
+        "fair_groups": [ctl["a"]["label"], ctl["b"]["label"]],
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -1582,6 +1612,57 @@ def explore_data(c: Ctx, H: dict) -> dict:
         "dims": meta,
         "accounts": [{"name": a, "group": acc_group[a], "tier": acc_tier[a], "watch": a in watch} for a in accounts],
         "cols": cols,
+    }
+
+
+def story_data(c: Ctx) -> dict:
+    """Plain counts for the overview charts. Descriptive only: no model, no verdict."""
+    q = c.q[c.q["outcome"] != "Open"]
+    lost = q[q["outcome"] == "Lost"]
+    reason = lost["loss_reason"].fillna("Reason not defined in Salesforce")
+    no_reason = int((reason == "Reason not defined in Salesforce").sum())
+    counts = {
+        "Won": int((q["outcome"] == "Won").sum()),
+        "Lost, reason given": int(len(lost) - no_reason),
+        "Lost, no reason given": no_reason,
+        "No decision (abandoned)": int((q["outcome"] == "Abandoned").sum()),
+    }
+    total = sum(counts.values())
+    # Largest-remainder rounding so the 100 squares add up exactly.
+    raw = {k: v * 100 / total for k, v in counts.items()}
+    per100 = {k: int(v) for k, v in raw.items()}
+    for k in sorted(raw, key=lambda k: raw[k] - per100[k], reverse=True)[: 100 - sum(per100.values())]:
+        per100[k] += 1
+    labels = {"Reason not defined in Salesforce": "No reason given", "Expired": "Offer expired", "Price": "Price",
+              "Delivery time or location": "Delivery time or place", "Budget quote (no purchase made)": "Budget quote only",
+              "Time to quote": "Too slow to quote", "Other reason": "Other"}
+    reasons = [{"label": labels.get(k, k), "n": int(v), "share": r4(v / len(lost))} for k, v in reason.value_counts().items()]
+
+    t = c.dq_t.copy()  # decided, request date logged, migration batch excluded
+    # Small days are merged so no point rests on fewer than ~100 quotes.
+    bins = [(0, 1, "0–1"), (2, 2, "2"), (3, 3, "3"), (4, 4, "4"), (5, 5, "5"), (6, 6, "6"), (7, 8, "7–8"), (9, 10, "9–10"), (11, 10_000, "11+")]
+    days = []
+    for lo, hi, label in bins:
+        g = t[(t["turnaround_days"] >= lo) & (t["turnaround_days"] <= hi)]
+        days.append({"label": label, "n": int(len(g)), "rate": r4(g["won"].mean())})
+
+    d = c.dq[~c.dq["is_migration_batch"]].copy()
+    d["quarter"] = d["creation_date"].dt.year.astype(str) + " Q" + d["creation_date"].dt.quarter.astype(str)
+    quarters = [{"label": k, "n": int(len(g)), "rate": r4(g["won"].mean())} for k, g in d.groupby("quarter")]
+    offices = [{"label": n, "code": p, "n": int(len(g)), "rate": r4(g["won"].mean())}
+               for (p, n), g in c.dq.groupby(["plant", "plant_name"])]
+    offices.sort(key=lambda r: -r["rate"])
+    return {
+        "outcomes": [{"label": k, "n": v, "per100": per100[k]} for k, v in counts.items()],
+        "outcomes_total": total,
+        "open_quotes": int((c.q["outcome"] == "Open").sum()),
+        "lost_total": int(len(lost)),
+        "loss_reasons": reasons,
+        "days": days,
+        "days_n": int(len(t)),
+        "quarters": quarters,
+        "quarters_excluded": int(c.dq["is_migration_batch"].sum()),
+        "offices": offices,
     }
 
 
@@ -1716,6 +1797,7 @@ def evaluate(data: CleanData | None = None, narrative_cache_override=None) -> di
         },
         "playbook": build_playbook(H),
         "explore": explore_data(c, H),
+        "story": story_data(c),
     }
     out["executive_summary"] = executive_summary(H, c.baseline, c.line_baseline, len(c.dq))
     facts = {"baseline": c.baseline, "hypotheses": [facts_for(h) for h in hyp_list]}

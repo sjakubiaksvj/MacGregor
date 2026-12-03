@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils";
 
 // shadcn/ui Button, re-tuned: 3px radius, 1px hairline borders, no shadows, navy ink.
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[3px] text-sm font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
   {
     variants: {
       variant: {
-        default: "bg-navy text-white hover:bg-[#16324d]",
+        default: "bg-navy text-canvas hover:bg-white",
         outline: "border border-line bg-card text-ink hover:border-line-strong hover:bg-wash",
         ghost: "text-ink-2 hover:bg-wash hover:text-ink",
         link: "text-steel underline-offset-4 hover:underline px-0",

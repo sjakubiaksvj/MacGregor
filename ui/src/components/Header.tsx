@@ -1,66 +1,136 @@
 import type { View } from "@/components/CommandMenu";
+import { useEffect, useState } from "react";
 import { IconAnchor, IconSearch } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { type InstallState, installOrOpen, installState } from "@/lib/desktop";
 
-const TABS: Array<{ id: View; label: string }> = [
-  { id: "findings", label: "Overview" },
-  { id: "explore", label: "Explore" },
-  { id: "playbook", label: "What to do" },
-  { id: "data", label: "How we checked the data" },
+/** "Install as app" inside Claude, when the Claude desktop app offers it; nothing in a plain browser. */
+function InstallApp() {
+  const [state, setState] = useState<InstallState>("unavailable");
+  useEffect(() => {
+    let live = true;
+    installState().then((s) => live && setState(s));
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (state === "unavailable") return null;
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      data-testid="install-app"
+      onClick={() =>
+        installOrOpen(state)
+          .then(() => installState().then(setState))
+          .catch(() => undefined)
+      }
+    >
+      <IconAnchor width={14} height={14} />
+      {state === "installed" ? "Open the app" : "Add to desktop"}
+    </Button>
+  );
+}
+
+const SECTIONS: Array<{ id: string; label: string }> = [
+  { id: "outcomes", label: "Outcomes" },
+  { id: "charts", label: "Charts" },
+  { id: "beliefs", label: "Beliefs" },
+  { id: "try", label: "Try it" },
+  { id: "trust", label: "Trust" },
 ];
+
+const VIEW_NAME: Partial<Record<View, string>> = { explore: "Explore", playbook: "What to do", data: "How we checked the data" };
 
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
-export function Header({ view, onView, onSearch }: { view: View; onView: (v: View) => void; onSearch: () => void }) {
+/** The logo: a white anchor on the Quote Audit gradient tile. */
+export function LogoTile({ size = 30 }: { size?: number }) {
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-canvas">
-      <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-6 px-5 sm:px-8">
-        <button type="button" onClick={() => onView("findings")} className="flex shrink-0 cursor-pointer items-center gap-2.5 text-navy">
-          <IconAnchor width={20} height={20} />
-          <span className="font-serif text-[19px] leading-none font-medium">Quote Audit</span>
-          <span className="hidden font-mono text-[10.5px] tracking-[0.08em] text-ink-3 uppercase md:inline">GSD spare parts · win/loss</span>
+    <span className="bg-grad flex shrink-0 items-center justify-center rounded-[9px]" style={{ width: size, height: size }} aria-hidden="true">
+      <IconAnchor width={size * 0.62} height={size * 0.62} className="text-canvas" strokeWidth={2.2} />
+    </span>
+  );
+}
+
+export function Header({
+  view,
+  onView,
+  onSection,
+  onSearch,
+}: {
+  view: View;
+  onView: (v: View) => void;
+  onSection: (id: string) => void;
+  onSearch: () => void;
+}) {
+  const sub = VIEW_NAME[view];
+  return (
+    <header className="sticky top-0 z-30 border-b border-line/70 bg-canvas/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-4 px-5 sm:px-8">
+        <button type="button" onClick={() => onView("findings")} className="flex shrink-0 cursor-pointer items-center gap-2.5" data-testid="home">
+          <LogoTile />
+          <span className="text-[17px] leading-none font-bold tracking-tight text-navy">Quote Audit</span>
         </button>
-        <nav className="ml-2 hidden items-center gap-1 lg:flex" aria-label="Views">
-          {TABS.map((t) => (
+        {sub && (
+          <span className="hidden items-center gap-2 text-[14px] text-ink-3 sm:flex">
+            <span aria-hidden="true">/</span>
+            <span className="font-medium text-ink-2">{sub}</span>
+          </span>
+        )}
+        <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Sections">
+          {SECTIONS.map((t) => (
             <button
               key={t.id}
               type="button"
-              onClick={() => onView(t.id)}
-              aria-current={view === t.id ? "page" : undefined}
-              className={cn(
-                "relative h-14 cursor-pointer px-3 text-[13.5px] font-medium transition-colors",
-                view === t.id ? "text-navy" : "text-ink-3 hover:text-ink",
-              )}
+              onClick={() => onSection(t.id)}
+              data-testid={`nav-${t.id}`}
+              className="cursor-pointer rounded-full px-3.5 py-1.5 text-[14px] font-medium text-ink-2 transition-colors hover:bg-card-2 hover:text-ink"
             >
               {t.label}
-              {view === t.id && <span className="absolute inset-x-3 bottom-0 h-[2px] bg-navy" />}
             </button>
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2">
+          <InstallApp />
           <Button variant="outline" size="sm" onClick={onSearch} aria-label="Search (Ctrl+K)" data-testid="open-search">
             <IconSearch />
-            <span className="hidden sm:inline">Search</span>
-            <kbd className="ml-1 hidden rounded-[2px] border border-line px-1 font-mono text-[10.5px] text-ink-3 sm:inline">
-              {isMac ? "⌘K" : "Ctrl K"}
-            </kbd>
+            <kbd className="hidden font-mono text-[11px] text-ink-3 sm:inline">{isMac ? "⌘K" : "Ctrl K"}</kbd>
+          </Button>
+          <Button
+            size="sm"
+            onClick={() => onView("explore")}
+            data-testid="tab-explore"
+            aria-current={view === "explore" ? "page" : undefined}
+            className="hidden px-4 font-semibold sm:inline-flex"
+          >
+            Explore quotes
           </Button>
         </div>
       </div>
 
-      <nav className="flex items-center gap-1 overflow-x-auto border-t border-line bg-card px-5 py-1.5 lg:hidden" aria-label="Views (compact)">
-        {TABS.map((t) => (
+      <div className="relative lg:hidden">
+        <nav className="flex items-center gap-1 overflow-x-auto px-4 pb-2 pr-10" aria-label="Sections (compact)">
+          {SECTIONS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => onSection(t.id)}
+              className="shrink-0 cursor-pointer rounded-full border border-line px-3 py-1 text-[13px] text-ink-2"
+            >
+              {t.label}
+            </button>
+          ))}
           <button
-            key={t.id}
             type="button"
-            onClick={() => onView(t.id)}
-            className={cn("shrink-0 cursor-pointer rounded-[3px] px-2.5 py-1.5 text-[13px]", view === t.id ? "bg-navy text-white" : "text-ink-3")}
+            onClick={() => onView("explore")}
+            className="shrink-0 cursor-pointer rounded-full bg-navy px-3 py-1 text-[13px] font-semibold text-canvas sm:hidden"
           >
-            {t.label}
+            Explore
           </button>
-        ))}
-      </nav>
+        </nav>
+        <span className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-canvas to-transparent" aria-hidden="true" />
+      </div>
     </header>
   );
 }

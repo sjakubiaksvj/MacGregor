@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 // shadcn/ui Card, re-tuned: white sheet, 1px #DEDCD3 rule, 3px radius, no shadow.
 export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("rounded-[3px] border border-line bg-card", className)} {...props} />
+  <div ref={ref} className={cn("rounded-3xl border border-line bg-card", className)} {...props} />
 ));
 Card.displayName = "Card";
 

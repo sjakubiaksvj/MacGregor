@@ -14,7 +14,7 @@ interface Props {
 }
 
 const itemCls =
-  "flex cursor-pointer items-center gap-3 rounded-[3px] px-3 py-2 text-[14px] text-ink outline-none aria-disabled:opacity-50";
+  "flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-[14px] text-ink outline-none aria-disabled:opacity-50";
 
 /** Ctrl+K / Cmd+K palette. Business titles first; refs (H1…H16) and verdicts are searchable keywords. */
 export function CommandMenu({ open, onOpenChange, onBelief, onView, onGroup }: Props) {
@@ -25,9 +25,9 @@ export function CommandMenu({ open, onOpenChange, onBelief, onView, onGroup }: P
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-navy/30" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60" />
         <Dialog.Content
-          className="fixed top-[12vh] left-1/2 z-50 w-[min(660px,92vw)] -translate-x-1/2 rounded-[3px] border border-line bg-card outline-none"
+          className="fixed top-[12vh] left-1/2 z-50 w-[min(660px,92vw)] -translate-x-1/2 rounded-xl border border-line bg-card outline-none"
           data-testid="command-menu"
         >
           <Dialog.Title className="sr-only">Search the audit</Dialog.Title>
@@ -42,7 +42,7 @@ export function CommandMenu({ open, onOpenChange, onBelief, onView, onGroup }: P
                 placeholder="Search beliefs, refs (H5), verdicts, views…"
                 className="h-12 w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-3"
               />
-              <kbd className="rounded-[3px] border border-line px-1.5 py-0.5 font-mono text-[10.5px] text-ink-3">Esc</kbd>
+              <kbd className="rounded-xl border border-line px-1.5 py-0.5 font-mono text-[10.5px] text-ink-3">Esc</kbd>
             </div>
             <Command.List className="max-h-[60vh] overflow-y-auto p-1.5">
               <Command.Empty className="px-3 py-6 text-center text-sm text-ink-3">No match. Try “price”, “H8” or “wrong cause”.</Command.Empty>
@@ -50,7 +50,7 @@ export function CommandMenu({ open, onOpenChange, onBelief, onView, onGroup }: P
                 {F.hypotheses.map((h) => (
                   <Command.Item
                     key={h.id}
-                    value={`${h.business_title} ${h.id}`}
+                    value={`${h.card.short} ${h.business_title} ${h.id}`}
                     keywords={[h.ref, h.id, h.verdict, h.card.question, h.belief, PILLAR_TITLE[h.pillar]]}
                     onSelect={() => run(() => onBelief(h.id))}
                     className={itemCls}

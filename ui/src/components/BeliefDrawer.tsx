@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { VerdictChip } from "@/components/VerdictChip";
 import { ChartTable, unitCaption, WinRateChart } from "@/components/WinRateChart";
 import { HYP, PILLAR_TITLE } from "@/data";
+import { RefText } from "@/lib/refs";
 import { cn } from "@/lib/utils";
 import type { Hypothesis, Mode } from "@/types";
 
@@ -24,7 +25,7 @@ function ChartPanel({ h, view }: { h: Hypothesis; view: Mode }) {
   const chart = h.chart[view];
   const cmp = view === "raw" ? h.raw : h.controlled;
   return (
-    <div className="rounded-[3px] border border-line bg-card" data-testid={`chart-${view}`}>
+    <div className="rounded-xl border border-line bg-card" data-testid={`chart-${view}`}>
       <div className="p-4">
         <p className="mb-1 text-[13px] font-medium text-ink-3">{view === "raw" ? "At first sight (a simple pivot table)" : "Comparing like with like"}</p>
         <h4 className="text-[15px] leading-snug font-semibold text-ink">{chart.title}</h4>
@@ -45,7 +46,7 @@ function ChartPanel({ h, view }: { h: Hypothesis; view: Mode }) {
   );
 }
 
-export function BeliefDrawer({ id, onClose }: { id: string | null; onClose: () => void }) {
+export function BeliefDrawer({ id, onClose, onOpen }: { id: string | null; onClose: () => void; onOpen: (id: string) => void }) {
   // Keep the last belief rendered while the drawer animates closed.
   const [shown, setShown] = useState<Hypothesis | null>(id ? HYP[id] : null);
   useEffect(() => {
@@ -57,7 +58,7 @@ export function BeliefDrawer({ id, onClose }: { id: string | null; onClose: () =
   return (
     <Drawer.Root open={open} onOpenChange={(o) => !o && onClose()} direction="right">
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 z-40 bg-navy/30" />
+        <Drawer.Overlay className="fixed inset-0 z-40 bg-black/60" />
         <Drawer.Content
           className="fixed top-0 right-0 bottom-0 z-50 flex w-[min(940px,100vw)] flex-col border-l border-line bg-canvas outline-none"
           data-testid="belief-drawer"
@@ -76,7 +77,7 @@ export function BeliefDrawer({ id, onClose }: { id: string | null; onClose: () =
               <div className="flex-1 overflow-y-auto px-6 pt-6 pb-16" data-vaul-no-drag>
                 <div className="mx-auto max-w-[860px] space-y-7">
                   <header>
-                    <p className="text-[13px] text-ink-3">{h.business_title}</p>
+                    <p className="text-[13px] text-ink-3">{h.card.short}</p>
                     <Drawer.Title className="mt-1 font-serif text-[30px] leading-tight font-medium text-balance text-navy">{h.card.question}</Drawer.Title>
                     <Drawer.Description className="mt-2 text-[15px] leading-snug text-ink-2">
                       As sales put it: “{h.belief}”. {h.why_sales_believe}
@@ -86,7 +87,7 @@ export function BeliefDrawer({ id, onClose }: { id: string | null; onClose: () =
                     </div>
                   </header>
 
-                  <div className="rounded-[3px] border border-line bg-card p-5">
+                  <div className="rounded-xl border border-line bg-card p-5">
                     <p className="text-[17px] leading-snug font-semibold text-ink">{h.headline}</p>
                     <p className="mt-2 text-[15px] leading-7 text-ink-2">{h.narrative}</p>
                     <p className="mt-3 font-mono text-[10.5px] text-ink-3">
@@ -96,12 +97,14 @@ export function BeliefDrawer({ id, onClose }: { id: string | null; onClose: () =
                     </p>
                   </div>
 
-                  <div className="rounded-[3px] border border-navy/25 bg-steel-soft p-5" data-testid="drawer-action">
+                  <div className="rounded-xl border border-navy/25 bg-steel-soft p-5" data-testid="drawer-action">
                     <p className="text-[13px] font-medium text-steel">What to do</p>
-                    <p className="mt-1 text-[16px] leading-7 text-ink">{h.action}</p>
+                    <p className="mt-1 text-[16px] leading-7 text-ink">
+                      <RefText text={h.action} onOpen={onOpen} />
+                    </p>
                   </div>
 
-                  {h.card.missing ? <MissingNote text={h.card.missing} /> : <CardBars h={h} className="rounded-[3px] border border-line bg-card p-5" />}
+                  {h.card.missing ? <MissingNote text={h.card.missing} /> : <CardBars h={h} className="rounded-xl border border-line bg-card p-5" />}
 
                   <Section title="The numbers behind it">
                     <div className="grid gap-4 lg:grid-cols-2">

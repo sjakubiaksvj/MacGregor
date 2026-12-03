@@ -51,9 +51,14 @@ mappings/*.json ─┘   (6 traps fixed)      clean_part_lines (69,024)  ├─�
 ## UI rules
 
 - Business titles lead every card; `Ref · H1` is only a small mono tag (searchable in Ctrl+K / Cmd+K).
-- Style "Maritime Technical Editorial": canvas `#F6F5F1`, white cards, 1px `#DEDCD3` border, 3px radius; navy `#0C2338`, steel `#2B5B84`,
-  cargo orange `#C84B24` = myth, forest `#1E6B4B` = confirmed driver. Newsreader / Plus Jakarta Sans / JetBrains Mono (bundled), tabular numbers.
-- Banned: dark/neon dashboards, purple gradients, glow, glassmorphism, blobs, emojis, `rounded-xl shadow-lg`.
+- Style "Quote Audit night" (the user's choice, Dec 2026): deep-sea canvas `#07121D`, cards `#0D1B29` with 1px `#1B2F43` borders,
+  rounded cards (`rounded-3xl`) and pill buttons. One gradient from the logo, sea blue `#5AA0DC` → foam `#8FD6C9` → sand `#F3C38A` →
+  cargo orange `#F0784A`: used for one headline phrase, the logo tile, step markers and the Try-it ring only. Verdicts: forest = holds up,
+  cargo orange = other cause, steel = partly, grey = can't tell. Plus Jakarta Sans (bold headings) + JetBrains Mono (bundled), tabular numbers.
+- The overview is one simple page in four steps (100 quotes → five charts → belief by belief → what makes a quote win) plus "Can I trust this?".
+  Keep the message plain; detail lives in the drawer, Explore, What to do and the data page.
+- Chart colours are validated for colour blindness on the dark card (dataviz validator); text never wears a series colour.
+- Banned: purple, neon, glassmorphism on content, blobs, emojis, decorative shadows.
 - Navigation is `useState` + `location.hash` only. No BrowserRouter / `pushState` (Safari blocks it on `file://`).
 - Everything (JS, CSS, fonts, data) is inlined; the file must work with no network.
 

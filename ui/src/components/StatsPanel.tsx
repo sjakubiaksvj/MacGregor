@@ -124,7 +124,7 @@ export function StatsPanel({ stats }: { stats: Record<string, unknown> }) {
               <div className="mb-1 text-[13px] text-ink-2">{prettyKey(k)}</div>
               <div className="flex flex-wrap gap-1.5">
                 {Object.entries(m).map(([kk, vv]) => (
-                  <span key={kk} className="rounded-[3px] border border-line bg-card px-2 py-0.5 text-xs text-ink-2">
+                  <span key={kk} className="rounded-xl border border-line bg-card px-2 py-0.5 text-xs text-ink-2">
                     {kk}: <span className="font-semibold text-ink">{fmtScalar(k, vv)}</span>
                   </span>
                 ))}

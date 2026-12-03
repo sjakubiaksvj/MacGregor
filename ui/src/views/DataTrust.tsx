@@ -41,7 +41,7 @@ function Numbers({ numbers }: { numbers: Record<string, unknown> }) {
           <dt className="text-ink-3">{prettyKey(k)}</dt>
           <dd className="mt-1 flex flex-wrap gap-1.5">
             {Object.entries(m).map(([kk, vv]) => (
-              <span key={kk} className="rounded-[3px] border border-line bg-canvas px-1.5 py-0.5 font-mono text-[11px] text-ink-2">
+              <span key={kk} className="rounded-xl border border-line bg-canvas px-1.5 py-0.5 font-mono text-[11px] text-ink-2">
                 {kk}: {fmtVal(kk, vv)}
               </span>
             ))}

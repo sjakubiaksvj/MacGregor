@@ -1,6 +1,6 @@
 # Correlations Brief — Why do we win or lose quotes?
 
-_Generated 2026-12-03 16:46 UTC from `outputs/findings.json`. Dummy data (extract dated 2026-11-15)._
+_Generated 2026-12-03 17:42 UTC from `outputs/findings.json`. Dummy data (extract dated 2026-11-15)._
 
 ## 1. Baseline and definitions
 
@@ -292,7 +292,7 @@ Method: Quote-level logit with log(1 + earlier wins) added to price, size, produ
 
 *What the data cannot say:* The account classification is today's; we do not know each customer's tier on the day of each quote. Earlier wins only count quotes in this extract (from 2023); older history is invisible. Part of this runs the other way: customers become Priority accounts and pile up wins because they buy from us.
 
-*Action:* Quote unclassified customers at the part's usual price, not above it: today they are quoted 3.8% above it on average, Priority accounts 0.9% below.
+*Action:* Make it easier for new customers to start buying: quote unclassified customers at the part's usual price, not above it. Today they are quoted 3.8% above it on average, Priority accounts 0.9% below.
 
 ### H10 · Salesperson & Team Performance — Cannot test
 

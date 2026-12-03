@@ -160,3 +160,42 @@ export function parseQuery(q: string): Parsed {
   } else unknown.push(...left);
   return { filters, understood, unknown };
 }
+
+// ---------------------------------------------------------------------------
+// Filters in the address (letters and digits only, so it survives inside a Claude artifact):
+// one letter per dimension (a = office, b = product line, ...) followed by its value digits; "z" + two base-36
+// characters per account. {office: [7, 2], product: [3]} -> "a27b3".
+// ---------------------------------------------------------------------------
+
+const LETTER = "abcdefghi";
+
+export function encodeFilters(f: Filters): string {
+  let out = "";
+  DIMS.forEach((d, k) => {
+    const v = f[d.key];
+    if (v?.length) out += LETTER[k] + v.map((x) => x.toString(10)).join("");
+  });
+  if (f.account?.length) out += `z${f.account.map((x) => x.toString(36).padStart(2, "0")).join("")}`;
+  return out;
+}
+
+export function isFilterCode(s: string): boolean {
+  return /^(?:[a-i][0-9]+)*(?:z(?:[0-9a-z]{2})+)?$/.test(s) && s.length > 1;
+}
+
+export function decodeFilters(code: string): Filters {
+  const f: Filters = {};
+  if (!code || !isFilterCode(code)) return f;
+  const z = code.indexOf("z");
+  const main = z >= 0 ? code.slice(0, z) : code;
+  for (const m of main.matchAll(/([a-i])([0-9]+)/g)) {
+    const d = DIMS[LETTER.indexOf(m[1])];
+    const vals = [...m[2]].map(Number).filter((x) => x < d.values.length);
+    if (vals.length) f[d.key] = [...new Set(vals)].sort((a, b) => a - b);
+  }
+  if (z >= 0) {
+    const acc = code.slice(z + 1).match(/.{2}/g)?.map((x) => parseInt(x, 36)).filter((x) => x < ACCOUNTS.length) ?? [];
+    if (acc.length) f.account = [...new Set(acc)];
+  }
+  return f;
+}

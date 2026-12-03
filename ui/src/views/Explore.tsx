@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import NumberFlow from "@number-flow/react";
+import { useEffect, useMemo, useState } from "react";
 import { IconArrow, IconSearch } from "@/components/icons";
 import { Card } from "@/components/ui/card";
 import { VerdictChip } from "@/components/VerdictChip";
@@ -7,6 +8,8 @@ import {
   ACCOUNT_DIM,
   ACCOUNTS,
   DIM,
+  decodeFilters,
+  encodeFilters,
   type Filters,
   MIN_N,
   N,
@@ -58,7 +61,7 @@ function AskBox({ q, setQ, last, run }: { q: string; setQ: (s: string) => void; 
           e.preventDefault();
           run(q);
         }}
-        className="flex items-center gap-2 rounded-[3px] border border-line-strong bg-card px-3 focus-within:border-steel"
+        className="flex items-center gap-2 rounded-xl border border-line-strong bg-card px-3 focus-within:border-steel"
       >
         <IconSearch className="shrink-0 text-ink-3" />
         <input
@@ -69,7 +72,7 @@ function AskBox({ q, setQ, last, run }: { q: string; setQ: (s: string) => void; 
           data-testid="ask-input"
           className="h-11 min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-3"
         />
-        <button type="submit" className="shrink-0 cursor-pointer rounded-[3px] bg-navy px-3 py-1.5 text-[13px] font-medium text-white hover:bg-steel">
+        <button type="submit" className="shrink-0 cursor-pointer rounded-xl bg-navy px-3 py-1.5 text-[13px] font-medium text-canvas hover:bg-steel">
           Show
         </button>
       </form>
@@ -78,11 +81,11 @@ function AskBox({ q, setQ, last, run }: { q: string; setQ: (s: string) => void; 
           <span className="flex w-full flex-wrap items-center gap-1.5" data-testid="ask-understood">
             {(last.understood.length > 0 || last.accountText) && <span className="text-ink-3">Understood:</span>}
             {last.understood.map((u) => (
-              <span key={u.dim + u.text} className="rounded-[3px] bg-steel-soft px-1.5 py-0.5 text-steel">
+              <span key={u.dim + u.text} className="rounded-xl bg-steel-soft px-1.5 py-0.5 text-steel">
                 {SHORT[u.dim]} = “{u.text}”
               </span>
             ))}
-            {last.accountText && <span className="rounded-[3px] bg-steel-soft px-1.5 py-0.5 text-steel">{last.accountText}</span>}
+            {last.accountText && <span className="rounded-xl bg-steel-soft px-1.5 py-0.5 text-steel">{last.accountText}</span>}
             {last.unknown.length > 0 && <span className="text-cargo-ink">Not recognised: {last.unknown.join(", ")}</span>}
             {!last.understood.length && !last.unknown.length && !last.accountText && <span className="text-ink-3">Showing all quotes.</span>}
           </span>
@@ -98,7 +101,7 @@ function AskBox({ q, setQ, last, run }: { q: string; setQ: (s: string) => void; 
                   setQ(ex);
                   run(ex);
                 }}
-                className="cursor-pointer rounded-[3px] border border-line px-1.5 py-0.5 text-ink-2 hover:border-steel hover:text-steel"
+                className="cursor-pointer rounded-xl border border-line px-1.5 py-0.5 text-ink-2 hover:border-steel hover:text-steel"
               >
                 {ex}
               </button>
@@ -140,7 +143,7 @@ function FilterBar({ filters, setFilters, n, onClear }: { filters: Filters; setF
                 setFilters(next);
               }}
               aria-label={`Remove filter ${d.label}`}
-              className="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-[3px] border border-steel bg-steel-soft px-2 py-1 text-[12.5px] text-navy hover:bg-[#d6e2ee]"
+              className="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-xl border border-steel bg-steel-soft px-2 py-1 text-[12.5px] text-navy hover:bg-[#1d3d5c]"
             >
               <span className="text-ink-3">{SHORT[k]}:</span>
               <span className="truncate">{vals.length > 2 ? `${vals.slice(0, 2).join(", ")} +${vals.length - 2}` : vals.join(", ")}</span>
@@ -171,8 +174,8 @@ function Kpis({ n, w, filtered, onClear }: { n: number; w: number; filtered: boo
       <Card className="col-span-2 p-4 sm:p-5">
         <p className="text-[13px] text-ink-3">Win rate in your selection</p>
         <p className="mt-1 flex flex-wrap items-baseline gap-x-3">
-          <span className={cn("text-[44px] leading-none font-semibold", few ? "text-fog" : "text-navy")} data-testid="kpi-rate">
-            {n ? p1(rate) : "—"}
+          <span className={cn("text-[44px] leading-none font-semibold", few ? "text-fog" : "text-navy")} data-testid="kpi-rate" data-value={n ? p1(rate) : "—"}>
+            {n ? <NumberFlow value={Number((rate * 100).toFixed(1))} format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }} suffix="%" locales="en-US" /> : "—"}
           </span>
           {n > 0 && !filtered && <span className="text-[15px] text-ink-3">all decided quotes · click any bar to compare</span>}
           {n > 0 && filtered && real && (
@@ -183,7 +186,7 @@ function Kpis({ n, w, filtered, onClear }: { n: number; w: number; filtered: boo
           {n > 0 && filtered && !real && <span className="text-[15px] text-ink-3">about the same as all quotes ({p1(BASE)})</span>}
         </p>
         <div className="relative mt-3 h-2.5 bg-wash" aria-hidden="true">
-          <div className="h-full bg-steel-chart" style={{ width: `${rate * 100}%` }} />
+          <div className="h-full bg-steel-chart transition-[width] duration-500" style={{ width: `${rate * 100}%` }} />
           <div className="absolute -top-1 h-[18px] w-[2px] bg-navy" style={{ left: `${BASE * 100}%` }} title="All quotes" />
         </div>
         <p className="mt-2 text-[12.5px] text-ink-3">
@@ -197,7 +200,7 @@ function Kpis({ n, w, filtered, onClear }: { n: number; w: number; filtered: boo
           ) : few ? (
             `Only ${n} quotes: too few to read a win rate.`
           ) : (
-            `Could be about ${(margin * 100).toFixed(1)} points either way at this size. Navy mark: all quotes.`
+            `Could be about ${(margin * 100).toFixed(1)} points either way at this size. White mark: all quotes.`
           )}
         </p>
       </Card>
@@ -237,7 +240,7 @@ function StandsOut({ filters, rate, n }: { filters: Filters; rate: number; n: nu
   }, [filters, rate, n]);
   if (!lines || !lines.length)
     return (
-      <p className="rounded-[3px] border border-dashed border-line-strong px-4 py-3 text-[13.5px] text-ink-3" data-testid="stands-out">
+      <p className="rounded-xl border border-dashed border-line-strong px-4 py-3 text-[13.5px] text-ink-3" data-testid="stands-out">
         {lines === null
           ? `Only ${num(n)} quotes in this selection: too few to point out differences. Remove a filter to see more.`
           : "Nothing in this selection stands out beyond normal swing."}
@@ -293,7 +296,7 @@ function DimChart({
     <Card className="flex flex-col" data-testid={`chart-${dimKey}`}>
       <div className="flex-1 p-4 sm:p-5">
         <h3 className="text-[15.5px] leading-snug font-semibold text-ink">{d.label}</h3>
-        <p className="mt-0.5 text-[12.5px] text-ink-3">Win rate · navy mark = all quotes ({p1(BASE)})</p>
+        <p className="mt-0.5 text-[12.5px] text-ink-3">Win rate · white mark = all quotes ({p1(BASE)})</p>
         <ul className="mt-3 space-y-1">
           {d.values.map((v, i) => {
             const few = t.n[i] < MIN_N;
@@ -307,8 +310,8 @@ function DimChart({
                   aria-pressed={on}
                   title={`${v}: ${num(t.w[i])} won of ${num(t.n[i])}${few ? " (too few to read)" : ""}. Click to ${on ? "remove" : "add"} filter.`}
                   className={cn(
-                    "group grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-[3px] px-2 py-1.5 text-left transition-colors hover:bg-wash",
-                    on && "bg-steel-soft hover:bg-[#d6e2ee]",
+                    "group grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-xl px-2 py-1.5 text-left transition-colors hover:bg-wash",
+                    on && "bg-steel-soft hover:bg-[#1d3d5c]",
                   )}
                 >
                   <span className={cn("truncate text-[13px]", dim ? "text-ink-3" : "text-ink-2", on && "font-medium text-navy")}>{v}</span>
@@ -319,8 +322,8 @@ function DimChart({
                   <span className="relative col-span-2 h-2 bg-wash" aria-hidden="true">
                     <span
                       className={cn(
-                        "block h-full rounded-r-[2px] transition-[width] duration-300",
-                        few ? "bg-line-strong" : on ? "bg-steel" : dim ? "bg-[#b9c9da]" : "bg-steel-chart",
+                        "block h-full rounded-r-md transition-[width] duration-300",
+                        few ? "bg-line-strong" : on ? "bg-steel" : dim ? "bg-[#2f5577]" : "bg-steel-chart",
                       )}
                       style={{ width: `${(rates[i] / max) * 100}%` }}
                     />
@@ -332,7 +335,7 @@ function DimChart({
           })}
         </ul>
         {d.note && (
-          <p className={cn("mt-3 text-[12.5px] leading-5", h?.tone === "myth" ? "rounded-[3px] bg-cargo-soft px-2.5 py-2 text-ink" : "text-ink-3")} data-testid={`note-${dimKey}`}>
+          <p className={cn("mt-3 text-[12.5px] leading-5", h?.tone === "myth" ? "rounded-xl bg-cargo-soft px-2.5 py-2 text-ink" : "text-ink-3")} data-testid={`note-${dimKey}`}>
             {d.note}
           </p>
         )}
@@ -368,7 +371,7 @@ function HeatMap({ filters, setFilters }: { filters: Filters; setFilters: (f: Fi
   const shade = (r: number) => {
     const k = hi > lo ? (r - lo) / (hi - lo) : 0.5;
     const mix = (a: number, b: number) => Math.round(a + (b - a) * k);
-    return `rgb(${mix(231, 22)}, ${mix(238, 69)}, ${mix(245, 117)})`;
+    return `rgb(${mix(21, 142)}, ${mix(42, 193)}, ${mix(64, 236)})`;
   };
   const selO = filters.office ?? [];
   const selP = filters.product ?? [];
@@ -423,17 +426,17 @@ function HeatMap({ filters, setFilters }: { filters: Filters; setFilters: (f: Fi
                         disabled={!n}
                         title={`${o} · ${p}: ${num(t.w[j])} won of ${num(n)}${few && n ? " (too few to read)" : ""}`}
                         className={cn(
-                          "flex h-11 w-full cursor-pointer flex-col items-start justify-center rounded-[2px] px-2 text-left disabled:cursor-default",
+                          "flex h-11 w-full cursor-pointer flex-col items-start justify-center rounded-md px-2 text-left disabled:cursor-default",
                           on && "outline-2 outline-offset-1 outline-cargo",
                         )}
                         style={{
-                          background: !n ? "transparent" : few ? "repeating-linear-gradient(135deg, #ecebe6 0 4px, #f6f5f1 4px 8px)" : shade(r),
+                          background: !n ? "transparent" : few ? "repeating-linear-gradient(135deg, #132639 0 4px, #0d1b29 4px 8px)" : shade(r),
                         }}
                       >
-                        <span className={cn("text-[13.5px] leading-none font-semibold", few ? "text-fog" : dark ? "text-white" : "text-ink")}>
+                        <span className={cn("text-[13.5px] leading-none font-semibold", few ? "text-fog" : dark ? "text-canvas" : "text-ink")}>
                           {!n ? "" : few ? "few" : p1(r)}
                         </span>
-                        {n > 0 && <span className={cn("mt-0.5 text-[10.5px] leading-none", dark ? "text-white/80" : "text-ink-3")}>{num(n)} quotes</span>}
+                        {n > 0 && <span className={cn("mt-0.5 text-[10.5px] leading-none", dark ? "text-canvas/80" : "text-ink-3")}>{num(n)} quotes</span>}
                       </button>
                     </td>
                   );
@@ -443,7 +446,7 @@ function HeatMap({ filters, setFilters }: { filters: Filters; setFilters: (f: Fi
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-[12.5px] text-ink-3">Darker = higher win rate. Striped cells have fewer than {MIN_N} quotes. Click a cell to look only at it.</p>
+      <p className="mt-2 text-[12.5px] text-ink-3">Brighter = higher win rate. Striped cells have fewer than {MIN_N} quotes. Click a cell to look only at it.</p>
     </Card>
   );
 }
@@ -465,7 +468,7 @@ function Accounts({ filters, setFilters, onOpen }: { filters: Filters; setFilter
       type="button"
       onClick={() => setSort(id)}
       aria-pressed={sort === id}
-      className={cn("cursor-pointer rounded-[3px] px-2 py-1 text-[12.5px]", sort === id ? "bg-navy text-white" : "text-ink-2 hover:bg-wash")}
+      className={cn("cursor-pointer rounded-xl px-2 py-1 text-[12.5px]", sort === id ? "bg-navy text-canvas" : "text-ink-2 hover:bg-wash")}
     >
       {label}
     </button>
@@ -489,7 +492,7 @@ function Accounts({ filters, setFilters, onOpen }: { filters: Filters; setFilter
             onChange={(e) => setQ(e.target.value)}
             placeholder="Find an account"
             aria-label="Find an account"
-            className="h-8 w-[170px] rounded-[3px] border border-line-strong bg-card px-2 text-[13px] outline-none focus:border-steel"
+            className="h-8 w-[170px] rounded-xl border border-line-strong bg-card px-2 text-[13px] outline-none focus:border-steel"
           />
           <span className="flex gap-0.5">
             <SortBtn id="n" label="Most quotes" />
@@ -549,15 +552,23 @@ function Accounts({ filters, setFilters, onOpen }: { filters: Filters; setFilter
           {all ? "Show the top 10" : `Show all ${rows.length} accounts`}
         </button>
       )}
-      <p className="mt-2 text-[12.5px] text-ink-3">Grey figures: fewer than {MIN_N} quotes. Navy line: {p1(BASE)}, all quotes.</p>
+      <p className="mt-2 text-[12.5px] text-ink-3">Grey figures: fewer than {MIN_N} quotes. White line: {p1(BASE)}, all quotes.</p>
     </Card>
   );
 }
 
 // ---------------------------------------------------------------------------
 
-export function Explore({ onOpen }: { onOpen: (id: string) => void }) {
-  const [filters, setFilters] = useState<Filters>({});
+export function Explore({ onOpen, code, onCode }: { onOpen: (id: string) => void; code: string; onCode: (code: string) => void }) {
+  // Filters live in the address too, so a manager can bookmark "my office" and Back undoes the last click.
+  const [filters, setFiltersState] = useState<Filters>(() => decodeFilters(code));
+  useEffect(() => {
+    setFiltersState((cur) => (encodeFilters(cur) === code ? cur : decodeFilters(code)));
+  }, [code]);
+  const setFilters = (f: Filters) => {
+    setFiltersState(f);
+    onCode(encodeFilters(f));
+  };
   const [q, setQ] = useState("");
   const [last, setLast] = useState<Parsed | null>(null);
   const run = (text: string) => {

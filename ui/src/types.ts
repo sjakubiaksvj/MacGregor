@@ -87,10 +87,20 @@ export interface CardView {
 }
 
 /** What a sales manager sees first: the belief as a plain question, and at most two small comparisons. */
+export interface FairTest {
+  /** Points fewer won by the group sales blame (negative: it wins more), at first sight and like for like. */
+  first: number;
+  fair: number;
+  first_groups: [string, string];
+  fair_groups: [string, string];
+}
+
 export interface BeliefCardData {
   question: string;
+  short: string;
   missing: string | null;
   views: CardView[];
+  fair_test: FairTest | null;
 }
 
 export interface Hypothesis {
@@ -198,6 +208,7 @@ export interface Findings {
   playbook: Lever[];
   executive_summary: string;
   explore: ExploreData;
+  story: StoryData;
 }
 
 export interface ExploreDim {
@@ -224,4 +235,25 @@ export interface ExploreData {
   dims: ExploreDim[];
   accounts: ExploreAccount[];
   cols: Record<string, string>;
+}
+
+export interface StoryPoint {
+  label: string;
+  n: number;
+  rate: number;
+  code?: string;
+}
+
+/** Plain counts for the overview charts (descriptive only). */
+export interface StoryData {
+  outcomes: Array<{ label: string; n: number; per100: number }>;
+  outcomes_total: number;
+  open_quotes: number;
+  lost_total: number;
+  loss_reasons: Array<{ label: string; n: number; share: number }>;
+  days: StoryPoint[];
+  days_n: number;
+  quarters: StoryPoint[];
+  quarters_excluded: number;
+  offices: StoryPoint[];
 }

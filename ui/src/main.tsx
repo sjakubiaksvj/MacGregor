@@ -11,11 +11,11 @@ createRoot(document.getElementById("root")!).render(
       position="bottom-left"
       toastOptions={{
         style: {
-          borderRadius: 3,
-          border: "1px solid #DEDCD3",
+          borderRadius: 14,
+          border: "1px solid #1B2F43",
           boxShadow: "none",
-          background: "#FFFFFF",
-          color: "#0C2338",
+          background: "#0D1B29",
+          color: "#EEF3F8",
           fontFamily: "var(--font-sans)",
         },
       }}

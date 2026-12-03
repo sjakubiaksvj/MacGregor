@@ -4,12 +4,12 @@ import { Table, TBody, Td, Th, THead, Tr } from "@/components/ui/table";
 import { num, pct } from "@/lib/format";
 import type { Chart } from "@/types";
 
-const STEEL = "#2A62A0"; // validated with cargo orange: CVD dE 19, chroma >= 0.1, contrast >= 3:1
-const CARGO = "#C84B24";
-const EXPECTED = "#B7C2CD"; // de-emphasis grey for the model-expected comparison bar
-const GRID = "#E7E5DE";
-const INK2 = "#3F4A56";
-const INK3 = "#5C6570";
+const STEEL = "#5AA0DC"; // validated with cargo orange: CVD dE 19, chroma >= 0.1, contrast >= 3:1
+const CARGO = "#F0784A";
+const EXPECTED = "#3A5470"; // de-emphasis grey for the model-expected comparison bar
+const GRID = "#1B2F43";
+const INK2 = "#B6C4D2";
+const INK3 = "#8698AB";
 
 interface Row {
   label: string;
@@ -69,7 +69,7 @@ function TooltipBox({ active, payload, chart }: { active?: boolean; payload?: Ar
   if (!active || !payload?.length) return null;
   const r = payload[0].payload;
   return (
-    <div className="max-w-[280px] rounded-[3px] border border-line bg-card px-3 py-2 text-xs text-ink-2">
+    <div className="max-w-[280px] rounded-xl border border-line bg-card px-3 py-2 text-xs text-ink-2">
       <div className="mb-1 font-semibold text-ink">{r.label}</div>
       <div>
         {chart.unit === "count" ? "Accounts" : chart.unit === "win_rate" || chart.unit === "win_rate_vs_expected" ? "Win rate" : "Share"}:{" "}
@@ -96,7 +96,7 @@ function Legend({ items }: { items: Array<{ color: string; label: string }> }) {
     <div className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-2">
       {items.map((i) => (
         <span key={i.label} className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-[2px]" style={{ background: i.color }} aria-hidden="true" />
+          <span className="inline-block h-2.5 w-2.5 rounded-md" style={{ background: i.color }} aria-hidden="true" />
           {i.label}
         </span>
       ))}
@@ -166,7 +166,7 @@ export function WinRateChart({ chart }: { chart: Chart }) {
               domain={[0, xMax]}
               ticks={ticks}
               tickFormatter={(v: number) => (pctUnit ? `${Math.round(v * 100)}%` : num(v))}
-              axisLine={{ stroke: "#C9C6BA" }}
+              axisLine={{ stroke: "#2A4560" }}
               tickLine={false}
               fontSize={12}
             />
@@ -175,17 +175,17 @@ export function WinRateChart({ chart }: { chart: Chart }) {
               dataKey="label"
               width={yWidth}
               tickLine={false}
-              axisLine={{ stroke: "#C9C6BA" }}
+              axisLine={{ stroke: "#2A4560" }}
               interval={0}
               tick={(props: { x?: number | string; y?: number | string; payload?: { value?: unknown } }) => (
                 <Truncated x={props.x} y={props.y} payload={props.payload} maxChars={maxChars} />
               )}
             />
-            <Tooltip cursor={{ fill: "#EFEDE6" }} content={<TooltipBox chart={chart} />} isAnimationActive={false} />
+            <Tooltip cursor={{ fill: "rgba(142,193,236,0.08)" }} content={<TooltipBox chart={chart} />} isAnimationActive={false} />
             {chart.baseline !== undefined && (
               <ReferenceLine
                 x={chart.baseline}
-                stroke="#0C2338"
+                stroke="#EEF3F8"
                 strokeWidth={1}
                 label={{ value: `${chart.baseline_label ?? "Baseline"} ${pct(chart.baseline)}`, position: "top", fill: INK3, fontSize: 11 }}
               />
@@ -204,7 +204,7 @@ export function WinRateChart({ chart }: { chart: Chart }) {
                   // Solid card-coloured backing so the baseline and grid never run through the digits.
                   return (
                     <g>
-                      <rect x={x - 3} y={y - 13} width={label.length * 7.4 + 6} height={18} fill="#FFFFFF" />
+                      <rect x={x - 3} y={y - 13} width={label.length * 7.4 + 6} height={18} fill="#0D1B29" />
                       <text x={x} y={y} fill={INK2} fontSize={12} fontWeight={600}>
                         {label}
                       </text>
