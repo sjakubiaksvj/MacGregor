@@ -103,21 +103,6 @@ export function DataTrust() {
       </section>
 
       <section className="mt-12 border-t-2 border-navy pt-5">
-        <h2 className="font-serif text-[27px] font-medium text-navy">Where AI was used, and how it is checked</h2>
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
-          {Object.entries(m.ai_provenance).map(([k, v]) => (
-            <Card key={k} className="p-5">
-              <div className="font-mono text-[11px] text-ink-3">{k.replace(/_/g, " ")}</div>
-              <p className="mt-2 text-[14px] leading-6 text-ink-2">{v}</p>
-            </Card>
-          ))}
-        </div>
-        <p className="mt-3 text-[13px] leading-6 text-ink-3">
-          Narratives in this build: {m.narrative_source} Statistics fingerprint <span className="font-mono">{m.facts_hash}</span>.
-        </p>
-      </section>
-
-      <section className="mt-12 border-t-2 border-navy pt-5">
         <h2 className="font-serif text-[27px] font-medium text-navy">The model behind the like-for-like comparison</h2>
         <p className="mt-2 max-w-[70ch] text-[14px] leading-6 text-ink-2">
           Logistic regression on {num(main.n)} decided quotes (pseudo-R² {main.pseudo_r2.toFixed(3)}). How to read the odds ratio: 1.00 means no effect,

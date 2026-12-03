@@ -90,11 +90,6 @@ export function BeliefDrawer({ id, onClose, onOpen }: { id: string | null; onClo
                   <div className="rounded-xl border border-line bg-card p-5">
                     <p className="text-[17px] leading-snug font-semibold text-ink">{h.headline}</p>
                     <p className="mt-2 text-[15px] leading-7 text-ink-2">{h.narrative}</p>
-                    <p className="mt-3 font-mono text-[10.5px] text-ink-3">
-                      {h.narrative_source === "claude-cache"
-                        ? "Text drafted by AI (Claude). Every number in it was checked automatically against the analysis."
-                        : "Text generated from the analysis by fixed templates."}
-                    </p>
                   </div>
 
                   <div className="rounded-xl border border-navy/25 bg-steel-soft p-5" data-testid="drawer-action">
