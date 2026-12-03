@@ -1,115 +1,152 @@
-import NumberFlow from "@number-flow/react";
 import { BeliefCard } from "@/components/BeliefCard";
-import { F, HYP, MODE_LABEL, verdictCounts } from "@/data";
+import { ToneIcon } from "@/components/icons";
+import { Card } from "@/components/ui/card";
+import { F, GROUPS, groupOf, HYP } from "@/data";
 import { num, pct } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import type { Mode } from "@/types";
+import type { Hypothesis } from "@/types";
 
-const ONE_DP = { minimumFractionDigits: 1, maximumFractionDigits: 1 } as const;
+const TILE: Record<string, string> = {
+  driver: "bg-forest text-white hover:bg-[#17573c]",
+  partial: "bg-steel text-white hover:bg-[#234c6e]",
+  myth: "bg-cargo text-white hover:bg-cargo-ink",
+  cannot: "bg-fog-soft text-ink-2 border border-line-strong hover:bg-line",
+};
 
-function Stat({ label, children, note, className }: { label: string; children: React.ReactNode; note?: string; className?: string }) {
+const GROUP_INK: Record<string, string> = { true: "text-forest", "other-cause": "text-cargo-ink", cannot: "text-ink-2" };
+
+/** The picture: all 16 beliefs as tiles, grouped by answer. Each tile opens its belief. */
+function Scoreboard({ onOpen }: { onOpen: (id: string) => void }) {
   return (
-    <div className={cn("flex flex-col justify-between gap-2 p-4", className)}>
-      <div className="text-[12.5px] text-ink-3">{label}</div>
-      <div className="text-[30px] leading-none font-semibold text-navy">{children}</div>
-      {note && <div className="text-xs text-ink-3">{note}</div>}
+    <div className="divide-y divide-line" data-testid="scoreboard">
+      {GROUPS.map((g) => {
+        const hs = F.hypotheses.filter((h) => groupOf(h).id === g.id);
+        return (
+          <div key={g.id} className="grid items-center gap-x-4 gap-y-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[150px_minmax(0,1fr)]">
+            <div className="flex items-baseline gap-2">
+              <span className={cn("w-[1.3em] text-[36px] leading-none font-semibold", GROUP_INK[g.id])}>{hs.length}</span>
+              <span className="text-[14px] leading-tight text-ink-2">{g.short}</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {hs.map((h) => (
+                <button
+                  key={h.id}
+                  type="button"
+                  onClick={() => onOpen(h.id)}
+                  title={h.card.question}
+                  aria-label={`${h.card.question} ${h.verdict}`}
+                  className={cn("flex h-11 w-11 cursor-pointer items-center justify-center rounded-[3px] font-mono text-[12px] font-medium transition-colors", TILE[h.tone])}
+                >
+                  {h.id}
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
 
-export function Findings({ mode, onOpen, onMode }: { mode: Mode; onOpen: (id: string) => void; onMode: (m: Mode) => void }) {
+function FirstActions({ onPlaybook }: { onPlaybook: () => void }) {
+  return (
+    <section className="mt-12" aria-labelledby="first-actions">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="first-actions" className="font-serif text-[28px] leading-tight font-medium text-navy">
+          Start with these three
+        </h2>
+        <button type="button" onClick={onPlaybook} className="cursor-pointer text-[14px] font-medium text-steel hover:underline">
+          All six actions →
+        </button>
+      </div>
+      <ol className="mt-4 grid gap-4 md:grid-cols-3">
+        {F.playbook.slice(0, 3).map((l) => (
+          <li key={l.rank}>
+            <Card className="flex h-full flex-col p-5">
+              <div className="flex items-center gap-3">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-[14px] font-semibold text-white">{l.rank}</span>
+                <h3 className="text-[17px] leading-snug font-semibold text-ink">{l.lever}</h3>
+              </div>
+              <p className="mt-3 flex-1 text-[14.5px] leading-6 text-ink">{l.do}</p>
+              <p className="mt-3 border-t border-line pt-3 text-[13px] leading-5 text-ink-3">{l.evidence}</p>
+            </Card>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Group({ g, onOpen }: { g: (typeof GROUPS)[number]; onOpen: (id: string) => void }) {
+  const hs: Hypothesis[] = F.hypotheses.filter((h) => groupOf(h).id === g.id);
+  const tone = g.id === "true" ? "driver" : g.id === "other-cause" ? "myth" : "cannot";
+  return (
+    <section id={`group-${g.id}`} className="scroll-mt-24 pt-12" data-testid={`group-${g.id}`}>
+      <div className="flex items-start gap-3">
+        <ToneIcon tone={tone} width={22} height={22} className={cn("mt-1 shrink-0", GROUP_INK[g.id])} />
+        <div>
+          <h2 className="font-serif text-[28px] leading-tight font-medium text-navy">
+            {g.title} <span className="text-ink-3">({hs.length})</span>
+          </h2>
+          <p className="mt-1 max-w-[68ch] text-[15px] leading-6 text-ink-2">{g.blurb}</p>
+        </div>
+      </div>
+      <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {hs.map((h) => (
+          <BeliefCard key={h.id} h={h} onOpen={onOpen} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Findings({ onOpen, onPlaybook }: { onOpen: (id: string) => void; onPlaybook: () => void }) {
   const m = F.meta;
-  const c = verdictCounts();
   const s16 = HYP.H16.stats as Record<string, number>;
   return (
     <>
-      <section className="pt-10 pb-10 sm:pt-14">
-        <p className="font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase">
-          Quote win/loss audit · data extract {m.data_extract_date} · {num(m.quotes)} quotes
-        </p>
-        <h1 className="mt-3 max-w-[20ch] font-serif text-[40px] leading-[1.04] font-medium text-navy sm:text-[52px]">{m.title}</h1>
-        <p className="mt-3 max-w-[60ch] font-serif text-[19px] leading-snug text-ink-2 sm:text-[21px]">{m.subtitle}.</p>
-
-        <div className="mt-9 grid gap-8 lg:grid-cols-[1.35fr_1fr]">
+      <section className="pt-10 sm:pt-12">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-end">
           <div>
-            <h2 className="mb-2 font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase">Executive summary</h2>
-            <p className="text-[16px] leading-7 text-ink" data-testid="executive-summary">
-              {F.executive_summary}
+            <h1 className="font-serif text-[40px] leading-[1.05] font-medium text-balance text-navy sm:text-[50px]">{m.title}</h1>
+            <p className="mt-4 max-w-[46ch] text-[17px] leading-7 text-ink-2">
+              We checked {m.n_hypotheses} things sales often say about lost quotes against {num(m.decided_quotes)} quotes that were won or lost. Open any
+              square or card to see why.
             </p>
-            <p className="mt-4 text-[13.5px] leading-6 text-ink-3">
-              Every belief is shown twice. <strong className="font-semibold text-ink-2">{MODE_LABEL.raw}</strong> is what a simple pivot table of the export
-              suggests. <strong className="font-semibold text-ink-2">{MODE_LABEL.controlled}</strong> compares quotes that are alike in price, size, product line,
-              account and office, so one factor is not blamed for another.{" "}
-              <button type="button" className="cursor-pointer font-medium text-steel underline-offset-4 hover:underline" onClick={() => onMode(mode === "raw" ? "controlled" : "raw")}>
-                {mode === "raw" ? "Show the like-for-like comparison" : "Show the simple pivot"}
-              </button>
+            <p className="mt-5 flex items-baseline gap-3">
+              <span className="text-[44px] leading-none font-semibold text-navy" data-testid="win-rate">
+                {pct(m.baseline_win_rate)}
+              </span>
+              <span className="text-[14px] leading-snug text-ink-3">
+                of quotes are won
+                <br />
+                {num(m.won_quotes)} of {num(m.decided_quotes)}, not counting {num(s16.abandoned)} with no decision
+              </span>
             </p>
           </div>
-          <div className="grid grid-cols-2 self-start rounded-[3px] border border-line bg-card [&>*:nth-child(-n+2)]:border-b [&>*:nth-child(odd)]:border-r [&>*]:border-line">
-            <Stat
-              label="Win rate (won ÷ won + lost)"
-              note={`${num(m.won_quotes)} won of ${num(m.decided_quotes)} decided. ${num(s16.abandoned)} abandoned and ${num(s16.open)} open quotes are left out; counting abandoned as lost would give ${pct(s16.win_rate_if_abandoned_counted_as_lost)}.`}
-            >
-              <NumberFlow value={Number((m.baseline_win_rate * 100).toFixed(1))} format={ONE_DP} suffix="%" locales="en-US" />
-            </Stat>
-            <Stat label="Beliefs confirmed" note={`of ${m.n_hypotheses} tested${c.partly ? `, plus ${c.partly} partly confirmed` : ""}`}>
-              <span className="text-forest">
-                <NumberFlow value={c.confirmed} />
-              </span>
-            </Stat>
-            <Stat label="Real gap, wrong cause" note="the pattern is real, the explanation sales gives is not">
-              <span className={c.wrongCause ? "text-cargo-ink" : undefined}>
-                <NumberFlow value={c.wrongCause} />
-              </span>
-            </Stat>
-            <Stat label="Cannot test with this export" note="the export lacks the fields">
-              <NumberFlow value={c.cannot} />
-            </Stat>
-          </div>
+          <Card className="p-5 sm:p-6">
+            <Scoreboard onOpen={onOpen} />
+          </Card>
         </div>
-
-        <nav className="mt-9 flex flex-wrap gap-2" aria-label="Business pillars">
-          {F.pillars.map((p, i) => (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => document.getElementById(`pillar-${p.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}
-              className="cursor-pointer rounded-[3px] border border-line bg-card px-3 py-1.5 text-[13px] text-ink-2 hover:border-line-strong hover:text-ink"
-            >
-              <span className="mr-1.5 font-mono text-[11px] text-ink-3">{String(i + 1).padStart(2, "0")}</span>
-              {p.title}
-            </button>
-          ))}
-        </nav>
       </section>
 
-      <div className="space-y-14 pb-6">
-        {F.pillars.map((p, i) => {
-          const hs = F.hypotheses.filter((h) => h.pillar === p.id);
-          const confirmed = hs.filter((h) => h.tone === "driver").length;
-          const wrong = hs.filter((h) => h.tone === "myth").length;
-          const cannot = hs.filter((h) => h.tone === "cannot").length;
-          return (
-            <section key={p.id} id={`pillar-${p.id}`} className="scroll-mt-32 border-t-2 border-navy pt-5" data-testid={`pillar-${p.id}`}>
-              <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
-                <div>
-                  <div className="font-mono text-[11px] tracking-[0.08em] text-ink-3">PILLAR {String(i + 1).padStart(2, "0")}</div>
-                  <h2 className="mt-1.5 font-serif text-[27px] leading-tight font-medium text-navy">{p.title}</h2>
-                  <p className="mt-2 text-[14px] leading-6 text-ink-2">{p.blurb}</p>
-                  <p className="mt-3 text-xs text-ink-3">
-                    {hs.length} beliefs · {confirmed} confirmed{wrong ? ` · ${wrong} wrong cause` : ""}{cannot ? ` · ${cannot} cannot test` : ""}
-                  </p>
-                </div>
-                <div className="grid gap-4 md:grid-cols-2">
-                  {hs.map((h) => (
-                    <BeliefCard key={h.id} h={h} mode={mode} onOpen={onOpen} />
-                  ))}
-                </div>
-              </div>
-            </section>
-          );
-        })}
-      </div>
+      <FirstActions onPlaybook={onPlaybook} />
+
+      {GROUPS.map((g) => (
+        <Group key={g.id} g={g} onOpen={onOpen} />
+      ))}
+
+      <details className="mt-12 rounded-[3px] border border-line bg-card p-5">
+        <summary className="cursor-pointer text-[15px] font-medium text-steel select-none">Read the whole summary in words</summary>
+        <p className="mt-3 max-w-[75ch] text-[15.5px] leading-7 text-ink" data-testid="executive-summary">
+          {F.executive_summary}
+        </p>
+        <p className="mt-3 max-w-[75ch] text-[14px] leading-6 text-ink-3">
+          How to read the answers: a simple pivot table can make a factor look guilty when something else is behind it (big quotes, for example, also
+          have many lines). Each belief is therefore also checked by comparing quotes that are alike in price, size, product line, account and office.
+          Both views are inside every card.
+        </p>
+      </details>
     </>
   );
 }

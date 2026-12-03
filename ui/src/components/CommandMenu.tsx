@@ -1,26 +1,23 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Command } from "cmdk";
 import { IconSearch, ToneIcon } from "@/components/icons";
-import { F, PILLAR_TITLE } from "@/data";
-import type { Mode } from "@/types";
+import { F, GROUPS, PILLAR_TITLE } from "@/data";
 
 export type View = "findings" | "playbook" | "data";
 
 interface Props {
   open: boolean;
   onOpenChange: (o: boolean) => void;
-  mode: Mode;
   onBelief: (id: string) => void;
   onView: (v: View) => void;
-  onPillar: (pillarId: string) => void;
-  onToggleMode: () => void;
+  onGroup: (groupId: string) => void;
 }
 
 const itemCls =
   "flex cursor-pointer items-center gap-3 rounded-[3px] px-3 py-2 text-[14px] text-ink outline-none aria-disabled:opacity-50";
 
 /** Ctrl+K / Cmd+K palette. Business titles first; refs (H1…H16) and verdicts are searchable keywords. */
-export function CommandMenu({ open, onOpenChange, mode, onBelief, onView, onPillar, onToggleMode }: Props) {
+export function CommandMenu({ open, onOpenChange, onBelief, onView, onGroup }: Props) {
   const run = (fn: () => void) => {
     onOpenChange(false);
     fn();
@@ -54,40 +51,32 @@ export function CommandMenu({ open, onOpenChange, mode, onBelief, onView, onPill
                   <Command.Item
                     key={h.id}
                     value={`${h.business_title} ${h.id}`}
-                    keywords={[h.ref, h.id, h.verdict, h.raw_verdict, h.belief, PILLAR_TITLE[h.pillar]]}
+                    keywords={[h.ref, h.id, h.verdict, h.card.question, h.belief, PILLAR_TITLE[h.pillar]]}
                     onSelect={() => run(() => onBelief(h.id))}
                     className={itemCls}
                   >
                     <ToneIcon tone={h.tone} className={h.tone === "driver" ? "text-forest" : h.tone === "myth" ? "text-cargo" : "text-fog"} />
-                    <span className="min-w-0 flex-1 truncate">{h.business_title}</span>
+                    <span className="min-w-0 flex-1 truncate">{h.card.question}</span>
                     <span className="shrink-0 text-xs text-ink-3">{h.verdict}</span>
                     <span className="w-[56px] shrink-0 text-right font-mono text-[11px] text-ink-3">{h.ref}</span>
                   </Command.Item>
                 ))}
               </Command.Group>
               <Command.Group heading="Views">
-                <Command.Item value="Findings by business pillar" onSelect={() => run(() => onView("findings"))} className={itemCls}>
-                  Findings by business pillar
+                <Command.Item value="Overview" keywords={["findings", "beliefs"]} onSelect={() => run(() => onView("findings"))} className={itemCls}>
+                  Overview
                 </Command.Item>
-                <Command.Item value="Sales Manager Action Playbook" keywords={["actions", "levers", "what to do"]} onSelect={() => run(() => onView("playbook"))} className={itemCls}>
-                  Sales Manager Action Playbook
+                <Command.Item value="What to do" keywords={["actions", "levers", "playbook"]} onSelect={() => run(() => onView("playbook"))} className={itemCls}>
+                  What to do
                 </Command.Item>
-                <Command.Item value="Data Trust and Hygiene" keywords={["data quality", "traps", "model", "method"]} onSelect={() => run(() => onView("data"))} className={itemCls}>
-                  Data Trust &amp; Hygiene
-                </Command.Item>
-                <Command.Item
-                  value={`Switch to ${mode === "raw" ? "Like-for-like comparison" : "Simple pivot"}`}
-                  keywords={["toggle", "raw", "controlled", "reality", "intuition"]}
-                  onSelect={() => run(onToggleMode)}
-                  className={itemCls}
-                >
-                  Switch to {mode === "raw" ? "Like-for-like comparison" : "Simple pivot"}
+                <Command.Item value="How we checked the data" keywords={["data quality", "traps", "model", "method", "hygiene"]} onSelect={() => run(() => onView("data"))} className={itemCls}>
+                  How we checked the data
                 </Command.Item>
               </Command.Group>
-              <Command.Group heading="Business pillars">
-                {F.pillars.map((p) => (
-                  <Command.Item key={p.id} value={`Pillar ${p.title}`} keywords={[p.blurb]} onSelect={() => run(() => onPillar(p.id))} className={itemCls}>
-                    {p.title}
+              <Command.Group heading="Answers">
+                {GROUPS.map((g) => (
+                  <Command.Item key={g.id} value={g.title} keywords={[g.blurb, g.short]} onSelect={() => run(() => onGroup(g.id))} className={itemCls}>
+                    {g.title}
                   </Command.Item>
                 ))}
               </Command.Group>

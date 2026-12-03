@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Drawer } from "vaul";
+import { CardBars, MissingNote } from "@/components/BeliefCard";
 import { Comparison } from "@/components/Comparison";
 import { IconClose } from "@/components/icons";
 import { BreakdownTables, StatsPanel } from "@/components/StatsPanel";
@@ -13,25 +14,19 @@ import type { Hypothesis, Mode } from "@/types";
 function Section({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
     <section className={cn("border-t border-line pt-5", className)}>
-      <h3 className="mb-3 font-mono text-[11px] font-medium tracking-[0.08em] text-ink-3 uppercase">{title}</h3>
+      <h3 className="mb-3 text-[15px] font-semibold text-ink">{title}</h3>
       {children}
     </section>
   );
 }
 
-function ChartPanel({ h, view, active }: { h: Hypothesis; view: Mode; active: boolean }) {
+function ChartPanel({ h, view }: { h: Hypothesis; view: Mode }) {
   const chart = h.chart[view];
   const cmp = view === "raw" ? h.raw : h.controlled;
   return (
-    <div className={cn("rounded-[3px] border bg-card", active ? "border-navy/40" : "border-line")} data-testid={`chart-${view}`}>
-      <div className={cn("h-[3px]", active ? "bg-navy" : "bg-transparent")} />
+    <div className="rounded-[3px] border border-line bg-card" data-testid={`chart-${view}`}>
       <div className="p-4">
-        <div className="mb-1 flex items-center justify-between gap-3">
-          <span className="font-mono text-[11px] tracking-[0.06em] text-ink-3 uppercase">
-            {view === "raw" ? "Simple pivot" : "Like-for-like comparison"}
-          </span>
-          {active && <span className="hidden font-mono text-[10.5px] whitespace-nowrap text-navy sm:inline">shown on cards</span>}
-        </div>
+        <p className="mb-1 text-[13px] font-medium text-ink-3">{view === "raw" ? "At first sight (a simple pivot table)" : "Comparing like with like"}</p>
         <h4 className="text-[15px] leading-snug font-semibold text-ink">{chart.title}</h4>
         <p className="mb-3 text-xs text-ink-3">{unitCaption(chart)}</p>
         <WinRateChart chart={chart} />
@@ -50,7 +45,7 @@ function ChartPanel({ h, view, active }: { h: Hypothesis; view: Mode; active: bo
   );
 }
 
-export function BeliefDrawer({ id, mode, onClose }: { id: string | null; mode: Mode; onClose: () => void }) {
+export function BeliefDrawer({ id, onClose }: { id: string | null; onClose: () => void }) {
   // Keep the last belief rendered while the drawer animates closed.
   const [shown, setShown] = useState<Hypothesis | null>(id ? HYP[id] : null);
   useEffect(() => {
@@ -81,15 +76,13 @@ export function BeliefDrawer({ id, mode, onClose }: { id: string | null; mode: M
               <div className="flex-1 overflow-y-auto px-6 pt-6 pb-16" data-vaul-no-drag>
                 <div className="mx-auto max-w-[860px] space-y-7">
                   <header>
-                    <Drawer.Title className="font-serif text-[30px] leading-tight font-medium text-navy">{h.business_title}</Drawer.Title>
-                    <Drawer.Description className="mt-2 font-serif text-[17px] leading-snug text-ink-2 italic">
-                      Sales belief: “{h.belief}”
+                    <p className="text-[13px] text-ink-3">{h.business_title}</p>
+                    <Drawer.Title className="mt-1 font-serif text-[30px] leading-tight font-medium text-balance text-navy">{h.card.question}</Drawer.Title>
+                    <Drawer.Description className="mt-2 text-[15px] leading-snug text-ink-2">
+                      As sales put it: “{h.belief}”. {h.why_sales_believe}
                     </Drawer.Description>
-                    <div className="mt-4 flex flex-wrap items-center gap-2">
-                      <VerdictChip h={h} mode="raw" />
-                      <span className="text-ink-3" aria-hidden="true">→</span>
+                    <div className="mt-4">
                       <VerdictChip h={h} mode="controlled" />
-                      {h.flips && <span className="font-mono text-[11px] text-cargo-ink">the gap is real, the explanation is not</span>}
                     </div>
                   </header>
 
@@ -103,13 +96,18 @@ export function BeliefDrawer({ id, mode, onClose }: { id: string | null; mode: M
                     </p>
                   </div>
 
-                  <div className="grid gap-4">
-                    <ChartPanel h={h} view="raw" active={mode === "raw"} />
-                    <ChartPanel h={h} view="controlled" active={mode === "controlled"} />
+                  <div className="rounded-[3px] border border-navy/25 bg-steel-soft p-5" data-testid="drawer-action">
+                    <p className="text-[13px] font-medium text-steel">What to do</p>
+                    <p className="mt-1 text-[16px] leading-7 text-ink">{h.action}</p>
                   </div>
 
-                  <Section title="What sales should do">
-                    <p className="border-l-2 border-navy pl-4 text-[15px] leading-7 text-ink">{h.action}</p>
+                  {h.card.missing ? <MissingNote text={h.card.missing} /> : <CardBars h={h} className="rounded-[3px] border border-line bg-card p-5" />}
+
+                  <Section title="The numbers behind it">
+                    <div className="grid gap-4 lg:grid-cols-2">
+                      <ChartPanel h={h} view="raw" />
+                      <ChartPanel h={h} view="controlled" />
+                    </div>
                   </Section>
 
                   <Section title="What the data cannot say">
@@ -123,12 +121,17 @@ export function BeliefDrawer({ id, mode, onClose }: { id: string | null; mode: M
                     </ul>
                   </Section>
 
-                  <Section title="Does it hold in every product line and office?">
-                    <BreakdownTables bd={h.breakdowns} />
-                  </Section>
+                  <details className="border-t border-line pt-5" data-testid="breakdown-details">
+                    <summary className="cursor-pointer text-[14px] font-medium text-steel select-none hover:underline">
+                      Does it hold in every product line and office?
+                    </summary>
+                    <div className="mt-4">
+                      <BreakdownTables bd={h.breakdowns} />
+                    </div>
+                  </details>
 
                   <details className="group border-t border-line pt-5" data-testid="analyst-details">
-                    <summary className="cursor-pointer font-mono text-[11px] font-medium tracking-[0.08em] text-steel uppercase select-none hover:underline">
+                    <summary className="cursor-pointer text-[14px] font-medium text-steel select-none hover:underline">
                       For analysts: how it was tested, and every statistic
                     </summary>
                     <dl className="mt-4 grid gap-3 text-[14px] leading-6">

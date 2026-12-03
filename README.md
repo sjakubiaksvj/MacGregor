@@ -7,6 +7,9 @@ says which hold up, which show a real gap with the wrong explanation, and which 
 (no server, no network, fonts and data inlined) in any current browser on Windows and macOS. It is aimed at a regional sales manager reading
 alone. Analysts get the long form in [`outputs/CORRELATIONS_BRIEF.md`](outputs/CORRELATIONS_BRIEF.md).
 
+The same page is also published as a private Claude artifact (*Quote Win-Loss Audit*), which claude.ai can share or install as a
+desktop app. It is the same build; links inside it use plain hashes (`#playbook`, `#findings-H5`) so they work there too.
+
 > All data is dummy data made up for the assignment. No company, person, ship or number in it is real.
 
 ## The answer in one paragraph
@@ -42,8 +45,12 @@ These are patterns in past quotes, not proof that changing one thing changes the
 | H15 | Long delivery times lose quotes | Cannot test | **Cannot test** | The export has no quoted lead time. The proxies are reported but do not decide the question. |
 | H16 | Many "lost" quotes are abandoned projects | Looks true | **Partly confirmed** | 1,411 quotes ended with no decision and are not counted as losses; 49.6% of Closed Lost have no reason, so the rest cannot be judged. |
 
-The page has a switch at the top: **Simple pivot ↔ Like-for-like comparison**. It turns the whole report between "what a
-pivot table shows" and "what holds when similar quotes are compared". H5, H8 and H13 change verdict when you flip it.
+The page opens on one screen a manager can read in a minute: the win rate, all 16 beliefs as tiles sorted into *true*,
+*real gap, other cause* and *can't tell yet*, and the three actions to start with. Each belief is a card with the belief as a
+plain question, at most two small comparisons and one sentence. "See why" opens the full story: what to do first, then the
+numbers both ways ("at first sight" as a pivot table shows them, and "comparing like with like"), what the data cannot say,
+and, folded away, the office breakdown and every statistic for analysts. H5, H8 and H13 are the beliefs where the two views
+disagree.
 
 ## Run it
 
@@ -91,7 +98,7 @@ python qa/browser_qa.py                   # headless Chromium over file://, scre
 `qa/browser_qa.py` fails on any of these:
 
 - a console error or page error, or any network request;
-- the reality switch not flipping H5/H7/H8/H13;
+- H5, H8 and H13 not sorted under *real gap, other cause*, or a group with the wrong number of cards;
 - the analysis drawer not opening with its charts;
 - Ctrl+K search not finding a belief by its `H` number;
 - hash deep links not working;
@@ -141,7 +148,7 @@ mappings/*.json ─┘  fan-out + 6 traps     clean_part_lines  (69,024 rows, on
 
 ## The join fan-out and six data traps
 
-All numbers below are recomputed on every run and shown on the *Data Trust & Hygiene* page.
+All numbers below are recomputed on every run and shown on the *How we checked the data* page.
 
 | # | Trap | What is wrong | Fix |
 |---|---|---|---|

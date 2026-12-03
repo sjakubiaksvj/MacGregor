@@ -2,7 +2,7 @@
   "meta": {
     "title": "Why do we win or lose quotes?",
     "subtitle": "Sixteen sales beliefs tested against the quote export",
-    "generated_at": "2026-12-03 16:05 UTC",
+    "generated_at": "2026-12-03 16:16 UTC",
     "data_extract_date": "2026-11-15",
     "data_note": "Dummy data made up for the assignment; not MacGregor data.",
     "quotes": 15000,
@@ -629,6 +629,28 @@
       "tone": "driver",
       "raw_verdict": "Looks weak",
       "flips": false,
+      "card": {
+        "question": "Do we lose because our price is too high?",
+        "missing": null,
+        "views": [
+          {
+            "title": "Part lines, compared with what we usually charge for the same part",
+            "unit": "line",
+            "rows": [
+              {
+                "label": "Priced lowest",
+                "rate": 0.4442,
+                "n": 12137
+              },
+              {
+                "label": "Priced highest",
+                "rate": 0.2506,
+                "n": 12137
+              }
+            ]
+          }
+        ]
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "Sales say we lose on price. Raw euro prices hide it: the most expensive fifth of lines is ordered 31.6% of the time against 35.3% for the cheapest. Compare each line with what we usually charge for the same part and the gap is 19.4 points: 44.4% for the lowest-priced fifth versus 25.1% for the highest. Like for like (same line count, value, product line, account and office), a quote at the usual price wins 40.3% and one 10% above it 33.7%."
     },
@@ -921,6 +943,28 @@
       "tone": "driver",
       "raw_verdict": "Looks true",
       "flips": false,
+      "card": {
+        "question": "Is our discount too low?",
+        "missing": null,
+        "views": [
+          {
+            "title": "Part lines, by discount to list price",
+            "unit": "line",
+            "rows": [
+              {
+                "label": "10%+ below list price",
+                "rate": 0.4691,
+                "n": 2230
+              },
+              {
+                "label": "10%+ above list price",
+                "rate": 0.2456,
+                "n": 3587
+              }
+            ]
+          }
+        ]
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "Lines sold 10%+ below list are ordered 46.9% of the time; lines 10%+ above list 24.6%, and the gap holds outside Compressors (49.2% vs 26.5%). Only 23.4% of lines have a list price at all. Where it exists, discount to list and price against the part's usual price move together almost perfectly, so the data cannot say which one customers react to. Treat them as one price lever."
     },
@@ -1253,6 +1297,28 @@
       "tone": "driver",
       "raw_verdict": "Looks true",
       "flips": false,
+      "card": {
+        "question": "Do we quote too slowly?",
+        "missing": null,
+        "views": [
+          {
+            "title": "Quotes, by days from request to quote",
+            "unit": "quote",
+            "rows": [
+              {
+                "label": "Answered in 0–3 days",
+                "rate": 0.4267,
+                "n": 3668
+              },
+              {
+                "label": "Answered after 11–30 days",
+                "rate": 0.2222,
+                "n": 162
+              }
+            ]
+          }
+        ]
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "Quotes created within 0–3 days of the customer's request win 42.7%; those taking 11–30 days win 22.2%. It holds in every product line and like for like: with price, size, product line and account the same, a 2-day answer wins 42.5% and a 12-day answer 26.0%, about 1.6 points per extra day. Only 5,662 of 13,262 decided quotes have a request date, and the 2025-09-12 migration batch is left out because its dates are not real."
     },
@@ -1649,6 +1715,28 @@
       "tone": "driver",
       "raw_verdict": "Looks true",
       "flips": false,
+      "card": {
+        "question": "Do some customers prefer competitors?",
+        "missing": null,
+        "views": [
+          {
+            "title": "The 10 accounts that win far less than expected",
+            "unit": "quote",
+            "rows": [
+              {
+                "label": "Similar quotes usually win",
+                "rate": 0.3694,
+                "n": 434
+              },
+              {
+                "label": "These accounts actually win",
+                "rate": 0.1659,
+                "n": 434
+              }
+            ]
+          }
+        ]
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "Across 214 accounts with 20+ decided quotes, win rates run from 3.2% to 67.7%. Most of that spread is price and product mix, but not all: 10 accounts still win far less than similar quotes usually do (16.6% vs 36.9%, 434 quotes). The largest is Halvard Maritime Group (4 accounts, 189 quotes, 19.6% won vs 38.5% expected). About 1 of the 214 accounts would be flagged by chance."
     },
@@ -2096,6 +2184,44 @@
       "tone": "myth",
       "raw_verdict": "Looks true",
       "flips": true,
+      "card": {
+        "question": "Are some kinds of parts uncompetitive?",
+        "missing": null,
+        "views": [
+          {
+            "title": "At first sight",
+            "unit": "line",
+            "rows": [
+              {
+                "label": "All other part families",
+                "rate": 0.3584,
+                "n": 47000
+              },
+              {
+                "label": "5 weakest families (all Compressor)",
+                "rate": 0.2679,
+                "n": 13683
+              }
+            ]
+          },
+          {
+            "title": "Outside Compressors",
+            "unit": "line",
+            "rows": [
+              {
+                "label": "Easy to copy",
+                "rate": 0.3614,
+                "n": 25800
+              },
+              {
+                "label": "Hard to copy",
+                "rate": 0.3471,
+                "n": 5768
+              }
+            ]
+          }
+        ]
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "The five lowest-winning part families all belong to the Compressor line and are ordered 26.8% of the time against 35.8% for the rest, which looks like proof that some categories are uncompetitive. Outside Compressors the pattern disappears: easy-to-copy wear parts win 36.1% and proprietary parts 34.7%, and every other family sits between 33.2% and 38.4%. The gap is real, but it belongs to the product line, not to how easy a part is to copy."
     },
@@ -2433,6 +2559,28 @@
       "tone": "driver",
       "raw_verdict": "Looks true",
       "flips": false,
+      "card": {
+        "question": "Are quotes with many lines harder to win?",
+        "missing": null,
+        "views": [
+          {
+            "title": "Quotes, by number of part lines",
+            "unit": "quote",
+            "rows": [
+              {
+                "label": "1 part line",
+                "rate": 0.4392,
+                "n": 2967
+              },
+              {
+                "label": "11+ part lines",
+                "rate": 0.3212,
+                "n": 1130
+              }
+            ]
+          }
+        ]
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "Single-line quotes win 43.9%; quotes with 11 or more part lines win 32.1%. Unlike quote value, this holds like for like: with the same value, price, product line and account, each doubling of part lines costs about 3.0 points, from 45.2% for a 1-line quote to 34.5% for a 13-line quote."
     },
@@ -2681,6 +2829,11 @@
       "tone": "cannot",
       "raw_verdict": "Looks true",
       "flips": false,
+      "card": {
+        "question": "Do we lose because we don't offer enough of the portfolio?",
+        "missing": "What we offer and what the ship still needs. We only see MacGregor equipment already on board.",
+        "views": []
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "Quotes for ships with three MacGregor equipment types win 33.9% against 42.2% for two-type ships. But 100% of three-type ships carry an air compressor, so they attract the weak Compressor line; outside Compressors the gap shrinks to 3.2 points and could be chance. More importantly, the belief is about what we offer, and the export only records what is installed, so it cannot be tested either way."
     },
@@ -2999,6 +3152,44 @@
       "tone": "myth",
       "raw_verdict": "Looks true",
       "flips": true,
+      "card": {
+        "question": "Do large quotes win less?",
+        "missing": null,
+        "views": [
+          {
+            "title": "At first sight",
+            "unit": "quote",
+            "rows": [
+              {
+                "label": "Smallest fifth",
+                "rate": 0.4448,
+                "n": 2653
+              },
+              {
+                "label": "Largest fifth",
+                "rate": 0.349,
+                "n": 2653
+              }
+            ]
+          },
+          {
+            "title": "Same number of lines",
+            "unit": "quote",
+            "rows": [
+              {
+                "label": "€572 quote",
+                "rate": 0.3981,
+                "n": 2653
+              },
+              {
+                "label": "€23,289 quote",
+                "rate": 0.4061,
+                "n": 2653
+              }
+            ]
+          }
+        ]
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "The largest fifth of quotes wins 34.9% against 44.5% for the smallest, so big quotes look harder to win. But big quotes almost always have many lines. Like for like (same line count, price, product line and account), value makes no difference: 39.8% for a €572 quote and 40.6% for a €23,289 quote."
     },
@@ -3371,6 +3562,28 @@
       "tone": "driver",
       "raw_verdict": "Looks true",
       "flips": false,
+      "card": {
+        "question": "Do existing customer relationships help us win?",
+        "missing": null,
+        "views": [
+          {
+            "title": "Quotes, by earlier wins with the same customer",
+            "unit": "quote",
+            "rows": [
+              {
+                "label": "11+ earlier wins",
+                "rate": 0.4378,
+                "n": 7030
+              },
+              {
+                "label": "First-time buyers",
+                "rate": 0.3448,
+                "n": 699
+              }
+            ]
+          }
+        ]
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "Customers with 11 or more earlier wins convert 43.8% of quotes; first-time buyers convert 34.5%. Priority (A) accounts win 53.4%, unclassified customers 33.6%. Part of the gap is price: unclassified customers are quoted 3.8% above the part's usual price, Priority accounts 0.9% below it. Like for like (same price, size, product line and office), the history still matters: 33.7% for a first-time buyer vs 42.4% for a customer with 31 earlier wins."
     },
@@ -3719,6 +3932,11 @@
       "tone": "cannot",
       "raw_verdict": "Looks true",
       "flips": false,
+      "card": {
+        "question": "Do some salespeople perform differently?",
+        "missing": "Who handled each quote. Teams look different at first, but not once similar quotes are compared.",
+        "views": []
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "There is no salesperson field in the data. The closest proxy, the 16 sales teams, ranges from 29.8% to 43.7%, but like for like (same price, size, product line, account and office) the lowest and highest teams come out at 35.5% and 43.2%, and the team adds nothing beyond the office (p = 0.28). The team also changes between lines on 71% of quotes. Key account managers do differ, but that reflects the customers each KAM owns, not how they quote."
     },
@@ -4091,6 +4309,28 @@
       "tone": "driver",
       "raw_verdict": "Looks true",
       "flips": false,
+      "card": {
+        "question": "Are we uncompetitive on certain products?",
+        "missing": null,
+        "views": [
+          {
+            "title": "Quotes, by product line",
+            "unit": "quote",
+            "rows": [
+              {
+                "label": "All other product lines",
+                "rate": 0.427,
+                "n": 10280
+              },
+              {
+                "label": "Compressors",
+                "rate": 0.3169,
+                "n": 2982
+              }
+            ]
+          }
+        ]
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "GSD Compressors wins 31.7% of decided quotes against 42.7% for all other product lines (26.8% vs 35.8% counted per part line). It is not a pricing issue: compressor parts are quoted 0.4% above the part's usual price, much like other parts (0.6% above). Like for like (same price, size, account and office), a compressor quote wins 31.8% against 42.5% for a standard spare-parts quote. The gap shows up in every office, though it nearly closes in M08 (37.7% vs 39.5%)."
     },
@@ -4459,6 +4699,28 @@
       "tone": "driver",
       "raw_verdict": "Looks true",
       "flips": false,
+      "card": {
+        "question": "Do risks stack up on the same quote?",
+        "missing": null,
+        "views": [
+          {
+            "title": "Late (over 3 days), 10%+ above usual price, 11+ lines",
+            "unit": "quote",
+            "rows": [
+              {
+                "label": "None of the three",
+                "rate": 0.4645,
+                "n": 2521
+              },
+              {
+                "label": "All three",
+                "rate": 0.1972,
+                "n": 71
+              }
+            ]
+          }
+        ]
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "Quotes sent within 3 days, at the part's usual price and with up to 10 part lines win 46.5%; quotes that are late, have a line 10% or more above its usual price and have 11+ lines win 19.7%. Each risk costs about the same whether or not the others are present, so fixing any one of them helps on its own. Like for like (same product line, account and office): 46.5% with no risk and 21.2% with all three. 13.7% of quotes carry two or more risks."
     },
@@ -4703,6 +4965,44 @@
       "tone": "myth",
       "raw_verdict": "Looks true",
       "flips": true,
+      "card": {
+        "question": "Does the type of package change the outcome?",
+        "missing": null,
+        "views": [
+          {
+            "title": "At first sight",
+            "unit": "quote",
+            "rows": [
+              {
+                "label": "Spare Parts Express",
+                "rate": 0.4317,
+                "n": 2613
+              },
+              {
+                "label": "Compressors",
+                "rate": 0.3169,
+                "n": 2982
+              }
+            ]
+          },
+          {
+            "title": "The other three packages",
+            "unit": "quote",
+            "rows": [
+              {
+                "label": "Spare Parts Express",
+                "rate": 0.4317,
+                "n": 2613
+              },
+              {
+                "label": "Spare Parts",
+                "rate": 0.4248,
+                "n": 5080
+              }
+            ]
+          }
+        ]
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "Across all four packages, win rates range from 31.7% (Compressors) to 43.2%, which makes packaging look important. The whole spread comes from Compressors (H11). Spare Parts, Spare Parts Express and Service Package all win between 42.5% and 43.2%, a difference that could easily be chance (p = 0.85)."
     },
@@ -4960,6 +5260,11 @@
       "tone": "cannot",
       "raw_verdict": "Looks true",
       "flips": false,
+      "card": {
+        "question": "Do bought-in parts lose more than stocked parts?",
+        "missing": "Stock on the day we quoted. The only stock file was taken after every quote was decided.",
+        "views": []
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "Lines for parts in stock today win 34.7%; parts not in the stock table win 32.3%, a 2.5 points gap. The stock file is one snapshot from 2026-11-15, after all these quotes were decided, so it cannot show whether the part was on the shelf when we quoted. Treat the gap as a reason to collect stock history, not as proof."
     },
@@ -5209,6 +5514,11 @@
       "tone": "cannot",
       "raw_verdict": "Cannot test",
       "flips": false,
+      "card": {
+        "question": "Do long delivery times lose quotes?",
+        "missing": "The promised delivery date. It is not in the export.",
+        "views": []
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "The export has no quoted lead time, so this belief cannot be tested. The available proxies are weak: 'Delivery time or location' is the Salesforce loss reason on 9.0% of Closed Lost quotes, and SAP code Y2 'Delivery time too long' sits on 13.4% of lost part lines. The express product line wins 43.2% against 42.5% for standard spare parts, which does not suggest delivery speed decides many deals."
     },
@@ -5432,6 +5742,28 @@
       "tone": "partial",
       "raw_verdict": "Looks true",
       "flips": false,
+      "card": {
+        "question": "Are many 'lost' quotes really abandoned projects?",
+        "missing": null,
+        "views": [
+          {
+            "title": "Share of quotes",
+            "unit": "share",
+            "rows": [
+              {
+                "label": "Closed Lost with no reason given",
+                "rate": 0.4956,
+                "n": 3929
+              },
+              {
+                "label": "Not won: ended with no decision",
+                "rate": 0.1511,
+                "n": 1411
+              }
+            ]
+          }
+        ]
+      },
       "narrative_source": "claude-cache",
       "template_narrative": "1,411 closed quotes (15.1% of closed non-won quotes) are Inactive, closed follow-ups or Cancelled: no purchase decision was made. Inside Closed Lost, 16.0% simply expired and 6.7% were budget quotes, together 22.7%, and 49.6% have no usable reason. Counting abandoned quotes as losses would drop the win rate from 40.2% to 36.4%."
     }

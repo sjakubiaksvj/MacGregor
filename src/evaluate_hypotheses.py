@@ -1423,6 +1423,84 @@ def build_playbook(H: dict) -> list[dict]:
     ]
 
 
+# ---------------------------------------------------------------------------
+# cards: what a sales manager sees first (plain question, two or four bars).
+# Built from the records above, outside the facts, so the narrative cache stays valid.
+# ---------------------------------------------------------------------------
+
+def _row(side: dict, label: str) -> dict:
+    return {"label": label, "rate": side.get("win_rate"), "n": side.get("n")}
+
+
+def _strip_like(label: str) -> str:
+    return label.replace("Like for like: ", "").replace("every quote ", "").replace("worth ", "").strip()
+
+
+def build_cards(H: dict) -> None:
+    g = lambda hid, view: H[hid][view]  # noqa: E731
+    pw = H["H9"]["stats"]["prior_wins_compare"]
+    h8c = g("H8", "controlled")
+    s16 = H["H16"]["stats"]
+    spec = {
+        "H1": ("Do we lose because our price is too high?", None,
+               [("Part lines, compared with what we usually charge for the same part", "line",
+                 [_row(g("H1", "controlled")["b"], "Priced lowest"), _row(g("H1", "controlled")["a"], "Priced highest")])]),
+        "H2": ("Is our discount too low?", None,
+               [("Part lines, by discount to list price", "line",
+                 [_row(g("H2", "raw")["b"], "10%+ below list price"), _row(g("H2", "raw")["a"], "10%+ above list price")])]),
+        "H3": ("Do we quote too slowly?", None,
+               [("Quotes, by days from request to quote", "quote",
+                 [_row(g("H3", "raw")["b"], "Answered in 0–3 days"), _row(g("H3", "raw")["a"], "Answered after 11–30 days")])]),
+        "H4": ("Do some customers prefer competitors?", None,
+               [("The 10 accounts that win far less than expected", "quote",
+                 [_row(g("H4", "controlled")["b"], "Similar quotes usually win"), _row(g("H4", "controlled")["a"], "These accounts actually win")])]),
+        "H5": ("Are some kinds of parts uncompetitive?", None,
+               [("At first sight", "line",
+                 [_row(g("H5", "raw")["b"], "All other part families"), _row(g("H5", "raw")["a"], "5 weakest families (all Compressor)")]),
+                ("Outside Compressors", "line",
+                 [_row(g("H5", "controlled")["a"], "Easy to copy"), _row(g("H5", "controlled")["b"], "Hard to copy")])]),
+        "H6": ("Are quotes with many lines harder to win?", None,
+               [("Quotes, by number of part lines", "quote",
+                 [_row(g("H6", "raw")["b"], "1 part line"), _row(g("H6", "raw")["a"], "11+ part lines")])]),
+        "H7": ("Do we lose because we don't offer enough of the portfolio?",
+               "What we offer and what the ship still needs. We only see MacGregor equipment already on board.", []),
+        "H8": ("Do large quotes win less?", None,
+               [("At first sight", "quote",
+                 [_row(g("H8", "raw")["b"], "Smallest fifth"), _row(g("H8", "raw")["a"], "Largest fifth")]),
+                ("Same number of lines", "quote",
+                 [_row(h8c["b"], _strip_like(h8c["b"]["label"]) + " quote"), _row(h8c["a"], _strip_like(h8c["a"]["label"]) + " quote")])]),
+        "H9": ("Do existing customer relationships help us win?", None,
+               [("Quotes, by earlier wins with the same customer", "quote",
+                 [_row(pw["b"], "11+ earlier wins"), _row(pw["a"], "First-time buyers")])]),
+        "H10": ("Do some salespeople perform differently?",
+                "Who handled each quote. Teams look different at first, but not once similar quotes are compared.", []),
+        "H11": ("Are we uncompetitive on certain products?", None,
+                [("Quotes, by product line", "quote",
+                  [_row(g("H11", "raw")["b"], "All other product lines"), _row(g("H11", "raw")["a"], "Compressors")])]),
+        "H12": ("Do risks stack up on the same quote?", None,
+                [("Late (over 3 days), 10%+ above usual price, 11+ lines", "quote",
+                  [_row(g("H12", "raw")["b"], "None of the three"), _row(g("H12", "raw")["a"], "All three")])]),
+        "H13": ("Does the type of package change the outcome?", None,
+                [("At first sight", "quote",
+                  [_row(g("H13", "raw")["b"], "Spare Parts Express"), _row(g("H13", "raw")["a"], "Compressors")]),
+                 ("The other three packages", "quote",
+                  [_row(g("H13", "controlled")["b"], "Spare Parts Express"), _row(g("H13", "controlled")["a"], "Spare Parts")])]),
+        "H14": ("Do bought-in parts lose more than stocked parts?",
+                "Stock on the day we quoted. The only stock file was taken after every quote was decided.", []),
+        "H15": ("Do long delivery times lose quotes?", "The promised delivery date. It is not in the export.", []),
+        "H16": ("Are many 'lost' quotes really abandoned projects?", None,
+                [("Share of quotes", "share",
+                  [{"label": "Closed Lost with no reason given", "rate": s16["no_reason_share"], "n": s16["no_reason"]},
+                   {"label": "Not won: ended with no decision", "rate": s16["abandoned_share_of_closed_non_won"], "n": s16["abandoned"]}])]),
+    }
+    for hid, (question, missing, views) in spec.items():
+        H[hid]["card"] = {
+            "question": question,
+            "missing": missing,
+            "views": [{"title": t, "unit": u, "rows": rows} for t, u, rows in views],
+        }
+
+
 # Charts drawn at part-line grain (the rest are quote grain).
 LINE_GRAIN_CHARTS = {
     ("H1", "raw"), ("H1", "controlled"), ("H2", "raw"), ("H2", "controlled"),
@@ -1508,6 +1586,7 @@ def evaluate(data: CleanData | None = None, narrative_cache_override=None) -> di
     H = {}
     for hid, fn in HANDLERS.items():
         H[hid] = fn(c, models, base_record(hid, hyps[hid]))
+    build_cards(H)
     order = [f"H{i}" for i in range(1, 17)]
     hyp_list = [H[h] for h in order]
     annotate_charts(hyp_list, c.baseline, c.line_baseline)

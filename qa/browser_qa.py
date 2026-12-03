@@ -4,7 +4,7 @@
     python qa/browser_qa.py                 # writes qa/screenshots/*.png, exits 1 on any failure
 
 Checks: zero console errors and page errors, no network requests, the reality switch
-flips H5/H8/H13, the analysis drawer opens with charts, Ctrl+K search finds a belief
+sorts H5/H8/H13 under 'other cause', the analysis drawer opens with charts, Ctrl+K search finds a belief
 by its Ref, hash deep links work, and the three views render on desktop and mobile.
 """
 from __future__ import annotations
@@ -42,24 +42,22 @@ def main() -> int:
         page.wait_for_timeout(600)
         page.screenshot(path=SHOTS / "01-findings-controlled.png", full_page=True)
 
-        # --- reality switch -----------------------------------------------------------
+        # --- overview: scoreboard and answer groups ---------------------------------
+        expect(page.get_by_test_id("scoreboard")).to_be_visible()
         for hid in FLIPS:
             expect(page.get_by_test_id(f"card-{hid}")).to_contain_text("Real gap, wrong cause")
-        counts = page.get_by_test_id("reality-counts")
-        page.get_by_test_id("reality-switch").click()
-        page.wait_for_timeout(900)
-        for hid in FLIPS:
-            expect(page.get_by_test_id(f"card-{hid}")).to_contain_text("Pivot says")
-            expect(page.get_by_test_id(f"card-{hid}")).not_to_contain_text("Real gap, wrong cause")
-        expect(counts).to_contain_text("Pivot says true")
-        page.screenshot(path=SHOTS / "02-findings-raw.png", full_page=False)
-        page.get_by_test_id("pillar-product").scroll_into_view_if_needed()
+            expect(page.get_by_test_id("group-other-cause").get_by_test_id(f"card-{hid}")).to_be_attached()
+        for gid, n in (("true", 9), ("other-cause", 3), ("cannot", 4)):
+            got = page.get_by_test_id(f"group-{gid}").locator("[data-testid^=card-]").count()
+            if got != n:
+                problems.append(f"group {gid}: expected {n} cards, found {got}")
+        page.get_by_test_id("group-other-cause").scroll_into_view_if_needed()
         page.wait_for_timeout(300)
-        page.screenshot(path=SHOTS / "03-product-pillar-raw.png", full_page=False)
-        page.get_by_test_id("reality-switch").click()
-        page.wait_for_timeout(900)
-        expect(counts).to_contain_text("Confirmed")
-        page.screenshot(path=SHOTS / "04-product-pillar-controlled.png", full_page=False)
+        page.screenshot(path=SHOTS / "02-other-cause.png", full_page=False)
+        page.get_by_test_id("group-cannot").scroll_into_view_if_needed()
+        page.wait_for_timeout(300)
+        page.screenshot(path=SHOTS / "03-cannot-test.png", full_page=False)
+        page.evaluate("window.scrollTo(0, 0)")
 
         # --- drawer -------------------------------------------------------------------
         page.get_by_role("button", name="Open analysis: Aftermarket Copyability of Spare Parts").click()
@@ -70,7 +68,7 @@ def main() -> int:
         bars = drawer.locator(".recharts-bar-rectangle").count()
         if bars < 10:
             problems.append(f"drawer H5: expected bar marks, found {bars}")
-        if "#/findings/H5" not in page.url:
+        if "#findings-H5" not in page.url:
             problems.append(f"drawer did not set hash: {page.url}")
         page.screenshot(path=SHOTS / "05-drawer-H5.png", full_page=False)
         drawer.get_by_test_id("analyst-details").locator("summary").click()
@@ -87,7 +85,7 @@ def main() -> int:
         page.keyboard.type("H8")
         page.wait_for_timeout(250)
         first = menu.locator("[cmdk-item]").first
-        expect(first).to_contain_text("Total Quote Value")
+        expect(first).to_contain_text("Do large quotes win less")
         page.screenshot(path=SHOTS / "07-command-menu.png", full_page=False)
         page.keyboard.press("Enter")
         expect(menu).to_be_hidden()
@@ -97,17 +95,17 @@ def main() -> int:
         page.keyboard.press("Escape")
 
         # --- other views ------------------------------------------------------------
-        page.get_by_role("button", name="Action Playbook").first.click()
+        page.get_by_role("button", name="What to do").first.click()
         expect(page.get_by_test_id("playbook")).to_be_visible()
         page.wait_for_timeout(300)
         page.screenshot(path=SHOTS / "09-playbook.png", full_page=True)
-        page.get_by_role("button", name="Data Trust & Hygiene").first.click()
+        page.get_by_role("button", name="How we checked the data").first.click()
         expect(page.get_by_test_id("data-traps")).to_be_visible()
         page.wait_for_timeout(300)
         page.screenshot(path=SHOTS / "10-data-trust.png", full_page=True)
 
         # --- deep link ----------------------------------------------------------------
-        page.goto(url + "#/playbook/H11")
+        page.goto(url + "#playbook-H11")
         expect(page.get_by_test_id("belief-drawer")).to_contain_text("Compressor Product-Line Gap")
         expect(page.get_by_test_id("playbook")).to_be_attached()
         page.keyboard.press("Escape")
@@ -124,13 +122,22 @@ def main() -> int:
         if overflow > 1:
             problems.append(f"mobile horizontal overflow: {overflow}px")
         mp.screenshot(path=SHOTS / "11-mobile.png", full_page=False)
-        mp.goto(url + "#/findings/H1")
+        mp.goto(url + "#H1")
         expect(mp.get_by_test_id("belief-drawer")).to_be_visible()
         mp.wait_for_timeout(500)
         mp.screenshot(path=SHOTS / "12-mobile-drawer.png", full_page=False)
         mp.get_by_test_id("chart-controlled").scroll_into_view_if_needed()
         mp.wait_for_timeout(300)
         mp.screenshot(path=SHOTS / "13-mobile-chart.png", full_page=False)
+        narrow = browser.new_context(viewport={"width": 700, "height": 900})
+        npg = narrow.new_page()
+        npg.goto(url)
+        expect(npg.get_by_test_id("card-H1")).to_be_visible()
+        npg.wait_for_timeout(400)
+        over = npg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        if over > 1:
+            problems.append(f"700px horizontal overflow: {over}px")
+        npg.screenshot(path=SHOTS / "14-window-700.png", full_page=False)
         browser.close()
 
     errors = [c for c in console if c.startswith(("error", "mobile error"))]
@@ -147,7 +154,7 @@ def main() -> int:
         for p in problems:
             print("  -", p[:400])
         return 1
-    print("PASSED: no console errors, no page errors, no network requests; switch, drawer, Ctrl+K, deep link and mobile OK")
+    print("PASSED: no console errors, no page errors, no network requests; overview, drawer, Ctrl+K, deep link and mobile OK")
     return 0
 
 

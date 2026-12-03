@@ -74,6 +74,25 @@ export interface ModelTerm {
   p_value: number | null;
 }
 
+export interface CardRow {
+  label: string;
+  rate: number | null;
+  n?: number | null;
+}
+
+export interface CardView {
+  title: string;
+  unit: "quote" | "line" | "share";
+  rows: CardRow[];
+}
+
+/** What a sales manager sees first: the belief as a plain question, and at most two small comparisons. */
+export interface BeliefCardData {
+  question: string;
+  missing: string | null;
+  views: CardView[];
+}
+
 export interface Hypothesis {
   id: string;
   ref: string;
@@ -99,6 +118,7 @@ export interface Hypothesis {
   raw_verdict: string;
   flips: boolean;
   narrative_source: string;
+  card: BeliefCardData;
 }
 
 export interface Pillar {
