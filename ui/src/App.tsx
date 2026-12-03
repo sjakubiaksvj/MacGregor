@@ -4,12 +4,13 @@ import { CommandMenu, type View } from "@/components/CommandMenu";
 import { Header } from "@/components/Header";
 import { F, HYP } from "@/data";
 import { DataTrust } from "@/views/DataTrust";
+import { Explore } from "@/views/Explore";
 import { Findings } from "@/views/Findings";
 import { Playbook } from "@/views/Playbook";
 
 // Routing is useState + location.hash only: no History API, which Safari blocks on file://.
 // Hashes are plain names (#playbook, #findings-H5) so they also survive inside a Claude artifact.
-const VIEWS: View[] = ["findings", "playbook", "data"];
+const VIEWS: View[] = ["findings", "explore", "playbook", "data"];
 
 function parseHash(): { view: View; open: string | null } {
   const parts = window.location.hash.replace(/^#\/?/, "").split(/[-/]/).filter(Boolean);
@@ -64,7 +65,8 @@ export default function App() {
       </a>
       <Header view={route.view} onView={goView} onSearch={() => setSearchOpen(true)} />
       <main id="main" className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        {route.view === "findings" && <Findings onOpen={openBelief} onPlaybook={() => goView("playbook")} />}
+        {route.view === "findings" && <Findings onOpen={openBelief} onPlaybook={() => goView("playbook")} onExplore={() => goView("explore")} />}
+        {route.view === "explore" && <Explore onOpen={openBelief} />}
         {route.view === "playbook" && <Playbook onOpen={openBelief} />}
         {route.view === "data" && <DataTrust />}
       </main>

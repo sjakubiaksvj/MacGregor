@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 
 const TABS: Array<{ id: View; label: string }> = [
   { id: "findings", label: "Overview" },
+  { id: "explore", label: "Explore" },
   { id: "playbook", label: "What to do" },
   { id: "data", label: "How we checked the data" },
 ];

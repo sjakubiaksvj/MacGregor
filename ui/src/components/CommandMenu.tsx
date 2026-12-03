@@ -3,7 +3,7 @@ import { Command } from "cmdk";
 import { IconSearch, ToneIcon } from "@/components/icons";
 import { F, GROUPS, PILLAR_TITLE } from "@/data";
 
-export type View = "findings" | "playbook" | "data";
+export type View = "findings" | "explore" | "playbook" | "data";
 
 interface Props {
   open: boolean;
@@ -65,6 +65,9 @@ export function CommandMenu({ open, onOpenChange, onBelief, onView, onGroup }: P
               <Command.Group heading="Views">
                 <Command.Item value="Overview" keywords={["findings", "beliefs"]} onSelect={() => run(() => onView("findings"))} className={itemCls}>
                   Overview
+                </Command.Item>
+                <Command.Item value="Explore your quotes" keywords={["dashboard", "filter", "office", "slicer", "my office", "accounts"]} onSelect={() => run(() => onView("explore"))} className={itemCls}>
+                  Explore your quotes
                 </Command.Item>
                 <Command.Item value="What to do" keywords={["actions", "levers", "playbook"]} onSelect={() => run(() => onView("playbook"))} className={itemCls}>
                   What to do

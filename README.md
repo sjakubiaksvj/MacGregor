@@ -7,8 +7,9 @@ says which hold up, which show a real gap with the wrong explanation, and which 
 (no server, no network, fonts and data inlined) in any current browser on Windows and macOS. It is aimed at a regional sales manager reading
 alone. Analysts get the long form in [`outputs/CORRELATIONS_BRIEF.md`](outputs/CORRELATIONS_BRIEF.md).
 
-The same page is also published as a private Claude artifact (*Quote Win-Loss Audit*), which claude.ai can share or install as a
-desktop app. It is the same build; links inside it use plain hashes (`#playbook`, `#findings-H5`) so they work there too.
+The same page is also published as a private Claude artifact called **Quote Audit** (anchor logo), which claude.ai can share or
+install as a desktop app. It is the same build; links inside it use plain hashes (`#explore`, `#playbook`, `#findings-H5`) so they
+work there too.
 
 > All data is dummy data made up for the assignment. No company, person, ship or number in it is real.
 
@@ -51,6 +52,16 @@ plain question, at most two small comparisons and one sentence. "See why" opens 
 numbers both ways ("at first sight" as a pivot table shows them, and "comparing like with like"), what the data cannot say,
 and, folded away, the office breakdown and every statistic for analysts. H5, H8 and H13 are the beliefs where the two views
 disagree.
+
+The **Explore** tab is an interactive dashboard in the spirit of Power BI, built for managers who want their own slice. Every
+chart is also a filter: click a bar, a heat-map cell or an account and every other chart, the KPI tiles and the account table
+update (multi-select; filters show as removable chips with *Clear all*). A text box takes plain words, for example
+"compressors in the Americas 2025" or "big quotes 10% above usual price", and turns them into filters with a small deterministic
+phrase parser (no AI, no network), showing what it understood and what it did not. Under the KPIs, *What stands out* writes
+the two largest gaps in the current selection as sentences. Each driver chart ends with the tested verdict of its belief, so a
+simple win rate that looks damning (big quotes, for example) sits next to "Real gap, wrong cause". Explore shows simple win
+rates only; groups under 30 quotes are greyed out, and the migration batch never counts towards days to quote. Its data is a
+packed, column-coded copy of the 13,262 decided quotes (~190 KB) in `findings.json` → `explore`, outside the facts hash.
 
 ## Run it
 
@@ -102,6 +113,8 @@ python qa/browser_qa.py                   # headless Chromium over file://, scre
 - the analysis drawer not opening with its charts;
 - Ctrl+K search not finding a belief by its `H` number;
 - hash deep links not working;
+- Explore: a bar click or typed filter not changing the KPI, *Clear all* not resetting it, filters lost after opening a belief,
+  or horizontal overflow at 700px or on a phone;
 - horizontal overflow on a 390 px phone viewport.
 
 **Where the data comes from.** The loaders read `$MACGREGOR_CSV_DIR` if it is set, then `data/csv/`, then `./csv/`. `data/` is

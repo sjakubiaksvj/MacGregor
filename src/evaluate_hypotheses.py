@@ -1501,6 +1501,90 @@ def build_cards(H: dict) -> None:
         }
 
 
+# ---------------------------------------------------------------------------
+# explore: a compact, column-coded copy of the decided quotes, so the page can
+# filter and cross-filter live (offline, no server). Simple win rates only:
+# whether a pattern is real is decided by the belief tests above.
+# ---------------------------------------------------------------------------
+
+def _codes(series: pd.Series, values: list[str], width: int = 1) -> str:
+    """One base-36 code per quote, packed into a string (keeps the page small)."""
+    idx = {v: i for i, v in enumerate(values)}
+    return "".join(np.base_repr(idx[v], 36).rjust(width, "0") for v in series)
+
+
+def explore_data(c: Ctx, H: dict) -> dict:
+    d = c.dq.sort_values("quotation_number").copy()
+    plants = sorted(d["plant"].unique())
+    plant_names = dict(zip(d["plant"], d["plant_name"]))
+    d["office"] = d["plant"]
+    d["product"] = d["service_package"]
+    d["tier"] = d["account_tier"].map(TIER_NAMES)
+    d["year"] = np.where(d["is_migration_batch"], "Date unknown", d["creation_date"].dt.year.astype(str))
+    days = ["0–3 days", "4–6 days", "7–10 days", "11–30 days", "Not logged"]
+    d["days"] = pd.cut(d["turnaround_days"], [-1, 3, 6, 10, 30], labels=days[:4]).astype(object).fillna(days[4])
+    lines = ["1 line", "2–3 lines", "4–10 lines", "11+ lines"]
+    d["lines"] = pd.cut(d["n_part_lines"].clip(lower=1), [0, 1, 3, 10, 10_000], labels=lines).astype(str)
+    _, edges = pd.qcut(d["total_value_eur"], 5, retbins=True)
+    eur = lambda x: f"€{x / 1000:,.0f}k" if x >= 10_000 else f"€{x:,.0f}"  # noqa: E731
+    values = ["Smallest fifth"] + [f"Fifth {i}" for i in (2, 3, 4)] + ["Largest fifth"]
+    values = [f"{v} ({eur(edges[i])}–{eur(edges[i + 1])})" for i, v in enumerate(values)]
+    d["value"] = pd.qcut(d["total_value_eur"], 5, labels=values).astype(str)
+    price = ["5%+ below usual", "Within 5% of usual", "5–10% above usual", "10%+ above usual"]
+    d["price"] = pd.cut(d["mean_rel_price"], [0, 0.95, 1.05, 1.10, 99], right=False, labels=price).astype(str)
+    prior = ["First-time buyer", "1–2 earlier wins", "3–5 earlier wins", "6–10 earlier wins", "11+ earlier wins"]
+    d["prior"] = pd.cut(d["prior_wins"], [-1, 0, 2, 5, 10, 10_000], labels=prior).astype(str)
+    accounts = sorted(d["customer_master_name"].unique())
+    acc_tier = dict(zip(d["customer_master_name"], d["tier"]))
+    acc_group = dict(zip(d["customer_master_name"], d["top_parent_account"].fillna(d["customer_master_name"])))
+    watch = {r["name"] for r in H["H4"]["stats"]["below_expectation_accounts"]}
+
+    years = sorted(v for v in d["year"].unique() if v != "Date unknown")
+    big = H["H8"]["card"]["views"][1]["rows"]
+    s9 = H["H9"]["stats"]
+    n_timed = int((d["days"] != days[4]).sum())
+    # One plain sentence per chart where the simple bars could be misread; every number comes from the tested beliefs.
+    notes = {
+        "product": "Only the Compressor line wins less; the other three product lines are close to each other, so the package type itself is not the cause.",
+        "tier": (f"Not tested as a belief on its own, and partly price: quotes to unclassified customers are on average "
+                 f"{s9['unclassified_pct_above_usual_price']:.1f}% above the part's usual price, quotes to Priority accounts "
+                 f"{s9['priority_pct_below_usual_price']:.1f}% below it."),
+        "year": f"{years[-1]} runs only to the extract date, and open quotes are left out.",
+        "price": ("Whole quotes, by their average price against each part's usual price. The belief card counts single part "
+                  "lines, so its figures differ."),
+        "days": (f"Only {n_timed:,} of {len(d):,} quotes ({n_timed / len(d):.0%}) have the customer's request date logged; "
+                 "the speed finding rests on those."),
+        "value": (f"Big quotes have more part lines. With the same number of lines, a {big[0]['label']} wins "
+                  f"{big[0]['rate']:.1%} and a {big[1]['label']} {big[1]['rate']:.1%}: manage by lines and price, not by value."),
+    }
+    dims = [
+        ("office", "Sales office", [f"{p} · {plant_names[p]}" for p in plants], plants, None),
+        ("product", "Product line", [p.replace("GSD ", "") for p in PKG_ORDER], PKG_ORDER, "H11"),
+        ("tier", "Account tier", [TIER_NAMES[t] for t in TIER_ORDER], [TIER_NAMES[t] for t in TIER_ORDER], None),
+        ("year", "Year created", years + ["Date unknown (Sept 2025 batch)"], years + ["Date unknown"], None),
+        ("price", "Average price vs the part's usual price", price, None, "H1"),
+        ("days", "Days from request to quote", days, None, "H3"),
+        ("lines", "Part lines on the quote", lines, None, "H6"),
+        ("value", "Quote value", values, None, "H8"),
+        ("prior", "Earlier wins with this customer", prior, None, "H9"),
+    ]
+    cols, meta = {}, []
+    for key, label, labels, raw_values, belief in dims:
+        cols[key] = _codes(d[key].astype(str), raw_values or labels)
+        meta.append({"key": key, "label": label, "values": labels, "belief": belief, "note": notes.get(key)})
+    cols["account"] = _codes(d["customer_master_name"], accounts, width=2)
+    cols["won"] = "".join(d["won"].astype(int).astype(str))
+    return {
+        "note": "Simple win rates for the quotes you select (won ÷ won + lost). They show where to look, not why: whether a pattern is real is decided in the belief cards.",
+        "n": int(len(d)),
+        "undated": int(d["is_migration_batch"].sum()),
+        "no_decision": int(H["H16"]["stats"]["abandoned"]),
+        "dims": meta,
+        "accounts": [{"name": a, "group": acc_group[a], "tier": acc_tier[a], "watch": a in watch} for a in accounts],
+        "cols": cols,
+    }
+
+
 # Charts drawn at part-line grain (the rest are quote grain).
 LINE_GRAIN_CHARTS = {
     ("H1", "raw"), ("H1", "controlled"), ("H2", "raw"), ("H2", "controlled"),
@@ -1631,6 +1715,7 @@ def evaluate(data: CleanData | None = None, narrative_cache_override=None) -> di
             "pretty_terms": {t["term"]: pretty(t["term"]) for t in models["main"].table() + models["time"].table()},
         },
         "playbook": build_playbook(H),
+        "explore": explore_data(c, H),
     }
     out["executive_summary"] = executive_summary(H, c.baseline, c.line_baseline, len(c.dq))
     facts = {"baseline": c.baseline, "hypotheses": [facts_for(h) for h in hyp_list]}

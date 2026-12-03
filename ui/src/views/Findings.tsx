@@ -100,7 +100,7 @@ function Group({ g, onOpen }: { g: (typeof GROUPS)[number]; onOpen: (id: string)
   );
 }
 
-export function Findings({ onOpen, onPlaybook }: { onOpen: (id: string) => void; onPlaybook: () => void }) {
+export function Findings({ onOpen, onPlaybook, onExplore }: { onOpen: (id: string) => void; onPlaybook: () => void; onExplore: () => void }) {
   const m = F.meta;
   const s16 = HYP.H16.stats as Record<string, number>;
   return (
@@ -128,6 +128,18 @@ export function Findings({ onOpen, onPlaybook }: { onOpen: (id: string) => void;
             <Scoreboard onOpen={onOpen} />
           </Card>
         </div>
+        <button
+          type="button"
+          onClick={onExplore}
+          data-testid="explore-cta"
+          className="mt-6 flex w-full cursor-pointer items-center justify-between gap-4 rounded-[3px] border border-navy bg-navy px-5 py-4 text-left text-white hover:bg-[#13304c]"
+        >
+          <span>
+            <span className="block text-[16px] font-semibold">See it for your own office, product line or customers</span>
+            <span className="block text-[13.5px] text-white/75">Interactive: click a bar to filter, or type “compressors in the Americas 2025”.</span>
+          </span>
+          <span className="shrink-0 text-[14px] font-medium">Explore →</span>
+        </button>
       </section>
 
       <FirstActions onPlaybook={onPlaybook} />

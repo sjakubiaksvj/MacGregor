@@ -110,6 +110,37 @@ def main() -> int:
         expect(page.get_by_test_id("playbook")).to_be_attached()
         page.keyboard.press("Escape")
 
+        # --- Explore dashboard: click-to-filter, typed filter, heat map, accounts -------
+        page.goto(url + "#explore")
+        expect(page.get_by_test_id("kpi-rate")).to_have_text("40.2%")
+        page.wait_for_timeout(300)
+        page.screenshot(path=SHOTS / "15-explore.png", full_page=True)
+        page.get_by_test_id("chart-product").get_by_role("button", name="Compressors").click()
+        expect(page.get_by_test_id("kpi-rate")).not_to_have_text("40.2%")
+        expect(page.get_by_test_id("filter-bar")).to_contain_text("Product")
+        page.screenshot(path=SHOTS / "16-explore-compressors.png", full_page=False)
+        page.get_by_test_id("clear-all").click()
+        expect(page.get_by_test_id("kpi-rate")).to_have_text("40.2%")
+        page.get_by_test_id("ask-input").fill("compressors in the Americas 2025")
+        page.get_by_test_id("ask-input").press("Enter")
+        expect(page.get_by_test_id("filter-bar")).to_contain_text("Americas")
+        expect(page.get_by_test_id("filter-bar")).to_contain_text("2025")
+        page.wait_for_timeout(300)
+        page.screenshot(path=SHOTS / "17-explore-typed.png", full_page=False)
+        page.get_by_test_id("ask-input").fill("compressor parts in Europe")
+        page.get_by_test_id("ask-input").press("Enter")
+        expect(page.get_by_test_id("filter-bar")).to_contain_text("Europe North")  # a region, not customer names
+        expect(page.get_by_test_id("filter-bar")).not_to_contain_text("Account")
+        expect(page.get_by_test_id("filter-bar")).not_to_contain_text("Spare Parts")
+        page.get_by_test_id("clear-all").click()
+        expect(page.get_by_test_id("ask-input")).to_have_value("")
+        page.get_by_test_id("ask-input").fill("compressors in the Americas 2025")
+        page.get_by_test_id("ask-input").press("Enter")
+        page.get_by_test_id("chart-price").get_by_role("button", name="Open the tested answer").click()
+        expect(page.get_by_test_id("belief-drawer")).to_contain_text("price")
+        page.keyboard.press("Escape")
+        expect(page.get_by_test_id("filter-bar")).to_contain_text("Americas")  # filters survive the drawer
+
         # --- mobile -------------------------------------------------------------------
         mob = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
         mp = mob.new_page()
@@ -138,6 +169,14 @@ def main() -> int:
         if over > 1:
             problems.append(f"700px horizontal overflow: {over}px")
         npg.screenshot(path=SHOTS / "14-window-700.png", full_page=False)
+        for pg, label in ((npg, "700px"), (mp, "mobile")):
+            pg.goto(url + "#explore")
+            expect(pg.get_by_test_id("heatmap")).to_be_visible()
+            pg.wait_for_timeout(300)
+            o2 = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            if o2 > 1:
+                problems.append(f"{label} Explore horizontal overflow: {o2}px")
+        mp.screenshot(path=SHOTS / "18-mobile-explore.png", full_page=True)
         browser.close()
 
     errors = [c for c in console if c.startswith(("error", "mobile error"))]
@@ -154,7 +193,7 @@ def main() -> int:
         for p in problems:
             print("  -", p[:400])
         return 1
-    print("PASSED: no console errors, no page errors, no network requests; overview, drawer, Ctrl+K, deep link and mobile OK")
+    print("PASSED: no console errors, no page errors, no network requests; overview, Explore filters, drawer, Ctrl+K, deep link and mobile OK")
     return 0
 
 

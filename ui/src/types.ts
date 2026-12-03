@@ -197,4 +197,31 @@ export interface Findings {
   };
   playbook: Lever[];
   executive_summary: string;
+  explore: ExploreData;
+}
+
+export interface ExploreDim {
+  key: string;
+  label: string;
+  values: string[];
+  belief: string | null;
+  note: string | null;
+}
+
+export interface ExploreAccount {
+  name: string;
+  group: string;
+  tier: string;
+  watch: boolean;
+}
+
+/** Decided quotes, one base-36 code per quote per column ("account" uses two characters). */
+export interface ExploreData {
+  note: string;
+  n: number;
+  undated: number;
+  no_decision: number;
+  dims: ExploreDim[];
+  accounts: ExploreAccount[];
+  cols: Record<string, string>;
 }
