@@ -1,0 +1,1777 @@
+{
+  "version": "2026-12-03",
+  "generated_by": "Claude Opus 5.5 (claude-opus-5-5) inside Claude Code during the build session; no API key on the build machine, so the classification was written in-session and committed as a cache. `python run_pipeline.py --refresh-ai` regenerates it through the Anthropic API.",
+  "method": "Family/variant split by regex (src/ai_enrichment.split_description); 29 families classified by Claude; 3 charge strings fixed by rule; validated by Pydantic (vocabulary, one tier per family, full coverage).",
+  "entries": [
+    {
+      "material_description": "Bearing pad ",
+      "base_family": "Bearing pad",
+      "variant": "",
+      "engineering_category": "Bearings & bushings",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Polymer or bronze sliding pads made to simple drawings; a routine wear item that marine workshops and third-party suppliers reproduce."
+    },
+    {
+      "material_description": "Bearing pad DN50",
+      "base_family": "Bearing pad",
+      "variant": "DN50",
+      "engineering_category": "Bearings & bushings",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Polymer or bronze sliding pads made to simple drawings; a routine wear item that marine workshops and third-party suppliers reproduce."
+    },
+    {
+      "material_description": "Bearing pad MK2",
+      "base_family": "Bearing pad",
+      "variant": "MK2",
+      "engineering_category": "Bearings & bushings",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Polymer or bronze sliding pads made to simple drawings; a routine wear item that marine workshops and third-party suppliers reproduce."
+    },
+    {
+      "material_description": "Bearing pad complete",
+      "base_family": "Bearing pad",
+      "variant": "complete",
+      "engineering_category": "Bearings & bushings",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Polymer or bronze sliding pads made to simple drawings; a routine wear item that marine workshops and third-party suppliers reproduce."
+    },
+    {
+      "material_description": "Bearing pad kit",
+      "base_family": "Bearing pad",
+      "variant": "kit",
+      "engineering_category": "Bearings & bushings",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Polymer or bronze sliding pads made to simple drawings; a routine wear item that marine workshops and third-party suppliers reproduce."
+    },
+    {
+      "material_description": "Bearing pad type B",
+      "base_family": "Bearing pad",
+      "variant": "type B",
+      "engineering_category": "Bearings & bushings",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Polymer or bronze sliding pads made to simple drawings; a routine wear item that marine workshops and third-party suppliers reproduce."
+    },
+    {
+      "material_description": "Brake lining ",
+      "base_family": "Brake lining",
+      "variant": "",
+      "engineering_category": "Friction & wear parts",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Friction material cut to size; a classic consumable with many non-OEM sources."
+    },
+    {
+      "material_description": "Brake lining DN50",
+      "base_family": "Brake lining",
+      "variant": "DN50",
+      "engineering_category": "Friction & wear parts",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Friction material cut to size; a classic consumable with many non-OEM sources."
+    },
+    {
+      "material_description": "Brake lining MK2",
+      "base_family": "Brake lining",
+      "variant": "MK2",
+      "engineering_category": "Friction & wear parts",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Friction material cut to size; a classic consumable with many non-OEM sources."
+    },
+    {
+      "material_description": "Brake lining complete",
+      "base_family": "Brake lining",
+      "variant": "complete",
+      "engineering_category": "Friction & wear parts",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Friction material cut to size; a classic consumable with many non-OEM sources."
+    },
+    {
+      "material_description": "Brake lining kit",
+      "base_family": "Brake lining",
+      "variant": "kit",
+      "engineering_category": "Friction & wear parts",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Friction material cut to size; a classic consumable with many non-OEM sources."
+    },
+    {
+      "material_description": "Brake lining type B",
+      "base_family": "Brake lining",
+      "variant": "type B",
+      "engineering_category": "Friction & wear parts",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Friction material cut to size; a classic consumable with many non-OEM sources."
+    },
+    {
+      "material_description": "Bushing ",
+      "base_family": "Bushing",
+      "variant": "",
+      "engineering_category": "Bearings & bushings",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Plain bushings are standard turned parts in common materials; easy to source or machine locally."
+    },
+    {
+      "material_description": "Bushing DN50",
+      "base_family": "Bushing",
+      "variant": "DN50",
+      "engineering_category": "Bearings & bushings",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Plain bushings are standard turned parts in common materials; easy to source or machine locally."
+    },
+    {
+      "material_description": "Bushing MK2",
+      "base_family": "Bushing",
+      "variant": "MK2",
+      "engineering_category": "Bearings & bushings",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Plain bushings are standard turned parts in common materials; easy to source or machine locally."
+    },
+    {
+      "material_description": "Bushing complete",
+      "base_family": "Bushing",
+      "variant": "complete",
+      "engineering_category": "Bearings & bushings",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Plain bushings are standard turned parts in common materials; easy to source or machine locally."
+    },
+    {
+      "material_description": "Bushing kit",
+      "base_family": "Bushing",
+      "variant": "kit",
+      "engineering_category": "Bearings & bushings",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Plain bushings are standard turned parts in common materials; easy to source or machine locally."
+    },
+    {
+      "material_description": "Bushing type B",
+      "base_family": "Bushing",
+      "variant": "type B",
+      "engineering_category": "Bearings & bushings",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Plain bushings are standard turned parts in common materials; easy to source or machine locally."
+    },
+    {
+      "material_description": "Certificate and documentation",
+      "base_family": "Certificate and documentation",
+      "variant": "",
+      "engineering_category": "Non-part charge",
+      "equipment_domain": "Not applicable",
+      "copyability_tier": "Not applicable - Charge",
+      "is_charge": true,
+      "rationale": "Freight, handling and documentation are charges on the quote, not spare parts; excluded from part analyses."
+    },
+    {
+      "material_description": "Cleat assembly ",
+      "base_family": "Cleat assembly",
+      "variant": "",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Hatch cover securing cleat built to the cover's design; copyable by a workshop with the drawing, but fit and certification matter."
+    },
+    {
+      "material_description": "Cleat assembly DN50",
+      "base_family": "Cleat assembly",
+      "variant": "DN50",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Hatch cover securing cleat built to the cover's design; copyable by a workshop with the drawing, but fit and certification matter."
+    },
+    {
+      "material_description": "Cleat assembly MK2",
+      "base_family": "Cleat assembly",
+      "variant": "MK2",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Hatch cover securing cleat built to the cover's design; copyable by a workshop with the drawing, but fit and certification matter."
+    },
+    {
+      "material_description": "Cleat assembly complete",
+      "base_family": "Cleat assembly",
+      "variant": "complete",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Hatch cover securing cleat built to the cover's design; copyable by a workshop with the drawing, but fit and certification matter."
+    },
+    {
+      "material_description": "Cleat assembly kit",
+      "base_family": "Cleat assembly",
+      "variant": "kit",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Hatch cover securing cleat built to the cover's design; copyable by a workshop with the drawing, but fit and certification matter."
+    },
+    {
+      "material_description": "Cleat assembly type B",
+      "base_family": "Cleat assembly",
+      "variant": "type B",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Hatch cover securing cleat built to the cover's design; copyable by a workshop with the drawing, but fit and certification matter."
+    },
+    {
+      "material_description": "Compression bar ",
+      "base_family": "Compression bar",
+      "variant": "",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Steel flat bar that the packing seals against; simple profile, widely fabricated by yards and steel suppliers."
+    },
+    {
+      "material_description": "Compression bar DN50",
+      "base_family": "Compression bar",
+      "variant": "DN50",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Steel flat bar that the packing seals against; simple profile, widely fabricated by yards and steel suppliers."
+    },
+    {
+      "material_description": "Compression bar MK2",
+      "base_family": "Compression bar",
+      "variant": "MK2",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Steel flat bar that the packing seals against; simple profile, widely fabricated by yards and steel suppliers."
+    },
+    {
+      "material_description": "Compression bar complete",
+      "base_family": "Compression bar",
+      "variant": "complete",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Steel flat bar that the packing seals against; simple profile, widely fabricated by yards and steel suppliers."
+    },
+    {
+      "material_description": "Compression bar kit",
+      "base_family": "Compression bar",
+      "variant": "kit",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Steel flat bar that the packing seals against; simple profile, widely fabricated by yards and steel suppliers."
+    },
+    {
+      "material_description": "Compression bar type B",
+      "base_family": "Compression bar",
+      "variant": "type B",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Steel flat bar that the packing seals against; simple profile, widely fabricated by yards and steel suppliers."
+    },
+    {
+      "material_description": "Compressor overhaul kit ",
+      "base_family": "Compressor overhaul kit",
+      "variant": "",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Bundle of gaskets, rings and valve parts for a scheduled overhaul; third-party compressor kit suppliers sell equivalents for common models."
+    },
+    {
+      "material_description": "Compressor overhaul kit DN50",
+      "base_family": "Compressor overhaul kit",
+      "variant": "DN50",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Bundle of gaskets, rings and valve parts for a scheduled overhaul; third-party compressor kit suppliers sell equivalents for common models."
+    },
+    {
+      "material_description": "Compressor overhaul kit MK2",
+      "base_family": "Compressor overhaul kit",
+      "variant": "MK2",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Bundle of gaskets, rings and valve parts for a scheduled overhaul; third-party compressor kit suppliers sell equivalents for common models."
+    },
+    {
+      "material_description": "Compressor overhaul kit complete",
+      "base_family": "Compressor overhaul kit",
+      "variant": "complete",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Bundle of gaskets, rings and valve parts for a scheduled overhaul; third-party compressor kit suppliers sell equivalents for common models."
+    },
+    {
+      "material_description": "Compressor overhaul kit kit",
+      "base_family": "Compressor overhaul kit",
+      "variant": "kit",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Bundle of gaskets, rings and valve parts for a scheduled overhaul; third-party compressor kit suppliers sell equivalents for common models."
+    },
+    {
+      "material_description": "Compressor overhaul kit type B",
+      "base_family": "Compressor overhaul kit",
+      "variant": "type B",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Bundle of gaskets, rings and valve parts for a scheduled overhaul; third-party compressor kit suppliers sell equivalents for common models."
+    },
+    {
+      "material_description": "Control card ",
+      "base_family": "Control card",
+      "variant": "",
+      "engineering_category": "Control electronics",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "OEM printed circuit board with embedded firmware; not interchangeable with generic electronics."
+    },
+    {
+      "material_description": "Control card DN50",
+      "base_family": "Control card",
+      "variant": "DN50",
+      "engineering_category": "Control electronics",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "OEM printed circuit board with embedded firmware; not interchangeable with generic electronics."
+    },
+    {
+      "material_description": "Control card MK2",
+      "base_family": "Control card",
+      "variant": "MK2",
+      "engineering_category": "Control electronics",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "OEM printed circuit board with embedded firmware; not interchangeable with generic electronics."
+    },
+    {
+      "material_description": "Control card complete",
+      "base_family": "Control card",
+      "variant": "complete",
+      "engineering_category": "Control electronics",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "OEM printed circuit board with embedded firmware; not interchangeable with generic electronics."
+    },
+    {
+      "material_description": "Control card kit",
+      "base_family": "Control card",
+      "variant": "kit",
+      "engineering_category": "Control electronics",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "OEM printed circuit board with embedded firmware; not interchangeable with generic electronics."
+    },
+    {
+      "material_description": "Control card type B",
+      "base_family": "Control card",
+      "variant": "type B",
+      "engineering_category": "Control electronics",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "OEM printed circuit board with embedded firmware; not interchangeable with generic electronics."
+    },
+    {
+      "material_description": "Crankshaft bearing ",
+      "base_family": "Crankshaft bearing",
+      "variant": "",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Precision bearing shells matched to the compressor; specialist bearing makers can supply equivalents for popular models."
+    },
+    {
+      "material_description": "Crankshaft bearing DN50",
+      "base_family": "Crankshaft bearing",
+      "variant": "DN50",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Precision bearing shells matched to the compressor; specialist bearing makers can supply equivalents for popular models."
+    },
+    {
+      "material_description": "Crankshaft bearing MK2",
+      "base_family": "Crankshaft bearing",
+      "variant": "MK2",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Precision bearing shells matched to the compressor; specialist bearing makers can supply equivalents for popular models."
+    },
+    {
+      "material_description": "Crankshaft bearing complete",
+      "base_family": "Crankshaft bearing",
+      "variant": "complete",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Precision bearing shells matched to the compressor; specialist bearing makers can supply equivalents for popular models."
+    },
+    {
+      "material_description": "Crankshaft bearing kit",
+      "base_family": "Crankshaft bearing",
+      "variant": "kit",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Precision bearing shells matched to the compressor; specialist bearing makers can supply equivalents for popular models."
+    },
+    {
+      "material_description": "Crankshaft bearing type B",
+      "base_family": "Crankshaft bearing",
+      "variant": "type B",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Precision bearing shells matched to the compressor; specialist bearing makers can supply equivalents for popular models."
+    },
+    {
+      "material_description": "Directional valve ",
+      "base_family": "Directional valve",
+      "variant": "",
+      "engineering_category": "Hydraulic valves",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Usually a catalogue valve on a standard mounting pattern; alternatives exist but spool and coil must match the system."
+    },
+    {
+      "material_description": "Directional valve DN50",
+      "base_family": "Directional valve",
+      "variant": "DN50",
+      "engineering_category": "Hydraulic valves",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Usually a catalogue valve on a standard mounting pattern; alternatives exist but spool and coil must match the system."
+    },
+    {
+      "material_description": "Directional valve MK2",
+      "base_family": "Directional valve",
+      "variant": "MK2",
+      "engineering_category": "Hydraulic valves",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Usually a catalogue valve on a standard mounting pattern; alternatives exist but spool and coil must match the system."
+    },
+    {
+      "material_description": "Directional valve complete",
+      "base_family": "Directional valve",
+      "variant": "complete",
+      "engineering_category": "Hydraulic valves",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Usually a catalogue valve on a standard mounting pattern; alternatives exist but spool and coil must match the system."
+    },
+    {
+      "material_description": "Directional valve kit",
+      "base_family": "Directional valve",
+      "variant": "kit",
+      "engineering_category": "Hydraulic valves",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Usually a catalogue valve on a standard mounting pattern; alternatives exist but spool and coil must match the system."
+    },
+    {
+      "material_description": "Directional valve type B",
+      "base_family": "Directional valve",
+      "variant": "type B",
+      "engineering_category": "Hydraulic valves",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Usually a catalogue valve on a standard mounting pattern; alternatives exist but spool and coil must match the system."
+    },
+    {
+      "material_description": "Filter element ",
+      "base_family": "Filter element",
+      "variant": "",
+      "engineering_category": "Filtration",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard consumable cartridge; cross-reference tables from filter makers make substitutes easy to find."
+    },
+    {
+      "material_description": "Filter element DN50",
+      "base_family": "Filter element",
+      "variant": "DN50",
+      "engineering_category": "Filtration",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard consumable cartridge; cross-reference tables from filter makers make substitutes easy to find."
+    },
+    {
+      "material_description": "Filter element MK2",
+      "base_family": "Filter element",
+      "variant": "MK2",
+      "engineering_category": "Filtration",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard consumable cartridge; cross-reference tables from filter makers make substitutes easy to find."
+    },
+    {
+      "material_description": "Filter element complete",
+      "base_family": "Filter element",
+      "variant": "complete",
+      "engineering_category": "Filtration",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard consumable cartridge; cross-reference tables from filter makers make substitutes easy to find."
+    },
+    {
+      "material_description": "Filter element kit",
+      "base_family": "Filter element",
+      "variant": "kit",
+      "engineering_category": "Filtration",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard consumable cartridge; cross-reference tables from filter makers make substitutes easy to find."
+    },
+    {
+      "material_description": "Filter element type B",
+      "base_family": "Filter element",
+      "variant": "type B",
+      "engineering_category": "Filtration",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard consumable cartridge; cross-reference tables from filter makers make substitutes easy to find."
+    },
+    {
+      "material_description": "Freight charge",
+      "base_family": "Freight charge",
+      "variant": "",
+      "engineering_category": "Non-part charge",
+      "equipment_domain": "Not applicable",
+      "copyability_tier": "Not applicable - Charge",
+      "is_charge": true,
+      "rationale": "Freight, handling and documentation are charges on the quote, not spare parts; excluded from part analyses."
+    },
+    {
+      "material_description": "Handling fee",
+      "base_family": "Handling fee",
+      "variant": "",
+      "engineering_category": "Non-part charge",
+      "equipment_domain": "Not applicable",
+      "copyability_tier": "Not applicable - Charge",
+      "is_charge": true,
+      "rationale": "Freight, handling and documentation are charges on the quote, not spare parts; excluded from part analyses."
+    },
+    {
+      "material_description": "Hatch cover packing ",
+      "base_family": "Hatch cover packing",
+      "variant": "",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Rubber sealing profile sold by the metre; several rubber specialists supply matching profiles."
+    },
+    {
+      "material_description": "Hatch cover packing DN50",
+      "base_family": "Hatch cover packing",
+      "variant": "DN50",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Rubber sealing profile sold by the metre; several rubber specialists supply matching profiles."
+    },
+    {
+      "material_description": "Hatch cover packing MK2",
+      "base_family": "Hatch cover packing",
+      "variant": "MK2",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Rubber sealing profile sold by the metre; several rubber specialists supply matching profiles."
+    },
+    {
+      "material_description": "Hatch cover packing complete",
+      "base_family": "Hatch cover packing",
+      "variant": "complete",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Rubber sealing profile sold by the metre; several rubber specialists supply matching profiles."
+    },
+    {
+      "material_description": "Hatch cover packing kit",
+      "base_family": "Hatch cover packing",
+      "variant": "kit",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Rubber sealing profile sold by the metre; several rubber specialists supply matching profiles."
+    },
+    {
+      "material_description": "Hatch cover packing type B",
+      "base_family": "Hatch cover packing",
+      "variant": "type B",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Rubber sealing profile sold by the metre; several rubber specialists supply matching profiles."
+    },
+    {
+      "material_description": "Hinge pin ",
+      "base_family": "Hinge pin",
+      "variant": "",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Machined pin to drawing; simple geometry, but material grade and hardening must be right for a load-bearing part."
+    },
+    {
+      "material_description": "Hinge pin DN50",
+      "base_family": "Hinge pin",
+      "variant": "DN50",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Machined pin to drawing; simple geometry, but material grade and hardening must be right for a load-bearing part."
+    },
+    {
+      "material_description": "Hinge pin MK2",
+      "base_family": "Hinge pin",
+      "variant": "MK2",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Machined pin to drawing; simple geometry, but material grade and hardening must be right for a load-bearing part."
+    },
+    {
+      "material_description": "Hinge pin complete",
+      "base_family": "Hinge pin",
+      "variant": "complete",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Machined pin to drawing; simple geometry, but material grade and hardening must be right for a load-bearing part."
+    },
+    {
+      "material_description": "Hinge pin kit",
+      "base_family": "Hinge pin",
+      "variant": "kit",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Machined pin to drawing; simple geometry, but material grade and hardening must be right for a load-bearing part."
+    },
+    {
+      "material_description": "Hinge pin type B",
+      "base_family": "Hinge pin",
+      "variant": "type B",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Machined pin to drawing; simple geometry, but material grade and hardening must be right for a load-bearing part."
+    },
+    {
+      "material_description": "Hydraulic cylinder seal kit ",
+      "base_family": "Hydraulic cylinder seal kit",
+      "variant": "",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Rod and piston seals in standard sizes; seal distributors routinely build equivalent kits."
+    },
+    {
+      "material_description": "Hydraulic cylinder seal kit DN50",
+      "base_family": "Hydraulic cylinder seal kit",
+      "variant": "DN50",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Rod and piston seals in standard sizes; seal distributors routinely build equivalent kits."
+    },
+    {
+      "material_description": "Hydraulic cylinder seal kit MK2",
+      "base_family": "Hydraulic cylinder seal kit",
+      "variant": "MK2",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Rod and piston seals in standard sizes; seal distributors routinely build equivalent kits."
+    },
+    {
+      "material_description": "Hydraulic cylinder seal kit complete",
+      "base_family": "Hydraulic cylinder seal kit",
+      "variant": "complete",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Rod and piston seals in standard sizes; seal distributors routinely build equivalent kits."
+    },
+    {
+      "material_description": "Hydraulic cylinder seal kit kit",
+      "base_family": "Hydraulic cylinder seal kit",
+      "variant": "kit",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Rod and piston seals in standard sizes; seal distributors routinely build equivalent kits."
+    },
+    {
+      "material_description": "Hydraulic cylinder seal kit type B",
+      "base_family": "Hydraulic cylinder seal kit",
+      "variant": "type B",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Rod and piston seals in standard sizes; seal distributors routinely build equivalent kits."
+    },
+    {
+      "material_description": "Hydraulic hose assy ",
+      "base_family": "Hydraulic hose assy",
+      "variant": "",
+      "engineering_category": "Hydraulic consumables",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Hose and fittings assembled to length; any hydraulic service shop in port can make one."
+    },
+    {
+      "material_description": "Hydraulic hose assy DN50",
+      "base_family": "Hydraulic hose assy",
+      "variant": "DN50",
+      "engineering_category": "Hydraulic consumables",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Hose and fittings assembled to length; any hydraulic service shop in port can make one."
+    },
+    {
+      "material_description": "Hydraulic hose assy MK2",
+      "base_family": "Hydraulic hose assy",
+      "variant": "MK2",
+      "engineering_category": "Hydraulic consumables",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Hose and fittings assembled to length; any hydraulic service shop in port can make one."
+    },
+    {
+      "material_description": "Hydraulic hose assy complete",
+      "base_family": "Hydraulic hose assy",
+      "variant": "complete",
+      "engineering_category": "Hydraulic consumables",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Hose and fittings assembled to length; any hydraulic service shop in port can make one."
+    },
+    {
+      "material_description": "Hydraulic hose assy kit",
+      "base_family": "Hydraulic hose assy",
+      "variant": "kit",
+      "engineering_category": "Hydraulic consumables",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Hose and fittings assembled to length; any hydraulic service shop in port can make one."
+    },
+    {
+      "material_description": "Hydraulic hose assy type B",
+      "base_family": "Hydraulic hose assy",
+      "variant": "type B",
+      "engineering_category": "Hydraulic consumables",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Hose and fittings assembled to length; any hydraulic service shop in port can make one."
+    },
+    {
+      "material_description": "Hydraulic pump ",
+      "base_family": "Hydraulic pump",
+      "variant": "",
+      "engineering_category": "Hydraulic power",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Bought-in pump from a component maker; available through distributors, though matching displacement and mounting takes engineering."
+    },
+    {
+      "material_description": "Hydraulic pump DN50",
+      "base_family": "Hydraulic pump",
+      "variant": "DN50",
+      "engineering_category": "Hydraulic power",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Bought-in pump from a component maker; available through distributors, though matching displacement and mounting takes engineering."
+    },
+    {
+      "material_description": "Hydraulic pump MK2",
+      "base_family": "Hydraulic pump",
+      "variant": "MK2",
+      "engineering_category": "Hydraulic power",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Bought-in pump from a component maker; available through distributors, though matching displacement and mounting takes engineering."
+    },
+    {
+      "material_description": "Hydraulic pump complete",
+      "base_family": "Hydraulic pump",
+      "variant": "complete",
+      "engineering_category": "Hydraulic power",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Bought-in pump from a component maker; available through distributors, though matching displacement and mounting takes engineering."
+    },
+    {
+      "material_description": "Hydraulic pump kit",
+      "base_family": "Hydraulic pump",
+      "variant": "kit",
+      "engineering_category": "Hydraulic power",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Bought-in pump from a component maker; available through distributors, though matching displacement and mounting takes engineering."
+    },
+    {
+      "material_description": "Hydraulic pump type B",
+      "base_family": "Hydraulic pump",
+      "variant": "type B",
+      "engineering_category": "Hydraulic power",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Bought-in pump from a component maker; available through distributors, though matching displacement and mounting takes engineering."
+    },
+    {
+      "material_description": "Joystick module ",
+      "base_family": "Joystick module",
+      "variant": "",
+      "engineering_category": "Control electronics",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "Operator control unit tied to the OEM's control system and calibration; hard to replace with a non-OEM part."
+    },
+    {
+      "material_description": "Joystick module DN50",
+      "base_family": "Joystick module",
+      "variant": "DN50",
+      "engineering_category": "Control electronics",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "Operator control unit tied to the OEM's control system and calibration; hard to replace with a non-OEM part."
+    },
+    {
+      "material_description": "Joystick module MK2",
+      "base_family": "Joystick module",
+      "variant": "MK2",
+      "engineering_category": "Control electronics",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "Operator control unit tied to the OEM's control system and calibration; hard to replace with a non-OEM part."
+    },
+    {
+      "material_description": "Joystick module complete",
+      "base_family": "Joystick module",
+      "variant": "complete",
+      "engineering_category": "Control electronics",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "Operator control unit tied to the OEM's control system and calibration; hard to replace with a non-OEM part."
+    },
+    {
+      "material_description": "Joystick module kit",
+      "base_family": "Joystick module",
+      "variant": "kit",
+      "engineering_category": "Control electronics",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "Operator control unit tied to the OEM's control system and calibration; hard to replace with a non-OEM part."
+    },
+    {
+      "material_description": "Joystick module type B",
+      "base_family": "Joystick module",
+      "variant": "type B",
+      "engineering_category": "Control electronics",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "Operator control unit tied to the OEM's control system and calibration; hard to replace with a non-OEM part."
+    },
+    {
+      "material_description": "Limit switch ",
+      "base_family": "Limit switch",
+      "variant": "",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard industrial switch from catalogue ranges; easy to buy from electrical wholesalers."
+    },
+    {
+      "material_description": "Limit switch DN50",
+      "base_family": "Limit switch",
+      "variant": "DN50",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard industrial switch from catalogue ranges; easy to buy from electrical wholesalers."
+    },
+    {
+      "material_description": "Limit switch MK2",
+      "base_family": "Limit switch",
+      "variant": "MK2",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard industrial switch from catalogue ranges; easy to buy from electrical wholesalers."
+    },
+    {
+      "material_description": "Limit switch complete",
+      "base_family": "Limit switch",
+      "variant": "complete",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard industrial switch from catalogue ranges; easy to buy from electrical wholesalers."
+    },
+    {
+      "material_description": "Limit switch kit",
+      "base_family": "Limit switch",
+      "variant": "kit",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard industrial switch from catalogue ranges; easy to buy from electrical wholesalers."
+    },
+    {
+      "material_description": "Limit switch type B",
+      "base_family": "Limit switch",
+      "variant": "type B",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard industrial switch from catalogue ranges; easy to buy from electrical wholesalers."
+    },
+    {
+      "material_description": "Motor contactor ",
+      "base_family": "Motor contactor",
+      "variant": "",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Catalogue switchgear item from the major electrical brands; widely stocked by electrical suppliers."
+    },
+    {
+      "material_description": "Motor contactor DN50",
+      "base_family": "Motor contactor",
+      "variant": "DN50",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Catalogue switchgear item from the major electrical brands; widely stocked by electrical suppliers."
+    },
+    {
+      "material_description": "Motor contactor MK2",
+      "base_family": "Motor contactor",
+      "variant": "MK2",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Catalogue switchgear item from the major electrical brands; widely stocked by electrical suppliers."
+    },
+    {
+      "material_description": "Motor contactor complete",
+      "base_family": "Motor contactor",
+      "variant": "complete",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Catalogue switchgear item from the major electrical brands; widely stocked by electrical suppliers."
+    },
+    {
+      "material_description": "Motor contactor kit",
+      "base_family": "Motor contactor",
+      "variant": "kit",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Catalogue switchgear item from the major electrical brands; widely stocked by electrical suppliers."
+    },
+    {
+      "material_description": "Motor contactor type B",
+      "base_family": "Motor contactor",
+      "variant": "type B",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "General electrical",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Catalogue switchgear item from the major electrical brands; widely stocked by electrical suppliers."
+    },
+    {
+      "material_description": "O-ring set ",
+      "base_family": "O-ring set",
+      "variant": "",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard O-ring sizes and compounds; the most commodity item in the range."
+    },
+    {
+      "material_description": "O-ring set DN50",
+      "base_family": "O-ring set",
+      "variant": "DN50",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard O-ring sizes and compounds; the most commodity item in the range."
+    },
+    {
+      "material_description": "O-ring set MK2",
+      "base_family": "O-ring set",
+      "variant": "MK2",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard O-ring sizes and compounds; the most commodity item in the range."
+    },
+    {
+      "material_description": "O-ring set complete",
+      "base_family": "O-ring set",
+      "variant": "complete",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard O-ring sizes and compounds; the most commodity item in the range."
+    },
+    {
+      "material_description": "O-ring set kit",
+      "base_family": "O-ring set",
+      "variant": "kit",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard O-ring sizes and compounds; the most commodity item in the range."
+    },
+    {
+      "material_description": "O-ring set type B",
+      "base_family": "O-ring set",
+      "variant": "type B",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard O-ring sizes and compounds; the most commodity item in the range."
+    },
+    {
+      "material_description": "Piston ring set ",
+      "base_family": "Piston ring set",
+      "variant": "",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Wear item replaced at every overhaul; aftermarket compressor-parts suppliers offer equivalents for common models."
+    },
+    {
+      "material_description": "Piston ring set DN50",
+      "base_family": "Piston ring set",
+      "variant": "DN50",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Wear item replaced at every overhaul; aftermarket compressor-parts suppliers offer equivalents for common models."
+    },
+    {
+      "material_description": "Piston ring set MK2",
+      "base_family": "Piston ring set",
+      "variant": "MK2",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Wear item replaced at every overhaul; aftermarket compressor-parts suppliers offer equivalents for common models."
+    },
+    {
+      "material_description": "Piston ring set complete",
+      "base_family": "Piston ring set",
+      "variant": "complete",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Wear item replaced at every overhaul; aftermarket compressor-parts suppliers offer equivalents for common models."
+    },
+    {
+      "material_description": "Piston ring set kit",
+      "base_family": "Piston ring set",
+      "variant": "kit",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Wear item replaced at every overhaul; aftermarket compressor-parts suppliers offer equivalents for common models."
+    },
+    {
+      "material_description": "Piston ring set type B",
+      "base_family": "Piston ring set",
+      "variant": "type B",
+      "engineering_category": "Compressor wear parts",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Wear item replaced at every overhaul; aftermarket compressor-parts suppliers offer equivalents for common models."
+    },
+    {
+      "material_description": "Pressure relief valve ",
+      "base_family": "Pressure relief valve",
+      "variant": "",
+      "engineering_category": "Hydraulic valves",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Cartridge or inline valve with a set pressure; substitutes exist but must be set and certified correctly."
+    },
+    {
+      "material_description": "Pressure relief valve DN50",
+      "base_family": "Pressure relief valve",
+      "variant": "DN50",
+      "engineering_category": "Hydraulic valves",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Cartridge or inline valve with a set pressure; substitutes exist but must be set and certified correctly."
+    },
+    {
+      "material_description": "Pressure relief valve MK2",
+      "base_family": "Pressure relief valve",
+      "variant": "MK2",
+      "engineering_category": "Hydraulic valves",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Cartridge or inline valve with a set pressure; substitutes exist but must be set and certified correctly."
+    },
+    {
+      "material_description": "Pressure relief valve complete",
+      "base_family": "Pressure relief valve",
+      "variant": "complete",
+      "engineering_category": "Hydraulic valves",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Cartridge or inline valve with a set pressure; substitutes exist but must be set and certified correctly."
+    },
+    {
+      "material_description": "Pressure relief valve kit",
+      "base_family": "Pressure relief valve",
+      "variant": "kit",
+      "engineering_category": "Hydraulic valves",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Cartridge or inline valve with a set pressure; substitutes exist but must be set and certified correctly."
+    },
+    {
+      "material_description": "Pressure relief valve type B",
+      "base_family": "Pressure relief valve",
+      "variant": "type B",
+      "engineering_category": "Hydraulic valves",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Cartridge or inline valve with a set pressure; substitutes exist but must be set and certified correctly."
+    },
+    {
+      "material_description": "Roller ",
+      "base_family": "Roller",
+      "variant": "",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover / RoRo access",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Running-gear roller with bearing; drawing-specific dimensions but machinable by a competent workshop."
+    },
+    {
+      "material_description": "Roller DN50",
+      "base_family": "Roller",
+      "variant": "DN50",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover / RoRo access",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Running-gear roller with bearing; drawing-specific dimensions but machinable by a competent workshop."
+    },
+    {
+      "material_description": "Roller MK2",
+      "base_family": "Roller",
+      "variant": "MK2",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover / RoRo access",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Running-gear roller with bearing; drawing-specific dimensions but machinable by a competent workshop."
+    },
+    {
+      "material_description": "Roller complete",
+      "base_family": "Roller",
+      "variant": "complete",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover / RoRo access",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Running-gear roller with bearing; drawing-specific dimensions but machinable by a competent workshop."
+    },
+    {
+      "material_description": "Roller kit",
+      "base_family": "Roller",
+      "variant": "kit",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover / RoRo access",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Running-gear roller with bearing; drawing-specific dimensions but machinable by a competent workshop."
+    },
+    {
+      "material_description": "Roller type B",
+      "base_family": "Roller",
+      "variant": "type B",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover / RoRo access",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Running-gear roller with bearing; drawing-specific dimensions but machinable by a competent workshop."
+    },
+    {
+      "material_description": "Rubber gasket ",
+      "base_family": "Rubber gasket",
+      "variant": "",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Cut or moulded rubber gasket; low-tech wear item with many local sources."
+    },
+    {
+      "material_description": "Rubber gasket DN50",
+      "base_family": "Rubber gasket",
+      "variant": "DN50",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Cut or moulded rubber gasket; low-tech wear item with many local sources."
+    },
+    {
+      "material_description": "Rubber gasket MK2",
+      "base_family": "Rubber gasket",
+      "variant": "MK2",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Cut or moulded rubber gasket; low-tech wear item with many local sources."
+    },
+    {
+      "material_description": "Rubber gasket complete",
+      "base_family": "Rubber gasket",
+      "variant": "complete",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Cut or moulded rubber gasket; low-tech wear item with many local sources."
+    },
+    {
+      "material_description": "Rubber gasket kit",
+      "base_family": "Rubber gasket",
+      "variant": "kit",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Cut or moulded rubber gasket; low-tech wear item with many local sources."
+    },
+    {
+      "material_description": "Rubber gasket type B",
+      "base_family": "Rubber gasket",
+      "variant": "type B",
+      "engineering_category": "Seals & gaskets",
+      "equipment_domain": "General hydraulics",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Cut or moulded rubber gasket; low-tech wear item with many local sources."
+    },
+    {
+      "material_description": "Slip ring unit ",
+      "base_family": "Slip ring unit",
+      "variant": "",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "Engineered rotating electrical transfer unit built into the crane slewing system; specific to the crane design."
+    },
+    {
+      "material_description": "Slip ring unit DN50",
+      "base_family": "Slip ring unit",
+      "variant": "DN50",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "Engineered rotating electrical transfer unit built into the crane slewing system; specific to the crane design."
+    },
+    {
+      "material_description": "Slip ring unit MK2",
+      "base_family": "Slip ring unit",
+      "variant": "MK2",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "Engineered rotating electrical transfer unit built into the crane slewing system; specific to the crane design."
+    },
+    {
+      "material_description": "Slip ring unit complete",
+      "base_family": "Slip ring unit",
+      "variant": "complete",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "Engineered rotating electrical transfer unit built into the crane slewing system; specific to the crane design."
+    },
+    {
+      "material_description": "Slip ring unit kit",
+      "base_family": "Slip ring unit",
+      "variant": "kit",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "Engineered rotating electrical transfer unit built into the crane slewing system; specific to the crane design."
+    },
+    {
+      "material_description": "Slip ring unit type B",
+      "base_family": "Slip ring unit",
+      "variant": "type B",
+      "engineering_category": "Electrical components",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Low - Proprietary/Complex",
+      "is_charge": false,
+      "rationale": "Engineered rotating electrical transfer unit built into the crane slewing system; specific to the crane design."
+    },
+    {
+      "material_description": "Unloader valve ",
+      "base_family": "Unloader valve",
+      "variant": "",
+      "engineering_category": "Compressor valves",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Compressor-specific valve assembly; equivalents exist for popular models from specialist valve suppliers."
+    },
+    {
+      "material_description": "Unloader valve DN50",
+      "base_family": "Unloader valve",
+      "variant": "DN50",
+      "engineering_category": "Compressor valves",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Compressor-specific valve assembly; equivalents exist for popular models from specialist valve suppliers."
+    },
+    {
+      "material_description": "Unloader valve MK2",
+      "base_family": "Unloader valve",
+      "variant": "MK2",
+      "engineering_category": "Compressor valves",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Compressor-specific valve assembly; equivalents exist for popular models from specialist valve suppliers."
+    },
+    {
+      "material_description": "Unloader valve complete",
+      "base_family": "Unloader valve",
+      "variant": "complete",
+      "engineering_category": "Compressor valves",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Compressor-specific valve assembly; equivalents exist for popular models from specialist valve suppliers."
+    },
+    {
+      "material_description": "Unloader valve kit",
+      "base_family": "Unloader valve",
+      "variant": "kit",
+      "engineering_category": "Compressor valves",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Compressor-specific valve assembly; equivalents exist for popular models from specialist valve suppliers."
+    },
+    {
+      "material_description": "Unloader valve type B",
+      "base_family": "Unloader valve",
+      "variant": "type B",
+      "engineering_category": "Compressor valves",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Compressor-specific valve assembly; equivalents exist for popular models from specialist valve suppliers."
+    },
+    {
+      "material_description": "Valve plate ",
+      "base_family": "Valve plate",
+      "variant": "",
+      "engineering_category": "Compressor valves",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Compressor suction/discharge valve plate; one of the most frequently copied compressor wear parts."
+    },
+    {
+      "material_description": "Valve plate DN50",
+      "base_family": "Valve plate",
+      "variant": "DN50",
+      "engineering_category": "Compressor valves",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Compressor suction/discharge valve plate; one of the most frequently copied compressor wear parts."
+    },
+    {
+      "material_description": "Valve plate MK2",
+      "base_family": "Valve plate",
+      "variant": "MK2",
+      "engineering_category": "Compressor valves",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Compressor suction/discharge valve plate; one of the most frequently copied compressor wear parts."
+    },
+    {
+      "material_description": "Valve plate complete",
+      "base_family": "Valve plate",
+      "variant": "complete",
+      "engineering_category": "Compressor valves",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Compressor suction/discharge valve plate; one of the most frequently copied compressor wear parts."
+    },
+    {
+      "material_description": "Valve plate kit",
+      "base_family": "Valve plate",
+      "variant": "kit",
+      "engineering_category": "Compressor valves",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Compressor suction/discharge valve plate; one of the most frequently copied compressor wear parts."
+    },
+    {
+      "material_description": "Valve plate type B",
+      "base_family": "Valve plate",
+      "variant": "type B",
+      "engineering_category": "Compressor valves",
+      "equipment_domain": "Air compressor",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Compressor suction/discharge valve plate; one of the most frequently copied compressor wear parts."
+    },
+    {
+      "material_description": "Wheel assembly ",
+      "base_family": "Wheel assembly",
+      "variant": "",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover / RoRo access",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Wheel with axle and bearing for hatch or ramp running gear; drawing-specific but machinable."
+    },
+    {
+      "material_description": "Wheel assembly DN50",
+      "base_family": "Wheel assembly",
+      "variant": "DN50",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover / RoRo access",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Wheel with axle and bearing for hatch or ramp running gear; drawing-specific but machinable."
+    },
+    {
+      "material_description": "Wheel assembly MK2",
+      "base_family": "Wheel assembly",
+      "variant": "MK2",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover / RoRo access",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Wheel with axle and bearing for hatch or ramp running gear; drawing-specific but machinable."
+    },
+    {
+      "material_description": "Wheel assembly complete",
+      "base_family": "Wheel assembly",
+      "variant": "complete",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover / RoRo access",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Wheel with axle and bearing for hatch or ramp running gear; drawing-specific but machinable."
+    },
+    {
+      "material_description": "Wheel assembly kit",
+      "base_family": "Wheel assembly",
+      "variant": "kit",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover / RoRo access",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Wheel with axle and bearing for hatch or ramp running gear; drawing-specific but machinable."
+    },
+    {
+      "material_description": "Wheel assembly type B",
+      "base_family": "Wheel assembly",
+      "variant": "type B",
+      "engineering_category": "Structural & running gear",
+      "equipment_domain": "Hatch cover / RoRo access",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Wheel with axle and bearing for hatch or ramp running gear; drawing-specific but machinable."
+    },
+    {
+      "material_description": "Wire rope ",
+      "base_family": "Wire rope",
+      "variant": "",
+      "engineering_category": "Lifting gear (rope & sheaves)",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard rope constructions to EN/ISO specs; rope makers and riggers supply certified equivalents."
+    },
+    {
+      "material_description": "Wire rope DN50",
+      "base_family": "Wire rope",
+      "variant": "DN50",
+      "engineering_category": "Lifting gear (rope & sheaves)",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard rope constructions to EN/ISO specs; rope makers and riggers supply certified equivalents."
+    },
+    {
+      "material_description": "Wire rope MK2",
+      "base_family": "Wire rope",
+      "variant": "MK2",
+      "engineering_category": "Lifting gear (rope & sheaves)",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard rope constructions to EN/ISO specs; rope makers and riggers supply certified equivalents."
+    },
+    {
+      "material_description": "Wire rope complete",
+      "base_family": "Wire rope",
+      "variant": "complete",
+      "engineering_category": "Lifting gear (rope & sheaves)",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard rope constructions to EN/ISO specs; rope makers and riggers supply certified equivalents."
+    },
+    {
+      "material_description": "Wire rope kit",
+      "base_family": "Wire rope",
+      "variant": "kit",
+      "engineering_category": "Lifting gear (rope & sheaves)",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard rope constructions to EN/ISO specs; rope makers and riggers supply certified equivalents."
+    },
+    {
+      "material_description": "Wire rope type B",
+      "base_family": "Wire rope",
+      "variant": "type B",
+      "engineering_category": "Lifting gear (rope & sheaves)",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "High - Commodity/Wear",
+      "is_charge": false,
+      "rationale": "Standard rope constructions to EN/ISO specs; rope makers and riggers supply certified equivalents."
+    },
+    {
+      "material_description": "Wire sheave ",
+      "base_family": "Wire sheave",
+      "variant": "",
+      "engineering_category": "Lifting gear (rope & sheaves)",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Machined sheave with groove profile matched to the rope; copyable with the drawing, needs correct material and certification."
+    },
+    {
+      "material_description": "Wire sheave DN50",
+      "base_family": "Wire sheave",
+      "variant": "DN50",
+      "engineering_category": "Lifting gear (rope & sheaves)",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Machined sheave with groove profile matched to the rope; copyable with the drawing, needs correct material and certification."
+    },
+    {
+      "material_description": "Wire sheave MK2",
+      "base_family": "Wire sheave",
+      "variant": "MK2",
+      "engineering_category": "Lifting gear (rope & sheaves)",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Machined sheave with groove profile matched to the rope; copyable with the drawing, needs correct material and certification."
+    },
+    {
+      "material_description": "Wire sheave complete",
+      "base_family": "Wire sheave",
+      "variant": "complete",
+      "engineering_category": "Lifting gear (rope & sheaves)",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Machined sheave with groove profile matched to the rope; copyable with the drawing, needs correct material and certification."
+    },
+    {
+      "material_description": "Wire sheave kit",
+      "base_family": "Wire sheave",
+      "variant": "kit",
+      "engineering_category": "Lifting gear (rope & sheaves)",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Machined sheave with groove profile matched to the rope; copyable with the drawing, needs correct material and certification."
+    },
+    {
+      "material_description": "Wire sheave type B",
+      "base_family": "Wire sheave",
+      "variant": "type B",
+      "engineering_category": "Lifting gear (rope & sheaves)",
+      "equipment_domain": "Crane & winch",
+      "copyability_tier": "Medium",
+      "is_charge": false,
+      "rationale": "Machined sheave with groove profile matched to the rope; copyable with the drawing, needs correct material and certification."
+    }
+  ]
+}

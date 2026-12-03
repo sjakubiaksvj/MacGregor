@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.ico binary
+# Assignment inputs are stored byte-for-byte as delivered (read-only, CRLF kept)
+data/** -text

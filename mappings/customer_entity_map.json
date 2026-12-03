@@ -1,0 +1,4230 @@
+{
+  "version": "2026-12-03",
+  "generated_by": "Deterministic rules in src/ai_enrichment.py; ambiguous strings flagged for review",
+  "method": "1) exact master name; 2) case-insensitive exact; 3) legal-suffix normalisation (LIMITED./Ltd., A/S/AS, B.V./BV, ...). Strings matching more than one master are kept with alternative_ids and resolved per quote from vessel ship_manager.",
+  "entries": [
+    {
+      "raw_name": "ALDREN BULK AB",
+      "sap_customer_id": "100945",
+      "master_name": "Aldren Bulk AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ALDREN OFFSHORE FLEET CO., LIMITED.",
+      "sap_customer_id": "101459",
+      "master_name": "Aldren Offshore Fleet Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ALDREN OFFSHORE INC.",
+      "sap_customer_id": "101450",
+      "master_name": "Aldren Offshore Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ALDREN OFFSHORE TECHNICAL B.V.",
+      "sap_customer_id": "101470",
+      "master_name": "Aldren Offshore Technical B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ALDREN OFFSHORE TECHNICAL GMBH",
+      "sap_customer_id": "101463",
+      "master_name": "Aldren Offshore Technical GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ALDREN OFFSHORE TECHNICAL S.A.",
+      "sap_customer_id": "101479",
+      "master_name": "Aldren Offshore Technical S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ALTAMAR LINES ASIA LIMITED",
+      "sap_customer_id": "100465",
+      "master_name": "Altamar Lines Asia Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ALTAMAR LINES HOLDING AS",
+      "sap_customer_id": "100456",
+      "master_name": "Altamar Lines Holding A/S",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ALTAMAR LINES MANAGEMENT INC.",
+      "sap_customer_id": "100471",
+      "master_name": "Altamar Lines Management Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ALTAMAR LINES TECHNICAL CO., LIMITED.",
+      "sap_customer_id": "100448",
+      "master_name": "Altamar Lines Technical Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ARCTURUS SHIPPING INC.",
+      "sap_customer_id": "100142",
+      "master_name": "Arcturus Shipping Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Aldren Bulk AB",
+      "sap_customer_id": "100945",
+      "master_name": "Aldren Bulk AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Aldren Offshore Fleet Co., Ltd.",
+      "sap_customer_id": "101459",
+      "master_name": "Aldren Offshore Fleet Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Aldren Offshore Inc.",
+      "sap_customer_id": "101450",
+      "master_name": "Aldren Offshore Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Aldren Offshore Technical B.V.",
+      "sap_customer_id": "101470",
+      "master_name": "Aldren Offshore Technical B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Aldren Offshore Technical GmbH",
+      "sap_customer_id": "101463",
+      "master_name": "Aldren Offshore Technical GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Aldren Offshore Technical S.A.",
+      "sap_customer_id": "101479",
+      "master_name": "Aldren Offshore Technical S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Altamar Lines Asia Ltd",
+      "sap_customer_id": "100465",
+      "master_name": "Altamar Lines Asia Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Altamar Lines B.V.",
+      "sap_customer_id": "100444",
+      "master_name": "Altamar Lines B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Altamar Lines Holding A/S",
+      "sap_customer_id": "100456",
+      "master_name": "Altamar Lines Holding A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Altamar Lines Management Inc.",
+      "sap_customer_id": "100471",
+      "master_name": "Altamar Lines Management Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Altamar Lines Technical Co., Ltd.",
+      "sap_customer_id": "100448",
+      "master_name": "Altamar Lines Technical Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Arcturus Shipping Inc.",
+      "sap_customer_id": "100142",
+      "master_name": "Arcturus Shipping Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BLUEFIN LINES ASIA AS",
+      "sap_customer_id": "101432",
+      "master_name": "Bluefin Lines Asia AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BLUEFIN LINES EUROPE GMBH",
+      "sap_customer_id": "101437",
+      "master_name": "Bluefin Lines Europe GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BLUEFIN LINES HOLDING AS",
+      "sap_customer_id": "101416",
+      "master_name": "Bluefin Lines Holding AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BLUEFIN LINES INC.",
+      "sap_customer_id": "101407",
+      "master_name": "Bluefin Lines Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BLUEFIN LINES TECHNICAL AS",
+      "sap_customer_id": "101444",
+      "master_name": "Bluefin Lines Technical A/S",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BLUEFIN LINES TECHNICAL PTE. LIMITED.",
+      "sap_customer_id": "101423",
+      "master_name": "Bluefin Lines Technical Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BLUEFIN MARINE ASIA INC.",
+      "sap_customer_id": "101282",
+      "master_name": "Bluefin Marine Asia Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BLUEFIN MARINE CHARTERING INC.",
+      "sap_customer_id": "101275",
+      "master_name": "Bluefin Marine Chartering Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BLUEFIN MARINE CO., LIMITED.",
+      "sap_customer_id": "101265",
+      "master_name": "Bluefin Marine Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BLUEFIN MARINE TECHNICAL LIMITED",
+      "sap_customer_id": "101267",
+      "master_name": "Bluefin Marine Technical Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BRIGHTWATER MARINE AS",
+      "sap_customer_id": "100841",
+      "master_name": "Brightwater Marine AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BRIGHTWATER MARINE ASIA CO., LIMITED.",
+      "sap_customer_id": "100869",
+      "master_name": "Brightwater Marine Asia Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BRIGHTWATER MARINE ASIA PTE. LIMITED.",
+      "sap_customer_id": "100852",
+      "master_name": "Brightwater Marine Asia Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BRIGHTWATER MARINE HOLDING AB",
+      "sap_customer_id": "100864",
+      "master_name": "Brightwater Marine Holding AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BRIGHTWATER MARINE MANAGEMENT GMBH",
+      "sap_customer_id": "100855",
+      "master_name": "Brightwater Marine Management GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BRIGHTWATER NAVIGATION AS",
+      "sap_customer_id": "100900",
+      "master_name": "Brightwater Navigation A/S",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BRIGHTWATER NAVIGATION EUROPE PTE. LIMITED.",
+      "sap_customer_id": "100914",
+      "master_name": "Brightwater Navigation Europe Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BRIGHTWATER NAVIGATION FLEET B.V.",
+      "sap_customer_id": "100903",
+      "master_name": "Brightwater Navigation Fleet B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "BRIGHTWATER NAVIGATION HOLDING GMBH",
+      "sap_customer_id": "100922",
+      "master_name": "Brightwater Navigation Holding GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Bluefin Lines Asia AS",
+      "sap_customer_id": "101432",
+      "master_name": "Bluefin Lines Asia AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Bluefin Lines Europe GmbH",
+      "sap_customer_id": "101437",
+      "master_name": "Bluefin Lines Europe GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Bluefin Lines Holding AS",
+      "sap_customer_id": "101416",
+      "master_name": "Bluefin Lines Holding AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Bluefin Lines Inc.",
+      "sap_customer_id": "101407",
+      "master_name": "Bluefin Lines Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Bluefin Lines Technical A/S",
+      "sap_customer_id": "101444",
+      "master_name": "Bluefin Lines Technical A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Bluefin Lines Technical Pte. Ltd.",
+      "sap_customer_id": "101423",
+      "master_name": "Bluefin Lines Technical Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Bluefin Marine Asia Inc.",
+      "sap_customer_id": "101282",
+      "master_name": "Bluefin Marine Asia Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Bluefin Marine Chartering Inc.",
+      "sap_customer_id": "101275",
+      "master_name": "Bluefin Marine Chartering Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Bluefin Marine Co., Ltd.",
+      "sap_customer_id": "101265",
+      "master_name": "Bluefin Marine Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Bluefin Marine Technical Ltd",
+      "sap_customer_id": "101267",
+      "master_name": "Bluefin Marine Technical Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Brightwater Marine AS",
+      "sap_customer_id": "100841",
+      "master_name": "Brightwater Marine AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Brightwater Marine Asia Co., Ltd.",
+      "sap_customer_id": "100869",
+      "master_name": "Brightwater Marine Asia Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Brightwater Marine Asia Pte. Ltd.",
+      "sap_customer_id": "100852",
+      "master_name": "Brightwater Marine Asia Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Brightwater Marine Holding AB",
+      "sap_customer_id": "100864",
+      "master_name": "Brightwater Marine Holding AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Brightwater Marine Management GmbH",
+      "sap_customer_id": "100855",
+      "master_name": "Brightwater Marine Management GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Brightwater Navigation A/S",
+      "sap_customer_id": "100900",
+      "master_name": "Brightwater Navigation A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Brightwater Navigation Europe Pte. Ltd.",
+      "sap_customer_id": "100914",
+      "master_name": "Brightwater Navigation Europe Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Brightwater Navigation Fleet B.V.",
+      "sap_customer_id": "100903",
+      "master_name": "Brightwater Navigation Fleet B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Brightwater Navigation Holding GmbH",
+      "sap_customer_id": "100922",
+      "master_name": "Brightwater Navigation Holding GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CALDERA SHIPMANAGEMENT GMBH",
+      "sap_customer_id": "100383",
+      "master_name": "Caldera Shipmanagement GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CALDERA SHIPMANAGEMENT TECHNICAL B.V.",
+      "sap_customer_id": "100386",
+      "master_name": "Caldera Shipmanagement Technical B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CINDRAL SHIPMANAGEMENT AS",
+      "sap_customer_id": "100528",
+      "master_name": "Cindral Shipmanagement AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CINDRAL SHIPMANAGEMENT CHARTERING LIMITED",
+      "sap_customer_id": "100550",
+      "master_name": "Cindral Shipmanagement Chartering Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CINDRAL SHIPMANAGEMENT HOLDING CO., LIMITED.",
+      "sap_customer_id": "100540",
+      "master_name": "Cindral Shipmanagement Holding Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CINDRAL SHIPMANAGEMENT MANAGEMENT B.V.",
+      "sap_customer_id": "100537",
+      "master_name": "Cindral Shipmanagement Management B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CINDRAL SHIPMANAGEMENT TECHNICAL LIMITED",
+      "sap_customer_id": "100557",
+      "master_name": "Cindral Shipmanagement Technical Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CORVANE BULK FLEET CO., LIMITED.",
+      "sap_customer_id": "100138",
+      "master_name": "Corvane Bulk Fleet Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CORVANE BULK LIMITED",
+      "sap_customer_id": "100127",
+      "master_name": "Corvane Bulk Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CORVANE LINES PTE. LIMITED.",
+      "sap_customer_id": "100000",
+      "master_name": "Corvane Lines Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CORVANE MARINE INC.",
+      "sap_customer_id": "100285",
+      "master_name": "Corvane Marine Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CORVANE SHIPMANAGEMENT AB",
+      "sap_customer_id": "100478",
+      "master_name": "Corvane Shipmanagement AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CORVANE SHIPMANAGEMENT EUROPE INC.",
+      "sap_customer_id": "100490",
+      "master_name": "Corvane Shipmanagement Europe Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "CORVANE SHIPMANAGEMENT HOLDING B.V.",
+      "sap_customer_id": "100484",
+      "master_name": "Corvane Shipmanagement Holding B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Caldera Shipmanagement GmbH",
+      "sap_customer_id": "100383",
+      "master_name": "Caldera Shipmanagement GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Caldera Shipmanagement Technical B.V.",
+      "sap_customer_id": "100386",
+      "master_name": "Caldera Shipmanagement Technical B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Cindral Shipmanagement AS",
+      "sap_customer_id": "100528",
+      "master_name": "Cindral Shipmanagement AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Cindral Shipmanagement Chartering Ltd",
+      "sap_customer_id": "100550",
+      "master_name": "Cindral Shipmanagement Chartering Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Cindral Shipmanagement Holding Co., Ltd.",
+      "sap_customer_id": "100540",
+      "master_name": "Cindral Shipmanagement Holding Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Cindral Shipmanagement Management B.V.",
+      "sap_customer_id": "100537",
+      "master_name": "Cindral Shipmanagement Management B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Cindral Shipmanagement Technical Ltd",
+      "sap_customer_id": "100557",
+      "master_name": "Cindral Shipmanagement Technical Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Corvane Bulk Fleet Co., Ltd.",
+      "sap_customer_id": "100138",
+      "master_name": "Corvane Bulk Fleet Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Corvane Bulk Ltd",
+      "sap_customer_id": "100127",
+      "master_name": "Corvane Bulk Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Corvane Lines Pte. Ltd.",
+      "sap_customer_id": "100000",
+      "master_name": "Corvane Lines Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Corvane Marine Inc.",
+      "sap_customer_id": "100285",
+      "master_name": "Corvane Marine Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Corvane Shipmanagement AB",
+      "sap_customer_id": "100478",
+      "master_name": "Corvane Shipmanagement AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Corvane Shipmanagement Europe Inc.",
+      "sap_customer_id": "100490",
+      "master_name": "Corvane Shipmanagement Europe Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Corvane Shipmanagement Holding B.V.",
+      "sap_customer_id": "100484",
+      "master_name": "Corvane Shipmanagement Holding B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "DRIFTWOOD BULK ASIA B.V.",
+      "sap_customer_id": "100340",
+      "master_name": "Driftwood Bulk Asia B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "DRIFTWOOD BULK HOLDING AB",
+      "sap_customer_id": "100330",
+      "master_name": "Driftwood Bulk Holding AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "DRIFTWOOD BULK HOLDING GMBH",
+      "sap_customer_id": "100351",
+      "master_name": "Driftwood Bulk Holding GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "DRIFTWOOD BULK LIMITED",
+      "sap_customer_id": "100327",
+      "master_name": "Driftwood Bulk Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "DRIFTWOOD BULK MANAGEMENT B.V.",
+      "sap_customer_id": "100347",
+      "master_name": "Driftwood Bulk Management B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "DRIFTWOOD MARITIME LIMITED",
+      "sap_customer_id": "100764",
+      "master_name": "Driftwood Maritime Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "DUNMORE OFFSHORE B.V.",
+      "sap_customer_id": "101526",
+      "master_name": "Dunmore Offshore B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "DUNMORE OFFSHORE MANAGEMENT PTE. LIMITED.",
+      "sap_customer_id": "101533",
+      "master_name": "Dunmore Offshore Management Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Driftwood Bulk Asia B.V.",
+      "sap_customer_id": "100340",
+      "master_name": "Driftwood Bulk Asia B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Driftwood Bulk Holding AB",
+      "sap_customer_id": "100330",
+      "master_name": "Driftwood Bulk Holding AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Driftwood Bulk Holding GmbH",
+      "sap_customer_id": "100351",
+      "master_name": "Driftwood Bulk Holding GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Driftwood Bulk Ltd",
+      "sap_customer_id": "100327",
+      "master_name": "Driftwood Bulk Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Driftwood Bulk Management B.V.",
+      "sap_customer_id": "100347",
+      "master_name": "Driftwood Bulk Management B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Driftwood Maritime Ltd",
+      "sap_customer_id": "100764",
+      "master_name": "Driftwood Maritime Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Dunmore Offshore B.V.",
+      "sap_customer_id": "101526",
+      "master_name": "Dunmore Offshore B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Dunmore Offshore Management Pte. Ltd.",
+      "sap_customer_id": "101533",
+      "master_name": "Dunmore Offshore Management Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ELMSUND CARRIERS ASIA INC.",
+      "sap_customer_id": "100890",
+      "master_name": "Elmsund Carriers Asia Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ELMSUND CARRIERS B.V.",
+      "sap_customer_id": "100876",
+      "master_name": "Elmsund Carriers B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ELMSUND CARRIERS MANAGEMENT B.V.",
+      "sap_customer_id": "100885",
+      "master_name": "Elmsund Carriers Management B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ELMSUND MARITIME CO., LIMITED.",
+      "sap_customer_id": "101400",
+      "master_name": "Elmsund Maritime Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ELMSUND NAVIGATION B.V.",
+      "sap_customer_id": "100277",
+      "master_name": "Elmsund Navigation B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ELMSUND OFFSHORE EUROPE B.V.",
+      "sap_customer_id": "100522",
+      "master_name": "Elmsund Offshore Europe B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ELMSUND OFFSHORE MANAGEMENT B.V.",
+      "sap_customer_id": "100512",
+      "master_name": "Elmsund Offshore Management B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ELMSUND OFFSHORE MANAGEMENT S.A.",
+      "sap_customer_id": "100509",
+      "master_name": "Elmsund Offshore Management S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ELMSUND OFFSHORE PTE. LIMITED.",
+      "sap_customer_id": "100502",
+      "master_name": "Elmsund Offshore Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ELMSUND SHIPMANAGEMENT B.V.",
+      "sap_customer_id": "100929",
+      "master_name": "Elmsund Shipmanagement B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ELMSUND SHIPMANAGEMENT HOLDING LIMITED",
+      "sap_customer_id": "100939",
+      "master_name": "Elmsund Shipmanagement Holding Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ELMSUND SHIPMANAGEMENT TECHNICAL AS",
+      "sap_customer_id": "100936",
+      "master_name": "Elmsund Shipmanagement Technical AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Elmsund Carriers Asia Inc.",
+      "sap_customer_id": "100890",
+      "master_name": "Elmsund Carriers Asia Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Elmsund Carriers B.V.",
+      "sap_customer_id": "100876",
+      "master_name": "Elmsund Carriers B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Elmsund Carriers Management B.V.",
+      "sap_customer_id": "100885",
+      "master_name": "Elmsund Carriers Management B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Elmsund Maritime Co., Ltd.",
+      "sap_customer_id": "101400",
+      "master_name": "Elmsund Maritime Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Elmsund Navigation B.V.",
+      "sap_customer_id": "100277",
+      "master_name": "Elmsund Navigation B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Elmsund Offshore Europe B.V.",
+      "sap_customer_id": "100522",
+      "master_name": "Elmsund Offshore Europe B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Elmsund Offshore Management B.V.",
+      "sap_customer_id": "100512",
+      "master_name": "Elmsund Offshore Management B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Elmsund Offshore Management S.A.",
+      "sap_customer_id": "100509",
+      "master_name": "Elmsund Offshore Management S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Elmsund Offshore Pte. Ltd.",
+      "sap_customer_id": "100502",
+      "master_name": "Elmsund Offshore Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Elmsund Shipmanagement B.V.",
+      "sap_customer_id": "100929",
+      "master_name": "Elmsund Shipmanagement B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Elmsund Shipmanagement Holding Ltd",
+      "sap_customer_id": "100939",
+      "master_name": "Elmsund Shipmanagement Holding Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Elmsund Shipmanagement Technical AS",
+      "sap_customer_id": "100936",
+      "master_name": "Elmsund Shipmanagement Technical AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "FAIRHAVEN TANKERS AS",
+      "sap_customer_id": "101251",
+      "master_name": "Fairhaven Tankers A/S",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "FAIRHAVEN TANKERS HOLDING LIMITED",
+      "sap_customer_id": "101255",
+      "master_name": "Fairhaven Tankers Holding Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "FJELLBY SHIPMANAGEMENT CHARTERING GMBH",
+      "sap_customer_id": "100416",
+      "master_name": "Fjellby Shipmanagement Chartering GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "FJELLBY SHIPMANAGEMENT TECHNICAL INC.",
+      "sap_customer_id": "100411",
+      "master_name": "Fjellby Shipmanagement Technical Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Fairhaven Tankers A/S",
+      "sap_customer_id": "101251",
+      "master_name": "Fairhaven Tankers A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Fairhaven Tankers Holding Ltd",
+      "sap_customer_id": "101255",
+      "master_name": "Fairhaven Tankers Holding Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Fjellby Shipmanagement Chartering GmbH",
+      "sap_customer_id": "100416",
+      "master_name": "Fjellby Shipmanagement Chartering GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Fjellby Shipmanagement GmbH",
+      "sap_customer_id": "100399",
+      "master_name": "Fjellby Shipmanagement GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Fjellby Shipmanagement Technical Inc.",
+      "sap_customer_id": "100411",
+      "master_name": "Fjellby Shipmanagement Technical Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "GLIMMER NAVIGATION AS",
+      "sap_customer_id": "101171",
+      "master_name": "Glimmer Navigation A/S",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "GLIMMER NAVIGATION FLEET INC.",
+      "sap_customer_id": "101180",
+      "master_name": "Glimmer Navigation Fleet Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "GLIMMER NAVIGATION HOLDING GMBH",
+      "sap_customer_id": "101186",
+      "master_name": "Glimmer Navigation Holding GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "GLIMMER NAVIGATION MANAGEMENT AB",
+      "sap_customer_id": "101190",
+      "master_name": "Glimmer Navigation Management AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "GLIMMER OFFSHORE CO., LIMITED.",
+      "sap_customer_id": "101065",
+      "master_name": "Glimmer Offshore Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "GLIMMER OFFSHORE EUROPE PTE. LIMITED.",
+      "sap_customer_id": "101083",
+      "master_name": "Glimmer Offshore Europe Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "GLIMMER OFFSHORE HOLDING PTE. LIMITED.",
+      "sap_customer_id": "101074",
+      "master_name": "Glimmer Offshore Holding Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "GRANHOLM MARINE AS",
+      "sap_customer_id": "100009",
+      "master_name": "Granholm Marine AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Glimmer Navigation A/S",
+      "sap_customer_id": "101171",
+      "master_name": "Glimmer Navigation A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Glimmer Navigation Fleet Inc.",
+      "sap_customer_id": "101180",
+      "master_name": "Glimmer Navigation Fleet Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Glimmer Navigation Holding GmbH",
+      "sap_customer_id": "101186",
+      "master_name": "Glimmer Navigation Holding GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Glimmer Navigation Management AB",
+      "sap_customer_id": "101190",
+      "master_name": "Glimmer Navigation Management AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Glimmer Offshore Co., Ltd.",
+      "sap_customer_id": "101065",
+      "master_name": "Glimmer Offshore Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Glimmer Offshore Europe Pte. Ltd.",
+      "sap_customer_id": "101083",
+      "master_name": "Glimmer Offshore Europe Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Glimmer Offshore Holding Pte. Ltd.",
+      "sap_customer_id": "101074",
+      "master_name": "Glimmer Offshore Holding Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Granholm Marine AS",
+      "sap_customer_id": "100009",
+      "master_name": "Granholm Marine AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Granholm Marine Holding Pte. Ltd.",
+      "sap_customer_id": "100017",
+      "master_name": "Granholm Marine Holding Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "HALVARD BULK CO., LIMITED.",
+      "sap_customer_id": "100098",
+      "master_name": "Halvard Bulk Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "HALVARD BULK EUROPE CO., LIMITED.",
+      "sap_customer_id": "100106",
+      "master_name": "Halvard Bulk Europe Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "HALVARD BULK FLEET S.A.",
+      "sap_customer_id": "100119",
+      "master_name": "Halvard Bulk Fleet S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "HALVARD MARITIME ASIA INC.",
+      "sap_customer_id": "101296",
+      "master_name": "Halvard Maritime Asia Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "HALVARD MARITIME B.V.",
+      "sap_customer_id": "101291",
+      "master_name": "Halvard Maritime B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "HALVARD MARITIME EUROPE AS",
+      "sap_customer_id": "101317",
+      "master_name": "Halvard Maritime Europe A/S",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "HALVARD MARITIME EUROPE PTE. LIMITED.",
+      "sap_customer_id": "101303",
+      "master_name": "Halvard Maritime Europe Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "HALVARD MARITIME HOLDING AS",
+      "sap_customer_id": "101312",
+      "master_name": "Halvard Maritime Holding AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "HALVARD MARITIME MANAGEMENT B.V.",
+      "sap_customer_id": "101326",
+      "master_name": "Halvard Maritime Management B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "HALVARD NAVIGATION GMBH",
+      "sap_customer_id": "100427",
+      "master_name": "Halvard Navigation GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Halvard Bulk Co., Ltd.",
+      "sap_customer_id": "100098",
+      "master_name": "Halvard Bulk Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Halvard Bulk Europe Co., Ltd.",
+      "sap_customer_id": "100106",
+      "master_name": "Halvard Bulk Europe Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Halvard Bulk Fleet GmbH",
+      "sap_customer_id": "100115",
+      "master_name": "Halvard Bulk Fleet GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Halvard Bulk Fleet S.A.",
+      "sap_customer_id": "100119",
+      "master_name": "Halvard Bulk Fleet S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Halvard Maritime Asia Inc.",
+      "sap_customer_id": "101296",
+      "master_name": "Halvard Maritime Asia Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Halvard Maritime B.V.",
+      "sap_customer_id": "101291",
+      "master_name": "Halvard Maritime B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Halvard Maritime Europe A/S",
+      "sap_customer_id": "101317",
+      "master_name": "Halvard Maritime Europe A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Halvard Maritime Europe Pte. Ltd.",
+      "sap_customer_id": "101303",
+      "master_name": "Halvard Maritime Europe Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Halvard Maritime Holding AS",
+      "sap_customer_id": "101312",
+      "master_name": "Halvard Maritime Holding AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Halvard Maritime Management B.V.",
+      "sap_customer_id": "101326",
+      "master_name": "Halvard Maritime Management B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Halvard Navigation GmbH",
+      "sap_customer_id": "100427",
+      "master_name": "Halvard Navigation GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ISOLA CARRIERS AS",
+      "sap_customer_id": "100361",
+      "master_name": "Isola Carriers AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ISOLA CARRIERS CHARTERING PTE. LIMITED.",
+      "sap_customer_id": "100367",
+      "master_name": "Isola Carriers Chartering Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ISOLA LINES CO., LIMITED.",
+      "sap_customer_id": "100809",
+      "master_name": "Isola Lines Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ISOLA SHIPMANAGEMENT B.V.",
+      "sap_customer_id": "101369",
+      "master_name": "Isola Shipmanagement B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ISOLA SHIPMANAGEMENT FLEET S.A.",
+      "sap_customer_id": "101389",
+      "master_name": "Isola Shipmanagement Fleet S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ISOLA SHIPMANAGEMENT HOLDING AS",
+      "sap_customer_id": "101397",
+      "master_name": "Isola Shipmanagement Holding AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ISOLA SHIPMANAGEMENT HOLDING GMBH",
+      "sap_customer_id": "101372",
+      "master_name": "Isola Shipmanagement Holding GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ISOLA SHIPMANAGEMENT MANAGEMENT AB",
+      "sap_customer_id": "101384",
+      "master_name": "Isola Shipmanagement Management AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ISOLA SHIPPING CHARTERING LIMITED",
+      "sap_customer_id": "100203",
+      "master_name": "Isola Shipping Chartering Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ISOLA SHIPPING MANAGEMENT AB",
+      "sap_customer_id": "100199",
+      "master_name": "Isola Shipping Management AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ISOLA SHIPPING MANAGEMENT LIMITED",
+      "sap_customer_id": "100215",
+      "master_name": "Isola Shipping Management Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ISOLA SHIPPING S.A.",
+      "sap_customer_id": "100191",
+      "master_name": "Isola Shipping S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "IVERSEN MARITIME CO., LIMITED.",
+      "sap_customer_id": "100607",
+      "master_name": "Iversen Maritime Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "IVERSEN MARITIME FLEET LIMITED",
+      "sap_customer_id": "100620",
+      "master_name": "Iversen Maritime Fleet Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "IVERSEN MARITIME HOLDING CO., LIMITED.",
+      "sap_customer_id": "100609",
+      "master_name": "Iversen Maritime Holding Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "IVERSEN MARITIME TECHNICAL AS",
+      "sap_customer_id": "100623",
+      "master_name": "Iversen Maritime Technical A/S",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "IVERSEN SHIPPING ASIA B.V.",
+      "sap_customer_id": "100801",
+      "master_name": "Iversen Shipping Asia B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "IVERSEN SHIPPING ASIA S.A.",
+      "sap_customer_id": "100786",
+      "master_name": "Iversen Shipping Asia S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "IVERSEN SHIPPING EUROPE B.V.",
+      "sap_customer_id": "100793",
+      "master_name": "Iversen Shipping Europe B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "IVERSEN SHIPPING LIMITED",
+      "sap_customer_id": "100772",
+      "master_name": "Iversen Shipping Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "IVERSEN SHIPPING MANAGEMENT GMBH",
+      "sap_customer_id": "100778",
+      "master_name": "Iversen Shipping Management GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Isola Carriers AS",
+      "sap_customer_id": "100361",
+      "master_name": "Isola Carriers AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Isola Carriers Chartering Pte. Ltd.",
+      "sap_customer_id": "100367",
+      "master_name": "Isola Carriers Chartering Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Isola Lines Co., Ltd.",
+      "sap_customer_id": "100809",
+      "master_name": "Isola Lines Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Isola Shipmanagement B.V.",
+      "sap_customer_id": "101369",
+      "master_name": "Isola Shipmanagement B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Isola Shipmanagement Fleet S.A.",
+      "sap_customer_id": "101389",
+      "master_name": "Isola Shipmanagement Fleet S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Isola Shipmanagement Holding AS",
+      "sap_customer_id": "101397",
+      "master_name": "Isola Shipmanagement Holding AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Isola Shipmanagement Holding GmbH",
+      "sap_customer_id": "101372",
+      "master_name": "Isola Shipmanagement Holding GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Isola Shipmanagement Management AB",
+      "sap_customer_id": "101384",
+      "master_name": "Isola Shipmanagement Management AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Isola Shipping Chartering Ltd",
+      "sap_customer_id": "100203",
+      "master_name": "Isola Shipping Chartering Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Isola Shipping Management AB",
+      "sap_customer_id": "100199",
+      "master_name": "Isola Shipping Management AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Isola Shipping Management Ltd",
+      "sap_customer_id": "100215",
+      "master_name": "Isola Shipping Management Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Isola Shipping S.A.",
+      "sap_customer_id": "100191",
+      "master_name": "Isola Shipping S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Iversen Maritime Co., Ltd.",
+      "sap_customer_id": "100607",
+      "master_name": "Iversen Maritime Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Iversen Maritime Fleet Ltd",
+      "sap_customer_id": "100620",
+      "master_name": "Iversen Maritime Fleet Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Iversen Maritime Holding Co., Ltd.",
+      "sap_customer_id": "100609",
+      "master_name": "Iversen Maritime Holding Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Iversen Maritime Technical A/S",
+      "sap_customer_id": "100623",
+      "master_name": "Iversen Maritime Technical A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Iversen Shipping Asia B.V.",
+      "sap_customer_id": "100801",
+      "master_name": "Iversen Shipping Asia B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Iversen Shipping Asia S.A.",
+      "sap_customer_id": "100786",
+      "master_name": "Iversen Shipping Asia S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Iversen Shipping Europe B.V.",
+      "sap_customer_id": "100793",
+      "master_name": "Iversen Shipping Europe B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Iversen Shipping Ltd",
+      "sap_customer_id": "100772",
+      "master_name": "Iversen Shipping Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Iversen Shipping Management GmbH",
+      "sap_customer_id": "100778",
+      "master_name": "Iversen Shipping Management GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "KESTREL BULK ASIA CO., LIMITED.",
+      "sap_customer_id": "100821",
+      "master_name": "Kestrel Bulk Asia Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "KESTREL BULK CHARTERING AB",
+      "sap_customer_id": "100830",
+      "master_name": "Kestrel Bulk Chartering AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "KESTREL BULK HOLDING S.A.",
+      "sap_customer_id": "100833",
+      "master_name": "Kestrel Bulk Holding S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "KESTREL BULK PTE. LIMITED.",
+      "sap_customer_id": "100815",
+      "master_name": "Kestrel Bulk Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "KIRKHAVEN MARINE CHARTERING AS",
+      "sap_customer_id": "100270",
+      "master_name": "Kirkhaven Marine Chartering AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "KIRKHAVEN MARINE CO., LIMITED.",
+      "sap_customer_id": "100235",
+      "master_name": "Kirkhaven Marine Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "KIRKHAVEN MARINE HOLDING B.V.",
+      "sap_customer_id": "100238",
+      "master_name": "Kirkhaven Marine Holding B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "KIRKHAVEN MARINE MANAGEMENT LIMITED",
+      "sap_customer_id": "100245",
+      "master_name": "Kirkhaven Marine Management Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "KIRKHAVEN MARINE TECHNICAL AS",
+      "sap_customer_id": "100257",
+      "master_name": "Kirkhaven Marine Technical AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "KIRKHAVEN NAVIGATION AS",
+      "sap_customer_id": "100149",
+      "master_name": "Kirkhaven Navigation AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "KIRKHAVEN NAVIGATION FLEET AB",
+      "sap_customer_id": "100185",
+      "master_name": "Kirkhaven Navigation Fleet AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "KIRKHAVEN NAVIGATION HOLDING CO., LIMITED.",
+      "sap_customer_id": "100173",
+      "master_name": "Kirkhaven Navigation Holding Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "KIRKHAVEN NAVIGATION TECHNICAL AS",
+      "sap_customer_id": "100156",
+      "master_name": "Kirkhaven Navigation Technical AS",
+      "match_method": "ambiguous_case_insensitive",
+      "confidence": 0.6,
+      "alternative_ids": [
+        "100180"
+      ],
+      "note": "Upper-case string matches this master exactly, but the 'AS' vs 'A/S' suffix rule also matches 100180 'Kirkhaven Navigation Technical A/S'. Resolved per quote from the vessel's ship manager in clean_data.py; falls back to this id when the vessel gives no signal."
+    },
+    {
+      "raw_name": "KIRKHAVEN NAVIGATION TECHNICAL GMBH",
+      "sap_customer_id": "100165",
+      "master_name": "Kirkhaven Navigation Technical GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kestrel Bulk Asia Co., Ltd.",
+      "sap_customer_id": "100821",
+      "master_name": "Kestrel Bulk Asia Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kestrel Bulk Chartering AB",
+      "sap_customer_id": "100830",
+      "master_name": "Kestrel Bulk Chartering AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kestrel Bulk Holding S.A.",
+      "sap_customer_id": "100833",
+      "master_name": "Kestrel Bulk Holding S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kestrel Bulk Pte. Ltd.",
+      "sap_customer_id": "100815",
+      "master_name": "Kestrel Bulk Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kirkhaven Marine Chartering AS",
+      "sap_customer_id": "100270",
+      "master_name": "Kirkhaven Marine Chartering AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kirkhaven Marine Co., Ltd.",
+      "sap_customer_id": "100235",
+      "master_name": "Kirkhaven Marine Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kirkhaven Marine Holding B.V.",
+      "sap_customer_id": "100238",
+      "master_name": "Kirkhaven Marine Holding B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kirkhaven Marine Management Ltd",
+      "sap_customer_id": "100245",
+      "master_name": "Kirkhaven Marine Management Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kirkhaven Marine Management Pte. Ltd.",
+      "sap_customer_id": "100259",
+      "master_name": "Kirkhaven Marine Management Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kirkhaven Marine Technical AS",
+      "sap_customer_id": "100257",
+      "master_name": "Kirkhaven Marine Technical AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kirkhaven Navigation AS",
+      "sap_customer_id": "100149",
+      "master_name": "Kirkhaven Navigation AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kirkhaven Navigation Fleet AB",
+      "sap_customer_id": "100185",
+      "master_name": "Kirkhaven Navigation Fleet AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kirkhaven Navigation Holding Co., Ltd.",
+      "sap_customer_id": "100173",
+      "master_name": "Kirkhaven Navigation Holding Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kirkhaven Navigation Technical A/S",
+      "sap_customer_id": "100180",
+      "master_name": "Kirkhaven Navigation Technical A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kirkhaven Navigation Technical AS",
+      "sap_customer_id": "100156",
+      "master_name": "Kirkhaven Navigation Technical AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Kirkhaven Navigation Technical GmbH",
+      "sap_customer_id": "100165",
+      "master_name": "Kirkhaven Navigation Technical GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "LUMEN MARINE B.V.",
+      "sap_customer_id": "101128",
+      "master_name": "Lumen Marine B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "LUMEN MARINE CHARTERING PTE. LIMITED.",
+      "sap_customer_id": "101134",
+      "master_name": "Lumen Marine Chartering Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "LUMEN MARINE EUROPE S.A.",
+      "sap_customer_id": "101159",
+      "master_name": "Lumen Marine Europe S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "LUMEN MARINE FLEET INC.",
+      "sap_customer_id": "101166",
+      "master_name": "Lumen Marine Fleet Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "LUMEN MARINE MANAGEMENT INC.",
+      "sap_customer_id": "101143",
+      "master_name": "Lumen Marine Management Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "LUMEN NAVIGATION INC.",
+      "sap_customer_id": "101089",
+      "master_name": "Lumen Navigation Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Lumen Marine B.V.",
+      "sap_customer_id": "101128",
+      "master_name": "Lumen Marine B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Lumen Marine Chartering Pte. Ltd.",
+      "sap_customer_id": "101134",
+      "master_name": "Lumen Marine Chartering Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Lumen Marine Europe S.A.",
+      "sap_customer_id": "101159",
+      "master_name": "Lumen Marine Europe S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Lumen Marine Fleet Inc.",
+      "sap_customer_id": "101166",
+      "master_name": "Lumen Marine Fleet Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Lumen Marine Management Inc.",
+      "sap_customer_id": "101143",
+      "master_name": "Lumen Marine Management Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Lumen Marine Management Pte. Ltd.",
+      "sap_customer_id": "101148",
+      "master_name": "Lumen Marine Management Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Lumen Navigation Inc.",
+      "sap_customer_id": "101089",
+      "master_name": "Lumen Navigation Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "MISTRAL MARINE ASIA LIMITED",
+      "sap_customer_id": "100695",
+      "master_name": "Mistral Marine Asia Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "MISTRAL MARINE CHARTERING GMBH",
+      "sap_customer_id": "100675",
+      "master_name": "Mistral Marine Chartering GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "MISTRAL MARINE CO., LIMITED.",
+      "sap_customer_id": "100665",
+      "master_name": "Mistral Marine Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "MISTRAL MARINE FLEET LIMITED",
+      "sap_customer_id": "100687",
+      "master_name": "Mistral Marine Fleet Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "MISTRAL MARINE HOLDING S.A.",
+      "sap_customer_id": "100684",
+      "master_name": "Mistral Marine Holding S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "MISTRAL NAVIGATION AB",
+      "sap_customer_id": "100631",
+      "master_name": "Mistral Navigation AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "MISTRAL NAVIGATION ASIA PTE. LIMITED.",
+      "sap_customer_id": "100646",
+      "master_name": "Mistral Navigation Asia Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "MISTRAL NAVIGATION HOLDING AS",
+      "sap_customer_id": "100640",
+      "master_name": "Mistral Navigation Holding A/S",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "MISTRAL NAVIGATION MANAGEMENT INC.",
+      "sap_customer_id": "100660",
+      "master_name": "Mistral Navigation Management Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "MISTRAL NAVIGATION TECHNICAL PTE. LIMITED.",
+      "sap_customer_id": "100654",
+      "master_name": "Mistral Navigation Technical Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Mistral Marine Asia Ltd",
+      "sap_customer_id": "100695",
+      "master_name": "Mistral Marine Asia Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Mistral Marine Chartering GmbH",
+      "sap_customer_id": "100675",
+      "master_name": "Mistral Marine Chartering GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Mistral Marine Co., Ltd.",
+      "sap_customer_id": "100665",
+      "master_name": "Mistral Marine Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Mistral Marine Fleet Ltd",
+      "sap_customer_id": "100687",
+      "master_name": "Mistral Marine Fleet Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Mistral Marine Holding S.A.",
+      "sap_customer_id": "100684",
+      "master_name": "Mistral Marine Holding S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Mistral Navigation AB",
+      "sap_customer_id": "100631",
+      "master_name": "Mistral Navigation AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Mistral Navigation Asia Pte. Ltd.",
+      "sap_customer_id": "100646",
+      "master_name": "Mistral Navigation Asia Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Mistral Navigation Holding A/S",
+      "sap_customer_id": "100640",
+      "master_name": "Mistral Navigation Holding A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Mistral Navigation Management Inc.",
+      "sap_customer_id": "100660",
+      "master_name": "Mistral Navigation Management Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Mistral Navigation Technical Pte. Ltd.",
+      "sap_customer_id": "100654",
+      "master_name": "Mistral Navigation Technical Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "NORDVIK MARITIME ASIA INC.",
+      "sap_customer_id": "100596",
+      "master_name": "Nordvik Maritime Asia Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "NORDVIK MARITIME HOLDING AS",
+      "sap_customer_id": "100582",
+      "master_name": "Nordvik Maritime Holding A/S",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "NORDVIK MARITIME INC.",
+      "sap_customer_id": "100564",
+      "master_name": "Nordvik Maritime Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "NORDVIK MARITIME MANAGEMENT CO., LIMITED.",
+      "sap_customer_id": "100571",
+      "master_name": "Nordvik Maritime Management Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "NORDVIK MARITIME MANAGEMENT LIMITED",
+      "sap_customer_id": "100591",
+      "master_name": "Nordvik Maritime Management Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "NORDVIK MARITIME MANAGEMENT S.A.",
+      "sap_customer_id": "100577",
+      "master_name": "Nordvik Maritime Management S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "NORTHGALE SHIPMANAGEMENT B.V.",
+      "sap_customer_id": "100952",
+      "master_name": "Northgale Shipmanagement B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "NORTHGALE SHIPMANAGEMENT CHARTERING PTE. LIMITED.",
+      "sap_customer_id": "100961",
+      "master_name": "Northgale Shipmanagement Chartering Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "NORTHGALE TANKERS AS",
+      "sap_customer_id": "100068",
+      "master_name": "Northgale Tankers A/S",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "NORTHGALE TANKERS EUROPE AS",
+      "sap_customer_id": "100095",
+      "master_name": "Northgale Tankers Europe AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "NORTHGALE TANKERS FLEET AS",
+      "sap_customer_id": "100078",
+      "master_name": "Northgale Tankers Fleet AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "NORTHGALE TANKERS MANAGEMENT AS",
+      "sap_customer_id": "100085",
+      "master_name": "Northgale Tankers Management AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "NORTHGALE TANKERS TECHNICAL PTE. LIMITED.",
+      "sap_customer_id": "100073",
+      "master_name": "Northgale Tankers Technical Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Nordvik Maritime Asia Inc.",
+      "sap_customer_id": "100596",
+      "master_name": "Nordvik Maritime Asia Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Nordvik Maritime Holding A/S",
+      "sap_customer_id": "100582",
+      "master_name": "Nordvik Maritime Holding A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Nordvik Maritime Inc.",
+      "sap_customer_id": "100564",
+      "master_name": "Nordvik Maritime Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Nordvik Maritime Management Co., Ltd.",
+      "sap_customer_id": "100571",
+      "master_name": "Nordvik Maritime Management Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Nordvik Maritime Management Ltd",
+      "sap_customer_id": "100591",
+      "master_name": "Nordvik Maritime Management Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Nordvik Maritime Management S.A.",
+      "sap_customer_id": "100577",
+      "master_name": "Nordvik Maritime Management S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Northgale Shipmanagement B.V.",
+      "sap_customer_id": "100952",
+      "master_name": "Northgale Shipmanagement B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Northgale Shipmanagement Chartering Pte. Ltd.",
+      "sap_customer_id": "100961",
+      "master_name": "Northgale Shipmanagement Chartering Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Northgale Tankers A/S",
+      "sap_customer_id": "100068",
+      "master_name": "Northgale Tankers A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Northgale Tankers Europe AS",
+      "sap_customer_id": "100095",
+      "master_name": "Northgale Tankers Europe AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Northgale Tankers Fleet AS",
+      "sap_customer_id": "100078",
+      "master_name": "Northgale Tankers Fleet AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Northgale Tankers Management AS",
+      "sap_customer_id": "100085",
+      "master_name": "Northgale Tankers Management AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Northgale Tankers Technical Pte. Ltd.",
+      "sap_customer_id": "100073",
+      "master_name": "Northgale Tankers Technical Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "OSTRANDER BULK EUROPE INC.",
+      "sap_customer_id": "100046",
+      "master_name": "Ostrander Bulk Europe Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "OSTRANDER BULK FLEET LIMITED",
+      "sap_customer_id": "100039",
+      "master_name": "Ostrander Bulk Fleet Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "OSTRANDER BULK FLEET PTE. LIMITED.",
+      "sap_customer_id": "100049",
+      "master_name": "Ostrander Bulk Fleet Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "OSTRANDER BULK MANAGEMENT AB",
+      "sap_customer_id": "100033",
+      "master_name": "Ostrander Bulk Management AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "OSTRANDER BULK PTE. LIMITED.",
+      "sap_customer_id": "100022",
+      "master_name": "Ostrander Bulk Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "OSTRANDER BULK TECHNICAL S.A.",
+      "sap_customer_id": "100057",
+      "master_name": "Ostrander Bulk Technical S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "OSTRANDER LINES AB",
+      "sap_customer_id": "101338",
+      "master_name": "Ostrander Lines AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "OSTRANDER LINES EUROPE B.V.",
+      "sap_customer_id": "101361",
+      "master_name": "Ostrander Lines Europe B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "OSTRANDER LINES FLEET S.A.",
+      "sap_customer_id": "101346",
+      "master_name": "Ostrander Lines Fleet S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "OSTRANDER LINES MANAGEMENT LIMITED",
+      "sap_customer_id": "101355",
+      "master_name": "Ostrander Lines Management Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Ostrander Bulk Europe Inc.",
+      "sap_customer_id": "100046",
+      "master_name": "Ostrander Bulk Europe Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Ostrander Bulk Fleet Ltd",
+      "sap_customer_id": "100039",
+      "master_name": "Ostrander Bulk Fleet Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Ostrander Bulk Fleet Pte. Ltd.",
+      "sap_customer_id": "100049",
+      "master_name": "Ostrander Bulk Fleet Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Ostrander Bulk Management AB",
+      "sap_customer_id": "100033",
+      "master_name": "Ostrander Bulk Management AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Ostrander Bulk Pte. Ltd.",
+      "sap_customer_id": "100022",
+      "master_name": "Ostrander Bulk Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Ostrander Bulk Technical S.A.",
+      "sap_customer_id": "100057",
+      "master_name": "Ostrander Bulk Technical S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Ostrander Lines AB",
+      "sap_customer_id": "101338",
+      "master_name": "Ostrander Lines AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Ostrander Lines Europe B.V.",
+      "sap_customer_id": "101361",
+      "master_name": "Ostrander Lines Europe B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Ostrander Lines Fleet S.A.",
+      "sap_customer_id": "101346",
+      "master_name": "Ostrander Lines Fleet S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Ostrander Lines Management Ltd",
+      "sap_customer_id": "101355",
+      "master_name": "Ostrander Lines Management Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "PELLUCID TANKERS ASIA LIMITED",
+      "sap_customer_id": "100743",
+      "master_name": "Pellucid Tankers Asia Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "PELLUCID TANKERS CHARTERING INC.",
+      "sap_customer_id": "100751",
+      "master_name": "Pellucid Tankers Chartering Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "PELLUCID TANKERS CHARTERING PTE. LIMITED.",
+      "sap_customer_id": "100733",
+      "master_name": "Pellucid Tankers Chartering Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "PELLUCID TANKERS MANAGEMENT S.A.",
+      "sap_customer_id": "100739",
+      "master_name": "Pellucid Tankers Management S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "PELLUCID TANKERS PTE. LIMITED.",
+      "sap_customer_id": "100726",
+      "master_name": "Pellucid Tankers Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "PELLUCID TANKERS TECHNICAL PTE. LIMITED.",
+      "sap_customer_id": "100758",
+      "master_name": "Pellucid Tankers Technical Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Pellucid Tankers Asia Ltd",
+      "sap_customer_id": "100743",
+      "master_name": "Pellucid Tankers Asia Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Pellucid Tankers Chartering Inc.",
+      "sap_customer_id": "100751",
+      "master_name": "Pellucid Tankers Chartering Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Pellucid Tankers Chartering Pte. Ltd.",
+      "sap_customer_id": "100733",
+      "master_name": "Pellucid Tankers Chartering Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Pellucid Tankers Management S.A.",
+      "sap_customer_id": "100739",
+      "master_name": "Pellucid Tankers Management S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Pellucid Tankers Pte. Ltd.",
+      "sap_customer_id": "100726",
+      "master_name": "Pellucid Tankers Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Pellucid Tankers Technical Pte. Ltd.",
+      "sap_customer_id": "100758",
+      "master_name": "Pellucid Tankers Technical Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "QUILLON MARINE INC.",
+      "sap_customer_id": "100217",
+      "master_name": "Quillon Marine Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Quillon Marine Fleet Inc.",
+      "sap_customer_id": "100228",
+      "master_name": "Quillon Marine Fleet Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Quillon Marine Inc.",
+      "sap_customer_id": "100217",
+      "master_name": "Quillon Marine Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SALTMARSH NAVIGATION ASIA LIMITED",
+      "sap_customer_id": "101110",
+      "master_name": "Saltmarsh Navigation Asia Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SALTMARSH NAVIGATION CHARTERING LIMITED",
+      "sap_customer_id": "101125",
+      "master_name": "Saltmarsh Navigation Chartering Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SALTMARSH NAVIGATION CO., LIMITED.",
+      "sap_customer_id": "101094",
+      "master_name": "Saltmarsh Navigation Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SALTMARSH NAVIGATION MANAGEMENT CO., LIMITED.",
+      "sap_customer_id": "101118",
+      "master_name": "Saltmarsh Navigation Management Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SALTMARSH NAVIGATION TECHNICAL INC.",
+      "sap_customer_id": "101099",
+      "master_name": "Saltmarsh Navigation Technical Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SALTMARSH SHIPMANAGEMENT ASIA AS",
+      "sap_customer_id": "100710",
+      "master_name": "Saltmarsh Shipmanagement Asia AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SALTMARSH SHIPMANAGEMENT HOLDING PTE. LIMITED.",
+      "sap_customer_id": "100718",
+      "master_name": "Saltmarsh Shipmanagement Holding Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SALTMARSH SHIPMANAGEMENT LIMITED",
+      "sap_customer_id": "100705",
+      "master_name": "Saltmarsh Shipmanagement Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SALTMARSH TANKERS CO., LIMITED.",
+      "sap_customer_id": "100288",
+      "master_name": "Saltmarsh Tankers Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SEABORNE CREST MARINE MANAGEMENT B.V.",
+      "sap_customer_id": "101582",
+      "master_name": "Seaborne Crest Marine Management B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SEABORNE CREST MARINE MANAGEMENT INC.",
+      "sap_customer_id": "101589",
+      "master_name": "Seaborne Crest Marine Management Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SOLBERG BULK LIMITED",
+      "sap_customer_id": "101041",
+      "master_name": "Solberg Bulk Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SOLBERG TANKERS AS",
+      "sap_customer_id": "101601",
+      "master_name": "Solberg Tankers AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SOLBERG TANKERS ASIA AS",
+      "sap_customer_id": "101634",
+      "master_name": "Solberg Tankers Asia A/S",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SOLBERG TANKERS CHARTERING S.A.",
+      "sap_customer_id": "101607",
+      "master_name": "Solberg Tankers Chartering S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SOLBERG TANKERS EUROPE PTE. LIMITED.",
+      "sap_customer_id": "101618",
+      "master_name": "Solberg Tankers Europe Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "SOLBERG TANKERS MANAGEMENT LIMITED",
+      "sap_customer_id": "101610",
+      "master_name": "Solberg Tankers Management Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Saltmarsh Navigation Asia Ltd",
+      "sap_customer_id": "101110",
+      "master_name": "Saltmarsh Navigation Asia Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Saltmarsh Navigation Chartering Ltd",
+      "sap_customer_id": "101125",
+      "master_name": "Saltmarsh Navigation Chartering Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Saltmarsh Navigation Co., Ltd.",
+      "sap_customer_id": "101094",
+      "master_name": "Saltmarsh Navigation Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Saltmarsh Navigation Management Co., Ltd.",
+      "sap_customer_id": "101118",
+      "master_name": "Saltmarsh Navigation Management Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Saltmarsh Navigation Technical Inc.",
+      "sap_customer_id": "101099",
+      "master_name": "Saltmarsh Navigation Technical Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Saltmarsh Shipmanagement Asia AS",
+      "sap_customer_id": "100710",
+      "master_name": "Saltmarsh Shipmanagement Asia AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Saltmarsh Shipmanagement Holding Pte. Ltd.",
+      "sap_customer_id": "100718",
+      "master_name": "Saltmarsh Shipmanagement Holding Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Saltmarsh Shipmanagement Ltd",
+      "sap_customer_id": "100705",
+      "master_name": "Saltmarsh Shipmanagement Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Saltmarsh Tankers Co., Ltd.",
+      "sap_customer_id": "100288",
+      "master_name": "Saltmarsh Tankers Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Seaborne Crest Marine A/S",
+      "sap_customer_id": "101579",
+      "master_name": "Seaborne Crest Marine A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Seaborne Crest Marine Management B.V.",
+      "sap_customer_id": "101582",
+      "master_name": "Seaborne Crest Marine Management B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Seaborne Crest Marine Management Inc.",
+      "sap_customer_id": "101589",
+      "master_name": "Seaborne Crest Marine Management Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Solberg Bulk Ltd",
+      "sap_customer_id": "101041",
+      "master_name": "Solberg Bulk Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Solberg Tankers AS",
+      "sap_customer_id": "101601",
+      "master_name": "Solberg Tankers AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Solberg Tankers Asia A/S",
+      "sap_customer_id": "101634",
+      "master_name": "Solberg Tankers Asia A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Solberg Tankers Chartering S.A.",
+      "sap_customer_id": "101607",
+      "master_name": "Solberg Tankers Chartering S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Solberg Tankers Europe Pte. Ltd.",
+      "sap_customer_id": "101618",
+      "master_name": "Solberg Tankers Europe Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Solberg Tankers Holding AB",
+      "sap_customer_id": "101624",
+      "master_name": "Solberg Tankers Holding AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Solberg Tankers Management Ltd",
+      "sap_customer_id": "101610",
+      "master_name": "Solberg Tankers Management Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "THALASSA BULK FLEET AS",
+      "sap_customer_id": "101236",
+      "master_name": "Thalassa Bulk Fleet A/S",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "THALASSA BULK HOLDING AS",
+      "sap_customer_id": "101242",
+      "master_name": "Thalassa Bulk Holding AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "THALASSA BULK INC.",
+      "sap_customer_id": "101230",
+      "master_name": "Thalassa Bulk Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "TIDEWELL NAVIGATION S.A.",
+      "sap_customer_id": "100373",
+      "master_name": "Tidewell Navigation S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "TIDEWELL OFFSHORE CO., LIMITED.",
+      "sap_customer_id": "100425",
+      "master_name": "Tidewell Offshore Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "TIDEWELL SHIPPING AS",
+      "sap_customer_id": "101199",
+      "master_name": "Tidewell Shipping AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "TIDEWELL SHIPPING ASIA PTE. LIMITED.",
+      "sap_customer_id": "101212",
+      "master_name": "Tidewell Shipping Asia Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "TIDEWELL SHIPPING CHARTERING LIMITED",
+      "sap_customer_id": "101220",
+      "master_name": "Tidewell Shipping Chartering Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "TIDEWELL SHIPPING FLEET LIMITED",
+      "sap_customer_id": "101207",
+      "master_name": "Tidewell Shipping Fleet Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Thalassa Bulk Fleet A/S",
+      "sap_customer_id": "101236",
+      "master_name": "Thalassa Bulk Fleet A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Thalassa Bulk Holding AS",
+      "sap_customer_id": "101242",
+      "master_name": "Thalassa Bulk Holding AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Thalassa Bulk Inc.",
+      "sap_customer_id": "101230",
+      "master_name": "Thalassa Bulk Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Tidewell Navigation S.A.",
+      "sap_customer_id": "100373",
+      "master_name": "Tidewell Navigation S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Tidewell Offshore Co., Ltd.",
+      "sap_customer_id": "100425",
+      "master_name": "Tidewell Offshore Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Tidewell Shipping AS",
+      "sap_customer_id": "101199",
+      "master_name": "Tidewell Shipping AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Tidewell Shipping Asia Pte. Ltd.",
+      "sap_customer_id": "101212",
+      "master_name": "Tidewell Shipping Asia Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Tidewell Shipping Chartering Ltd",
+      "sap_customer_id": "101220",
+      "master_name": "Tidewell Shipping Chartering Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Tidewell Shipping Fleet Ltd",
+      "sap_customer_id": "101207",
+      "master_name": "Tidewell Shipping Fleet Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "UMBRA BULK B.V.",
+      "sap_customer_id": "100297",
+      "master_name": "Umbra Bulk B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "UMBRA BULK EUROPE AS",
+      "sap_customer_id": "100320",
+      "master_name": "Umbra Bulk Europe AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "UMBRA BULK EUROPE S.A.",
+      "sap_customer_id": "100311",
+      "master_name": "Umbra Bulk Europe S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "UMBRA BULK HOLDING GMBH",
+      "sap_customer_id": "100304",
+      "master_name": "Umbra Bulk Holding GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "UMBRA MARINE AB",
+      "sap_customer_id": "100394",
+      "master_name": "Umbra Marine AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Umbra Bulk B.V.",
+      "sap_customer_id": "100297",
+      "master_name": "Umbra Bulk B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Umbra Bulk Europe AS",
+      "sap_customer_id": "100320",
+      "master_name": "Umbra Bulk Europe AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Umbra Bulk Europe S.A.",
+      "sap_customer_id": "100311",
+      "master_name": "Umbra Bulk Europe S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Umbra Bulk Holding GmbH",
+      "sap_customer_id": "100304",
+      "master_name": "Umbra Bulk Holding GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Umbra Marine AB",
+      "sap_customer_id": "100394",
+      "master_name": "Umbra Marine AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "VANTOR CARRIERS B.V.",
+      "sap_customer_id": "101543",
+      "master_name": "Vantor Carriers B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "VANTOR CARRIERS CHARTERING AS",
+      "sap_customer_id": "101563",
+      "master_name": "Vantor Carriers Chartering AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "VANTOR CARRIERS CHARTERING GMBH",
+      "sap_customer_id": "101555",
+      "master_name": "Vantor Carriers Chartering GmbH",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "VANTOR CARRIERS FLEET B.V.",
+      "sap_customer_id": "101571",
+      "master_name": "Vantor Carriers Fleet B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "VANTOR CARRIERS MANAGEMENT S.A.",
+      "sap_customer_id": "101549",
+      "master_name": "Vantor Carriers Management S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "VELLMAR LINES AS",
+      "sap_customer_id": "101045",
+      "master_name": "Vellmar Lines A/S",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "VELLMAR LINES CHARTERING CO., LIMITED.",
+      "sap_customer_id": "101050",
+      "master_name": "Vellmar Lines Chartering Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "VELLMAR LINES MANAGEMENT B.V.",
+      "sap_customer_id": "101058",
+      "master_name": "Vellmar Lines Management B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Vantor Carriers B.V.",
+      "sap_customer_id": "101543",
+      "master_name": "Vantor Carriers B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Vantor Carriers Chartering AS",
+      "sap_customer_id": "101563",
+      "master_name": "Vantor Carriers Chartering AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Vantor Carriers Chartering GmbH",
+      "sap_customer_id": "101555",
+      "master_name": "Vantor Carriers Chartering GmbH",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Vantor Carriers Fleet B.V.",
+      "sap_customer_id": "101571",
+      "master_name": "Vantor Carriers Fleet B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Vantor Carriers Management S.A.",
+      "sap_customer_id": "101549",
+      "master_name": "Vantor Carriers Management S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Vantor Maritime A/S",
+      "sap_customer_id": "101332",
+      "master_name": "Vantor Maritime A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Vellmar Lines A/S",
+      "sap_customer_id": "101045",
+      "master_name": "Vellmar Lines A/S",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Vellmar Lines Chartering Co., Ltd.",
+      "sap_customer_id": "101050",
+      "master_name": "Vellmar Lines Chartering Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Vellmar Lines Management B.V.",
+      "sap_customer_id": "101058",
+      "master_name": "Vellmar Lines Management B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "WESTERHAVN MARINE CHARTERING AB",
+      "sap_customer_id": "101512",
+      "master_name": "Westerhavn Marine Chartering AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "WESTERHAVN MARINE EUROPE PTE. LIMITED.",
+      "sap_customer_id": "101503",
+      "master_name": "Westerhavn Marine Europe Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "WESTERHAVN MARINE HOLDING INC.",
+      "sap_customer_id": "101519",
+      "master_name": "Westerhavn Marine Holding Inc.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "WESTERHAVN MARINE HOLDING LIMITED",
+      "sap_customer_id": "101509",
+      "master_name": "Westerhavn Marine Holding Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "WESTERHAVN MARINE MANAGEMENT B.V.",
+      "sap_customer_id": "101495",
+      "master_name": "Westerhavn Marine Management B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "WESTERHAVN MARINE PTE. LIMITED.",
+      "sap_customer_id": "101486",
+      "master_name": "Westerhavn Marine Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "WESTERHAVN SHIPMANAGEMENT AB",
+      "sap_customer_id": "100970",
+      "master_name": "Westerhavn Shipmanagement AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "WESTERHAVN SHIPMANAGEMENT CHARTERING AB",
+      "sap_customer_id": "100974",
+      "master_name": "Westerhavn Shipmanagement Chartering AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "WESTERHAVN SHIPMANAGEMENT EUROPE B.V.",
+      "sap_customer_id": "100998",
+      "master_name": "Westerhavn Shipmanagement Europe B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "WESTERHAVN SHIPMANAGEMENT EUROPE PTE. LIMITED.",
+      "sap_customer_id": "101003",
+      "master_name": "Westerhavn Shipmanagement Europe Pte. Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "WESTERHAVN SHIPMANAGEMENT FLEET LIMITED",
+      "sap_customer_id": "100984",
+      "master_name": "Westerhavn Shipmanagement Fleet Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "WESTERHAVN SHIPMANAGEMENT MANAGEMENT LIMITED",
+      "sap_customer_id": "100992",
+      "master_name": "Westerhavn Shipmanagement Management Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Westerhavn Marine Chartering AB",
+      "sap_customer_id": "101512",
+      "master_name": "Westerhavn Marine Chartering AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Westerhavn Marine Europe Pte. Ltd.",
+      "sap_customer_id": "101503",
+      "master_name": "Westerhavn Marine Europe Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Westerhavn Marine Holding Inc.",
+      "sap_customer_id": "101519",
+      "master_name": "Westerhavn Marine Holding Inc.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Westerhavn Marine Holding Ltd",
+      "sap_customer_id": "101509",
+      "master_name": "Westerhavn Marine Holding Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Westerhavn Marine Management B.V.",
+      "sap_customer_id": "101495",
+      "master_name": "Westerhavn Marine Management B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Westerhavn Marine Pte. Ltd.",
+      "sap_customer_id": "101486",
+      "master_name": "Westerhavn Marine Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Westerhavn Shipmanagement AB",
+      "sap_customer_id": "100970",
+      "master_name": "Westerhavn Shipmanagement AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Westerhavn Shipmanagement Chartering AB",
+      "sap_customer_id": "100974",
+      "master_name": "Westerhavn Shipmanagement Chartering AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Westerhavn Shipmanagement Europe B.V.",
+      "sap_customer_id": "100998",
+      "master_name": "Westerhavn Shipmanagement Europe B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Westerhavn Shipmanagement Europe Pte. Ltd.",
+      "sap_customer_id": "101003",
+      "master_name": "Westerhavn Shipmanagement Europe Pte. Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Westerhavn Shipmanagement Fleet Ltd",
+      "sap_customer_id": "100984",
+      "master_name": "Westerhavn Shipmanagement Fleet Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Westerhavn Shipmanagement Management Ltd",
+      "sap_customer_id": "100992",
+      "master_name": "Westerhavn Shipmanagement Management Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ZEPHYRINE LINES ASIA AB",
+      "sap_customer_id": "101663",
+      "master_name": "Zephyrine Lines Asia AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ZEPHYRINE LINES CO., LIMITED.",
+      "sap_customer_id": "101642",
+      "master_name": "Zephyrine Lines Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ZEPHYRINE LINES EUROPE CO., LIMITED.",
+      "sap_customer_id": "101666",
+      "master_name": "Zephyrine Lines Europe Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ZEPHYRINE LINES FLEET AS",
+      "sap_customer_id": "101654",
+      "master_name": "Zephyrine Lines Fleet AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ZEPHYRINE LINES HOLDING S.A.",
+      "sap_customer_id": "101675",
+      "master_name": "Zephyrine Lines Holding S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ZEPHYRINE LINES TECHNICAL AB",
+      "sap_customer_id": "101649",
+      "master_name": "Zephyrine Lines Technical AB",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ZEPHYRINE MARITIME CO., LIMITED.",
+      "sap_customer_id": "100438",
+      "master_name": "Zephyrine Maritime Co., Ltd.",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ZEPHYRINE SHIPPING B.V.",
+      "sap_customer_id": "101008",
+      "master_name": "Zephyrine Shipping B.V.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ZEPHYRINE SHIPPING CHARTERING AS",
+      "sap_customer_id": "101018",
+      "master_name": "Zephyrine Shipping Chartering AS",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ZEPHYRINE SHIPPING HOLDING LIMITED",
+      "sap_customer_id": "101030",
+      "master_name": "Zephyrine Shipping Holding Ltd",
+      "match_method": "legal_suffix_normalised",
+      "confidence": 0.95,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "ZEPHYRINE SHIPPING HOLDING S.A.",
+      "sap_customer_id": "101027",
+      "master_name": "Zephyrine Shipping Holding S.A.",
+      "match_method": "case_insensitive",
+      "confidence": 0.99,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Zephyrine Lines Asia AB",
+      "sap_customer_id": "101663",
+      "master_name": "Zephyrine Lines Asia AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Zephyrine Lines Co., Ltd.",
+      "sap_customer_id": "101642",
+      "master_name": "Zephyrine Lines Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Zephyrine Lines Europe Co., Ltd.",
+      "sap_customer_id": "101666",
+      "master_name": "Zephyrine Lines Europe Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Zephyrine Lines Fleet AS",
+      "sap_customer_id": "101654",
+      "master_name": "Zephyrine Lines Fleet AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Zephyrine Lines Holding S.A.",
+      "sap_customer_id": "101675",
+      "master_name": "Zephyrine Lines Holding S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Zephyrine Lines Technical AB",
+      "sap_customer_id": "101649",
+      "master_name": "Zephyrine Lines Technical AB",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Zephyrine Maritime Co., Ltd.",
+      "sap_customer_id": "100438",
+      "master_name": "Zephyrine Maritime Co., Ltd.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Zephyrine Shipping B.V.",
+      "sap_customer_id": "101008",
+      "master_name": "Zephyrine Shipping B.V.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Zephyrine Shipping Chartering AS",
+      "sap_customer_id": "101018",
+      "master_name": "Zephyrine Shipping Chartering AS",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Zephyrine Shipping Holding Ltd",
+      "sap_customer_id": "101030",
+      "master_name": "Zephyrine Shipping Holding Ltd",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    },
+    {
+      "raw_name": "Zephyrine Shipping Holding S.A.",
+      "sap_customer_id": "101027",
+      "master_name": "Zephyrine Shipping Holding S.A.",
+      "match_method": "exact",
+      "confidence": 1.0,
+      "alternative_ids": [],
+      "note": ""
+    }
+  ]
+}

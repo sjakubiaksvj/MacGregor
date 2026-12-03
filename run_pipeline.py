@@ -1,0 +1,221 @@
+"""One command from raw CSVs to the offline report.
+
+    python run_pipeline.py              # clean -> statistics -> brief -> UI build -> MacGregor-Quote-Audit.html
+    uv run python run_pipeline.py       # same, inside a uv-managed environment
+    python run_pipeline.py --desktop    # also copy the HTML to the Desktop (OneDrive-aware on Windows)
+    python run_pipeline.py --open       # open the HTML when done
+    python run_pipeline.py --test       # run pytest before building the UI
+    python run_pipeline.py --refresh-ai # regenerate the Claude caches (needs ANTHROPIC_API_KEY)
+    python run_pipeline.py --skip-ui    # statistics only; reuse the last HTML build
+
+Without uv and without the Python packages, the script creates ``.venv``,
+installs ``requirements.txt`` into it and re-runs itself there.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import time
+import webbrowser
+from pathlib import Path
+
+os.environ["PYTHONUTF8"] = "1"
+ROOT = Path(__file__).resolve().parent
+UI_DIR = ROOT / "ui"
+APP_FILENAME = "MacGregor-Quote-Audit.html"
+VENV = ROOT / ".venv"
+REQUIRED = ("pandas", "numpy", "scipy", "statsmodels", "pydantic")
+
+
+# ---------------------------------------------------------------------------
+# Environment
+# ---------------------------------------------------------------------------
+
+def _venv_python() -> Path:
+    return VENV / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+
+
+def ensure_python_env() -> None:
+    """Re-exec inside .venv (created on first run) when the packages are missing."""
+    if sys.version_info < (3, 11):
+        raise SystemExit(f"Python 3.11+ is required (found {sys.version.split()[0]}).")
+    missing = []
+    for mod in REQUIRED:
+        try:
+            __import__(mod)
+        except ImportError:
+            missing.append(mod)
+    if not missing:
+        return
+    if os.environ.get("QUOTE_AUDIT_BOOTSTRAPPED"):
+        raise SystemExit(f"Packages still missing after bootstrap: {missing}. Install requirements.txt manually.")
+    print(f"[setup] missing {', '.join(missing)}; preparing {VENV.name} ...", flush=True)
+    py = _venv_python()
+    if not py.exists():
+        subprocess.run([sys.executable, "-m", "venv", str(VENV)], check=True)
+    subprocess.run([str(py), "-m", "pip", "install", "--quiet", "--upgrade", "pip"], check=True)
+    subprocess.run([str(py), "-m", "pip", "install", "--quiet", "-r", str(ROOT / "requirements.txt")], check=True)
+    env = dict(os.environ, QUOTE_AUDIT_BOOTSTRAPPED="1")
+    raise SystemExit(subprocess.run([str(py), str(Path(__file__).resolve()), *sys.argv[1:]], env=env).returncode)
+
+
+def desktop_dir() -> Path:
+    """The real Desktop folder: SHGetFolderPathW follows OneDrive redirection on Windows."""
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+
+        CSIDL_DESKTOPDIRECTORY = 0x0010
+        buf = ctypes.create_unicode_buffer(wintypes.MAX_PATH)
+        if ctypes.windll.shell32.SHGetFolderPathW(None, CSIDL_DESKTOPDIRECTORY, None, 0, buf) == 0 and buf.value:
+            return Path(buf.value)
+    return Path.home() / "Desktop"
+
+
+def step(msg: str) -> float:
+    print(f"\n== {msg}", flush=True)
+    return time.perf_counter()
+
+
+def done(t0: float, extra: str = "") -> None:
+    print(f"   done in {time.perf_counter() - t0:.1f}s{(' · ' + extra) if extra else ''}", flush=True)
+
+
+# ---------------------------------------------------------------------------
+# Pipeline steps
+# ---------------------------------------------------------------------------
+
+def refresh_ai_caches() -> None:
+    """Regenerate the part taxonomy and customer map with Claude (structured outputs)."""
+    from src import ai_enrichment as ai
+    from src.clean_data import load_raw
+
+    raw = load_raw()
+    ql = raw["quote_lines"]
+    charges = (
+        ql[ql["material_number"].isin(ai.CHARGE_MATERIALS)].groupby("material_number")["material_description"].first().to_dict()
+    )
+    tax = ai.refresh_part_taxonomy(ql["material_description"].dropna().unique(), charges)
+    print(f"   part taxonomy: {len(tax.entries)} descriptions re-classified by {ai.MODEL}")
+
+    cmap = ai.build_customer_entity_map(ql["customer_name"].dropna().unique(), raw["customers"])
+    ambiguous = [e.raw_name for e in cmap.entries if e.alternative_ids]
+    if ambiguous:
+        vessels = raw["vessels"][["imo_number", "ship_manager"]]
+        sub = ql[ql["customer_name"].isin(ambiguous)].drop_duplicates("quotation_number").merge(vessels, on="imo_number", how="left")
+        evidence = {n: str(sub.loc[sub["customer_name"] == n, "ship_manager"].value_counts().head(5).to_dict()) for n in ambiguous}
+        cmap = ai.adjudicate_ambiguous_customers(cmap, evidence)
+    ai.write_json(ai.CUSTOMER_MAP_PATH, cmap.model_dump())
+    print(f"   customer map: {len(cmap.entries)} names, {len(ambiguous)} ambiguous reviewed by {ai.MODEL}")
+
+
+def run_statistics(refresh_ai: bool) -> None:
+    from src import ai_enrichment as ai
+    from src.clean_data import build
+    from src.evaluate_hypotheses import evaluate, write_outputs
+    from src.paths import BUILD_DIR, OUTPUTS_DIR, ensure_dirs
+
+    ensure_dirs()
+    if refresh_ai:
+        if ai.credentials_available():
+            t = step("Refreshing AI caches with Claude")
+            refresh_ai_caches()
+            done(t)
+        else:
+            print("\n[refresh-ai] ANTHROPIC_API_KEY is not set: keeping the committed caches in mappings/.")
+            refresh_ai = False
+
+    t = step("Cleaning data (two grains, six traps)")
+    data = build()
+    data.quotes.to_csv(BUILD_DIR / "clean_quotes.csv", index=False, encoding="utf-8")
+    data.part_lines.to_csv(BUILD_DIR / "clean_part_lines.csv", index=False, encoding="utf-8")
+    ai.write_json(OUTPUTS_DIR / "data_hygiene.json", data.hygiene)
+    done(t, f"clean_quotes {len(data.quotes):,} rows · clean_part_lines {len(data.part_lines):,} rows")
+
+    t = step("Testing 16 sales beliefs")
+    out = evaluate(data)
+    if refresh_ai:
+        cache = ai.refresh_narratives(out["_facts"])
+        out = evaluate(data, narrative_cache_override=cache)
+    write_outputs(out)
+    counts = ", ".join(f"{v} {k}" for k, v in out["meta"]["verdict_counts"].items())
+    done(t, counts)
+    print(f"   narratives: {out['meta']['narrative_source']}")
+
+
+def run_tests() -> None:
+    t = step("Running pytest")
+    subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=ROOT, check=True)
+    done(t)
+
+
+def build_ui() -> Path:
+    npm = shutil.which("npm")  # resolves npm.cmd on Windows
+    if not npm:
+        raise SystemExit(
+            "npm was not found on PATH. Install Node.js 20+ (https://nodejs.org) and re-run, "
+            "or use --skip-ui to keep the existing MacGregor-Quote-Audit.html."
+        )
+    if not (UI_DIR / "node_modules").is_dir():
+        t = step("Installing UI dependencies (first run only)")
+        cmd = [npm, "ci"] if (UI_DIR / "package-lock.json").is_file() else [npm, "install"]
+        subprocess.run([*cmd, "--no-fund", "--no-audit"], cwd=UI_DIR, check=True)
+        done(t)
+    t = step("Building the single-file report (Vite + vite-plugin-singlefile)")
+    subprocess.run([npm, "run", "build"], cwd=UI_DIR, check=True)
+    built = UI_DIR / "dist" / "index.html"
+    if not built.is_file():
+        raise SystemExit("UI build finished but ui/dist/index.html is missing.")
+    target = ROOT / APP_FILENAME
+    shutil.copyfile(built, target)
+    done(t, f"{target.name} {target.stat().st_size / 1e6:.2f} MB")
+    return target
+
+
+def open_file(path: Path) -> None:
+    if sys.platform == "win32":
+        os.startfile(path)  # type: ignore[attr-defined]
+    elif sys.platform == "darwin":
+        subprocess.run(["open", str(path)], check=False)
+    else:
+        webbrowser.open(path.as_uri())
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Build the quote win/loss audit report.")
+    ap.add_argument("--desktop", action="store_true", help="also copy the HTML to the Desktop")
+    ap.add_argument("--open", action="store_true", help="open the HTML when done")
+    ap.add_argument("--test", action="store_true", help="run pytest before building the UI")
+    ap.add_argument("--refresh-ai", action="store_true", help="regenerate Claude caches (needs ANTHROPIC_API_KEY)")
+    ap.add_argument("--skip-ui", action="store_true", help="skip the npm build and reuse the last HTML")
+    args = ap.parse_args()
+
+    ensure_python_env()
+    sys.path.insert(0, str(ROOT))
+    t0 = time.perf_counter()
+    run_statistics(args.refresh_ai)
+    if args.test:
+        run_tests()
+    target = ROOT / APP_FILENAME
+    if not args.skip_ui:
+        target = build_ui()
+    elif not target.is_file():
+        raise SystemExit(f"--skip-ui given but {APP_FILENAME} does not exist yet.")
+
+    if args.desktop:
+        dest = desktop_dir() / APP_FILENAME
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(target, dest)
+        print(f"\nCopied to Desktop: {dest}")
+    print(f"\nReport: {target}")
+    print("Analyst brief: outputs/CORRELATIONS_BRIEF.md · findings: outputs/findings.json")
+    print(f"Total {time.perf_counter() - t0:.1f}s")
+    if args.open:
+        open_file(target)
+
+
+if __name__ == "__main__":
+    main()

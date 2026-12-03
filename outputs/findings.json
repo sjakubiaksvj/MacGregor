@@ -1,0 +1,5843 @@
+{
+  "meta": {
+    "title": "Why do we win or lose quotes?",
+    "subtitle": "Sixteen sales beliefs tested against the quote export",
+    "generated_at": "2026-12-03 15:17 UTC",
+    "data_extract_date": "2026-11-15",
+    "data_note": "Dummy data made up for the assignment; not MacGregor data.",
+    "quotes": 15000,
+    "decided_quotes": 13262,
+    "won_quotes": 5335,
+    "baseline_win_rate": 0.4023,
+    "line_baseline_win_rate": 0.338,
+    "decided_part_lines": 60683,
+    "n_hypotheses": 16,
+    "verdict_counts": {
+      "Confirmed": 9,
+      "Myth / Confounded": 4,
+      "Cannot test": 3
+    },
+    "outcome_definition": "Decided win rate = Won (Closed Won, Invoiced, PO Received) / (Won + Closed Lost). Abandoned and open quotes are excluded from the denominator.",
+    "ai_provenance": {
+      "part_taxonomy": "mappings/part_taxonomy.json — 29 part families classified by Claude (claude-opus-5-5); Pydantic-validated.",
+      "customer_entity_map": "mappings/customer_entity_map.json — 469 raw names resolved by deterministic rules; 1 ambiguous string resolved per quote from vessel data.",
+      "narratives": "mappings/narrative_cache.json — Claude-written copy, accepted only if every number passes the grounding check."
+    },
+    "facts_hash": "27968d5d10299ad0",
+    "executive_summary_source": "claude-cache",
+    "narrative_source": "Claude narrative cache (claude-opus-5-5, written in-session in Claude Code from outputs/narrative_facts.json (no API key on the build machine; `python run_pipeline.py --refresh-ai` regenerates it through the API)); 16/16 items passed the grounding check.",
+    "narratives_grounded": 16
+  },
+  "pillars": [
+    {
+      "id": "pricing",
+      "title": "Pricing & Discounts",
+      "blurb": "What we charge, relative to the same part and to list."
+    },
+    {
+      "id": "speed",
+      "title": "Speed, Stock & Delivery",
+      "blurb": "How fast we answer and whether we can ship."
+    },
+    {
+      "id": "product",
+      "title": "Product & Portfolio",
+      "blurb": "Which product lines and part types we quote."
+    },
+    {
+      "id": "scope",
+      "title": "Quote Scope & Compounding Risk",
+      "blurb": "How big and how complex the quote is."
+    },
+    {
+      "id": "accounts",
+      "title": "Accounts, Teams & Pipeline",
+      "blurb": "Who we quote, who quotes, and what 'lost' really means."
+    }
+  ],
+  "hygiene": {
+    "source_rows": {
+      "quote_lines": 74329,
+      "customers": 240,
+      "account_classification": 151,
+      "vessels": 1376,
+      "installed_equipment": 5785,
+      "stock": 25361,
+      "plants": 8
+    },
+    "fanout": {
+      "naive_join": "quote_lines → vessels → installed_equipment on imo_number",
+      "rows_before": 74329,
+      "rows_after": 303810,
+      "multiplier": 4.09,
+      "fix": "installed_equipment joined on equipment_number (1:1); ship-level counts aggregated per imo_number before joining quotes"
+    },
+    "duplicates": {
+      "exact_duplicate_rows": 60,
+      "quotes_affected": 60,
+      "rows_before": 74329,
+      "rows_after": 74269
+    },
+    "net_value": {
+      "missing_raw_rows": 8620,
+      "missing_after_dedup": 8611,
+      "rule": "net_value_eur = quantity × net_price_eur",
+      "max_abs_deviation_on_populated_rows_eur": 0.0,
+      "populated_rows_checked": 65658
+    },
+    "charges": {
+      "charge_lines": 5245,
+      "by_type": {
+        "FREIGHT": 1818,
+        "HANDLING": 1743,
+        "DOC": 1684
+      },
+      "part_lines": 69024,
+      "distinct_part_materials": 4000,
+      "distinct_materials_incl_charges": 4003
+    },
+    "imo_backfill": {
+      "raw_lines_missing_imo": 2249,
+      "part_lines_backfilled_from_equipment": 2100,
+      "charge_lines_filled_from_quote": 146,
+      "imo_conflicts_between_line_and_equipment": 0,
+      "quotes_with_more_than_one_imo": 0,
+      "lines_still_missing_imo": 0
+    },
+    "customers": {
+      "raw_name_variants": 469,
+      "master_records": 240,
+      "resolved_ids": 240,
+      "match_methods": {
+        "ambiguous_case_insensitive": 1,
+        "case_insensitive": 131,
+        "exact": 240,
+        "legal_suffix_normalised": 97
+      },
+      "ambiguous_strings": 1,
+      "ambiguous_quotes": 13,
+      "ambiguous_quotes_reassigned_by_vessel_manager": 5,
+      "lines_not_exact_master_name": 5772,
+      "classified_accounts": 151
+    },
+    "stock": {
+      "snapshot_dates": [
+        "2026-11-15"
+      ],
+      "stock_rows": 25361,
+      "part_materials_quoted": 4000,
+      "part_materials_found_in_stock_table": 4000,
+      "materials_incl_charges_quoted": 4003,
+      "note": "Single snapshot taken after every quote was decided (look-ahead bias)."
+    },
+    "dates": {
+      "migration_date": "2025-09-12",
+      "migration_quotes": 663,
+      "migration_lines": 3309,
+      "valid_to_before_creation_lines": 3158,
+      "valid_to_before_creation_in_migration": 3158,
+      "order_before_creation_lines": 1079,
+      "order_before_creation_in_migration": 1079,
+      "max_turnaround_days_all": 835,
+      "max_turnaround_days_excl_migration": 30,
+      "lines_turnaround_over_30d": 1532,
+      "share_over_30d_from_migration": 1.0,
+      "extract_date": "2026-11-15",
+      "order_after_extract_lines": 21,
+      "order_after_extract_quotes": 7,
+      "creation_date_min": "2023-01-01",
+      "creation_date_max": "2026-10-31",
+      "request_date_coverage_lines": 0.4525
+    },
+    "outcomes": {
+      "quotes": 15000,
+      "won": 5335,
+      "lost": 7927,
+      "abandoned": 1411,
+      "open": 327,
+      "decided": 13262,
+      "decided_win_rate": 0.4023,
+      "by_status": {
+        "Abandoned | Cancelled": 294,
+        "Abandoned | Inactive": 606,
+        "Abandoned | Quote Follow-up": 511,
+        "Lost | Closed Lost": 7927,
+        "Open | Quote Follow-up": 109,
+        "Open | Quote Preparation": 104,
+        "Open | Sent": 114,
+        "Won | Closed Won": 4033,
+        "Won | Invoiced": 642,
+        "Won | PO Received": 660
+      },
+      "won_quotes_with_unconverted_lines": 1630,
+      "won_quotes_with_unconverted_part_lines": 1469,
+      "won_quotes_with_sales_order": 5335,
+      "non_won_quotes_with_sales_order": 0
+    },
+    "grains": {
+      "clean_quotes_rows": 15000,
+      "clean_part_lines_rows": 69024,
+      "all_lines_rows": 74269
+    }
+  },
+  "data_traps": [
+    {
+      "id": "fanout",
+      "title": "Join fan-out",
+      "severity": "critical",
+      "what": "Joining quote lines to vessels and installed equipment on IMO number turns 74,329 lines into 303,810 rows (4.09×).",
+      "fix": "Equipment joined only on equipment_number (1:1); ship-level counts aggregated per IMO before joining quotes. Two tables: clean_quotes and clean_part_lines.",
+      "numbers": {
+        "naive_join": "quote_lines → vessels → installed_equipment on imo_number",
+        "rows_before": 74329,
+        "rows_after": 303810,
+        "multiplier": 4.09,
+        "fix": "installed_equipment joined on equipment_number (1:1); ship-level counts aggregated per imo_number before joining quotes"
+      }
+    },
+    {
+      "id": "duplicates",
+      "title": "Duplicate lines",
+      "severity": "medium",
+      "what": "60 exact duplicate (quotation_number, line_item) rows.",
+      "fix": "Dropped: 74,329 → 74,269 lines.",
+      "numbers": {
+        "exact_duplicate_rows": 60,
+        "quotes_affected": 60,
+        "rows_before": 74329,
+        "rows_after": 74269
+      }
+    },
+    {
+      "id": "net_value",
+      "title": "Missing line values",
+      "severity": "medium",
+      "what": "8,620 lines have no net_value_eur (8,611 after de-duplication).",
+      "fix": "Recomputed as quantity × net_price_eur; the rule reproduces every populated value exactly.",
+      "numbers": {
+        "missing_raw_rows": 8620,
+        "missing_after_dedup": 8611,
+        "rule": "net_value_eur = quantity × net_price_eur",
+        "max_abs_deviation_on_populated_rows_eur": 0.0,
+        "populated_rows_checked": 65658
+      }
+    },
+    {
+      "id": "charges",
+      "title": "Charges posing as parts",
+      "severity": "high",
+      "what": "FREIGHT, HANDLING and DOC appear as materials on 5,245 lines.",
+      "fix": "Flagged as charges and excluded from part counts, pricing and stock joins; 4,000 of 4,003 quoted materials then match stock.",
+      "numbers": {
+        "charge_lines": 5245,
+        "by_type": {
+          "FREIGHT": 1818,
+          "HANDLING": 1743,
+          "DOC": 1684
+        },
+        "part_lines": 69024,
+        "distinct_part_materials": 4000,
+        "distinct_materials_incl_charges": 4003,
+        "part_materials_found_in_stock_table": 4000,
+        "materials_incl_charges_quoted": 4003
+      }
+    },
+    {
+      "id": "customers",
+      "title": "Customer name variants",
+      "severity": "high",
+      "what": "469 spellings of 240 SAP customers (upper case, 'LIMITED.' vs 'Ltd.', 'AS' vs 'A/S').",
+      "fix": "Resolved by rules into mappings/customer_entity_map.json; 1 ambiguous string resolved per quote from the vessel's ship manager (5 of 13 quotes reassigned).",
+      "numbers": {
+        "raw_name_variants": 469,
+        "master_records": 240,
+        "resolved_ids": 240,
+        "match_methods": {
+          "ambiguous_case_insensitive": 1,
+          "case_insensitive": 131,
+          "exact": 240,
+          "legal_suffix_normalised": 97
+        },
+        "ambiguous_strings": 1,
+        "ambiguous_quotes": 13,
+        "ambiguous_quotes_reassigned_by_vessel_manager": 5,
+        "lines_not_exact_master_name": 5772,
+        "classified_accounts": 151
+      }
+    },
+    {
+      "id": "migration",
+      "title": "SAP migration batch",
+      "severity": "critical",
+      "what": "663 quotes (3,309 lines) carry creation date 2025-09-12: valid-to before creation on 3,158 lines, order before creation on 1,079, turnarounds up to 835 days. All turnarounds over 30 days come from this date.",
+      "fix": "Flagged and excluded from time and turnaround analyses; 21 lines with an order date after the 2026-11-15 extract also flagged.",
+      "numbers": {
+        "migration_date": "2025-09-12",
+        "migration_quotes": 663,
+        "migration_lines": 3309,
+        "valid_to_before_creation_lines": 3158,
+        "valid_to_before_creation_in_migration": 3158,
+        "order_before_creation_lines": 1079,
+        "order_before_creation_in_migration": 1079,
+        "max_turnaround_days_all": 835,
+        "max_turnaround_days_excl_migration": 30,
+        "lines_turnaround_over_30d": 1532,
+        "share_over_30d_from_migration": 1.0,
+        "extract_date": "2026-11-15",
+        "order_after_extract_lines": 21,
+        "order_after_extract_quotes": 7,
+        "creation_date_min": "2023-01-01",
+        "creation_date_max": "2026-10-31",
+        "request_date_coverage_lines": 0.4525
+      }
+    },
+    {
+      "id": "outcomes",
+      "title": "What counts as won or lost",
+      "severity": "critical",
+      "what": "Nine statuses across SAP and Salesforce. 1,411 closed quotes never reached a decision and 327 are still open.",
+      "fix": "Won = Closed Won, Invoiced, PO Received (5,335). Lost = Closed Lost (7,927). Decided win rate = 40.23%. 1,630 won quotes were only partly ordered.",
+      "numbers": {
+        "quotes": 15000,
+        "won": 5335,
+        "lost": 7927,
+        "abandoned": 1411,
+        "open": 327,
+        "decided": 13262,
+        "decided_win_rate": 0.4023,
+        "by_status": {
+          "Abandoned | Cancelled": 294,
+          "Abandoned | Inactive": 606,
+          "Abandoned | Quote Follow-up": 511,
+          "Lost | Closed Lost": 7927,
+          "Open | Quote Follow-up": 109,
+          "Open | Quote Preparation": 104,
+          "Open | Sent": 114,
+          "Won | Closed Won": 4033,
+          "Won | Invoiced": 642,
+          "Won | PO Received": 660
+        },
+        "won_quotes_with_unconverted_lines": 1630,
+        "won_quotes_with_unconverted_part_lines": 1469,
+        "won_quotes_with_sales_order": 5335,
+        "non_won_quotes_with_sales_order": 0
+      }
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "ref": "Ref · H1",
+      "pillar": "pricing",
+      "business_title": "Unit Price Premium (Same-Part Baseline)",
+      "belief": "We lose because our price is too high",
+      "why_sales_believe": "Customers often tell us we are expensive.",
+      "claim": "Part lines priced above what we normally charge for the same part are won less often.",
+      "grain": "clean_part_lines (decided quotes)",
+      "grain_reason": "Price is a property of a line. Comparing raw EUR mixes cheap O-rings with pumps, so each line is compared with the median price of the same material_number.",
+      "population": "60,683 part lines on decided quotes; line outcome = line has a sales order.",
+      "raw": {
+        "title": "Raw EUR unit price (the pivot sales would build)",
+        "a": {
+          "label": "Most expensive fifth (EUR)",
+          "n": 12137,
+          "wins": 3840,
+          "win_rate": 0.3164
+        },
+        "b": {
+          "label": "Cheapest fifth (EUR)",
+          "n": 12138,
+          "wins": 4288,
+          "win_rate": 0.3533
+        },
+        "test": "two-proportion z",
+        "gap_pp": -3.69,
+        "z": -6.09,
+        "p_value": 1.14e-09
+      },
+      "controlled": {
+        "title": "Price vs median of the exact same part, plus quote-level logit",
+        "a": {
+          "label": "Priced highest vs same part",
+          "n": 12137,
+          "wins": 3042,
+          "win_rate": 0.2506
+        },
+        "b": {
+          "label": "Priced lowest vs same part",
+          "n": 12137,
+          "wins": 5391,
+          "win_rate": 0.4442
+        },
+        "test": "two-proportion z",
+        "gap_pp": -19.35,
+        "z": -31.66,
+        "p_value": 4.8e-220,
+        "method": "Relative price = net_price_eur / median net_price_eur of the same material_number. Quote-level logistic regression controls for line count, quote value, product line, account tier and sales office."
+      },
+      "chart": {
+        "raw": {
+          "title": "Line win rate by raw EUR unit price (quintiles)",
+          "bars": [
+            {
+              "label": "Q1 · €5 to €126",
+              "n": 12138,
+              "wins": 4288,
+              "win_rate": 0.3533
+            },
+            {
+              "label": "Q2 · €126 to €242",
+              "n": 12135,
+              "wins": 4256,
+              "win_rate": 0.3507
+            },
+            {
+              "label": "Q3 · €242 to €426",
+              "n": 12137,
+              "wins": 4043,
+              "win_rate": 0.3331
+            },
+            {
+              "label": "Q4 · €426 to €840",
+              "n": 12136,
+              "wins": 4085,
+              "win_rate": 0.3366
+            },
+            {
+              "label": "Q5 · €840 to €17,097",
+              "n": 12137,
+              "wins": 3840,
+              "win_rate": 0.3164
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "line",
+          "baseline": 0.338,
+          "baseline_label": "Part-line baseline"
+        },
+        "controlled": {
+          "title": "Line win rate by price vs same-part median (quintiles)",
+          "bars": [
+            {
+              "label": "Q1 · -37% to -9%",
+              "n": 12137,
+              "wins": 5391,
+              "win_rate": 0.4442
+            },
+            {
+              "label": "Q2 · -9% to -2%",
+              "n": 12136,
+              "wins": 4475,
+              "win_rate": 0.3687
+            },
+            {
+              "label": "Q3 · -2% to +2%",
+              "n": 12137,
+              "wins": 3984,
+              "win_rate": 0.3283
+            },
+            {
+              "label": "Q4 · +2% to +10%",
+              "n": 12136,
+              "wins": 3620,
+              "win_rate": 0.2983
+            },
+            {
+              "label": "Q5 · +10% to +69%",
+              "n": 12137,
+              "wins": 3042,
+              "win_rate": 0.2506
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "line",
+          "baseline": 0.338,
+          "baseline_label": "Part-line baseline"
+        }
+      },
+      "stats": {
+        "raw_test": {
+          "test": "chi-square",
+          "chi2": 48.16,
+          "dof": 4,
+          "p_value": 8.73e-10,
+          "cramers_v": 0.0282
+        },
+        "controlled_test": {
+          "test": "chi-square",
+          "chi2": 1167.41,
+          "dof": 4,
+          "p_value": 1.85e-251,
+          "cramers_v": 0.1387
+        },
+        "spearman_rel_price": {
+          "test": "Spearman",
+          "rho": -0.1426,
+          "p_value": 4.3e-273,
+          "n": 60683
+        },
+        "logit_quote_prem10": {
+          "term": "prem10",
+          "coef": -0.2936,
+          "odds_ratio": 0.7456,
+          "or_ci_low": 0.72,
+          "or_ci_high": 0.772,
+          "p_value": 3.25e-61
+        },
+        "logit_line_prem10": {
+          "term": "prem10",
+          "coef": -0.2645,
+          "odds_ratio": 0.7676,
+          "or_ci_low": 0.7376,
+          "or_ci_high": 0.7989,
+          "p_value": 1.55e-38
+        },
+        "rel_price_q1_upper": 0.9114,
+        "rel_price_q5_lower": 1.0953,
+        "unclassified_mean_rel_price": 1.0383,
+        "classified_mean_rel_price": 0.9889
+      },
+      "breakdowns": {
+        "a_label": "Lowest-priced fifth",
+        "b_label": "Highest-priced fifth",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "a_n": 2731,
+            "a_win_rate": 0.3786,
+            "b_n": 2701,
+            "b_win_rate": 0.1855,
+            "gap_pp": 19.31,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Service Package",
+            "a_n": 2215,
+            "a_win_rate": 0.4569,
+            "b_n": 2361,
+            "b_win_rate": 0.2605,
+            "gap_pp": 19.64,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "a_n": 4815,
+            "a_win_rate": 0.4592,
+            "b_n": 4787,
+            "b_win_rate": 0.2661,
+            "gap_pp": 19.31,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "a_n": 2376,
+            "a_win_rate": 0.4773,
+            "b_n": 2288,
+            "b_win_rate": 0.285,
+            "gap_pp": 19.23,
+            "small_sample": false
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "a_n": 5775,
+            "a_win_rate": 0.4473,
+            "b_n": 5654,
+            "b_win_rate": 0.2646,
+            "gap_pp": 18.27,
+            "small_sample": false
+          },
+          {
+            "segment": "M02",
+            "a_n": 1291,
+            "a_win_rate": 0.4555,
+            "b_n": 1579,
+            "b_win_rate": 0.24,
+            "gap_pp": 21.54,
+            "small_sample": false
+          },
+          {
+            "segment": "M03",
+            "a_n": 711,
+            "a_win_rate": 0.5443,
+            "b_n": 784,
+            "b_win_rate": 0.2717,
+            "gap_pp": 27.26,
+            "small_sample": false
+          },
+          {
+            "segment": "M04",
+            "a_n": 883,
+            "a_win_rate": 0.4485,
+            "b_n": 795,
+            "b_win_rate": 0.239,
+            "gap_pp": 20.95,
+            "small_sample": false
+          },
+          {
+            "segment": "M05",
+            "a_n": 360,
+            "a_win_rate": 0.4528,
+            "b_n": 454,
+            "b_win_rate": 0.2203,
+            "gap_pp": 23.25,
+            "small_sample": false
+          },
+          {
+            "segment": "M06",
+            "a_n": 1492,
+            "a_win_rate": 0.4062,
+            "b_n": 1201,
+            "b_win_rate": 0.2673,
+            "gap_pp": 13.89,
+            "small_sample": false
+          },
+          {
+            "segment": "M07",
+            "a_n": 355,
+            "a_win_rate": 0.369,
+            "b_n": 333,
+            "b_win_rate": 0.1622,
+            "gap_pp": 20.69,
+            "small_sample": false
+          },
+          {
+            "segment": "M08",
+            "a_n": 1270,
+            "a_win_rate": 0.4228,
+            "b_n": 1337,
+            "b_win_rate": 0.2162,
+            "gap_pp": 20.67,
+            "small_sample": false
+          }
+        ]
+      },
+      "cannot_say": [
+        "We never see the competitor's price, so this shows our price relative to ourselves, not to the market.",
+        "A high premium can also signal an urgent or one-off buyer; the data shows association, not that a price cut alone would win the order.",
+        "Unclassified accounts are quoted higher relative prices than classified ones, so some of the price effect overlaps with account type (the regression separates them)."
+      ],
+      "action": "Before a quote goes out, flag any line priced 10% or more above that part's usual price and ask for a reason.",
+      "headline": "Price against the same part is the strongest lever: 44.4% vs 25.1%.",
+      "narrative": "Sales feel they lose on price, yet a raw euro comparison barely shows it (31.6% vs 35.3%), because expensive lines are simply different parts. Compare each line with what we usually charge for that exact part and the picture is clear: the lowest-priced fifth wins 44.4%, the highest-priced fifth 25.1% (p < 0.0001). With line count, value, product line, account and office held fixed, every 10 points of premium multiplies the odds of winning by 0.75.",
+      "verdict": "Confirmed",
+      "tone": "driver",
+      "raw_verdict": "Looks weak",
+      "flips": false,
+      "narrative_source": "claude-cache",
+      "template_narrative": "Sales say we lose on price. Looking at raw EUR prices hides it: the most expensive fifth of lines wins 31.6% against 35.3% for the cheapest. Compare each line with what we normally charge for the same part and the gap is 19.4 pp: 44.4% for the lowest-priced fifth versus 25.1% for the highest (p < 0.0001). Holding line count, value, product line, account tier and office fixed, every 10 points of premium multiplies the odds of winning the quote by 0.75."
+    },
+    {
+      "id": "H2",
+      "ref": "Ref · H2",
+      "pillar": "pricing",
+      "business_title": "List-Price Discount Depth",
+      "belief": "Our discount is too low",
+      "why_sales_believe": "Competitors seem to give bigger discounts.",
+      "claim": "Lines sold at a deeper discount to the global list price are won more often.",
+      "grain": "clean_part_lines with a global base price (decided quotes)",
+      "grain_reason": "Discount is defined per line against that part's list price, and only exists where a list price exists.",
+      "population": "15,271 decided part lines with a list price (25.1% of part lines; 23.4% of all lines).",
+      "raw": {
+        "title": "Discount vs global list price",
+        "a": {
+          "label": "10%+ above list",
+          "n": 3587,
+          "wins": 881,
+          "win_rate": 0.2456
+        },
+        "b": {
+          "label": "10%+ below list",
+          "n": 2230,
+          "wins": 1046,
+          "win_rate": 0.4691
+        },
+        "test": "two-proportion z",
+        "gap_pp": -22.34,
+        "z": -17.6,
+        "p_value": 2.26e-69
+      },
+      "controlled": {
+        "title": "Same comparison outside Compressors, plus a model with both price measures",
+        "a": {
+          "label": "10%+ above list (outside Compressors)",
+          "n": 2826,
+          "wins": 749,
+          "win_rate": 0.265
+        },
+        "b": {
+          "label": "10%+ below list (outside Compressors)",
+          "n": 1680,
+          "wins": 827,
+          "win_rate": 0.4923
+        },
+        "test": "two-proportion z",
+        "gap_pp": -22.72,
+        "z": -15.47,
+        "p_value": 5.89e-54,
+        "method": "Bands re-tested outside GSD Compressors. A line-level logit (quote-clustered errors) holds discount-to-list and same-part premium together to see which one carries the signal."
+      },
+      "chart": {
+        "raw": {
+          "title": "Line win rate by discount vs global list price",
+          "bars": [
+            {
+              "label": "10%+ below list",
+              "n": 2230,
+              "wins": 1046,
+              "win_rate": 0.4691
+            },
+            {
+              "label": "0–10% below list",
+              "n": 4756,
+              "wins": 1813,
+              "win_rate": 0.3812
+            },
+            {
+              "label": "0–10% above list",
+              "n": 4698,
+              "wins": 1481,
+              "win_rate": 0.3152
+            },
+            {
+              "label": "10%+ above list",
+              "n": 3587,
+              "wins": 881,
+              "win_rate": 0.2456
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "line",
+          "baseline": 0.338,
+          "baseline_label": "Part-line baseline"
+        },
+        "controlled": {
+          "title": "Same bands, Compressor lines removed",
+          "bars": [
+            {
+              "label": "10%+ below list",
+              "n": 1680,
+              "wins": 827,
+              "win_rate": 0.4923
+            },
+            {
+              "label": "0–10% below list",
+              "n": 3727,
+              "wins": 1505,
+              "win_rate": 0.4038
+            },
+            {
+              "label": "0–10% above list",
+              "n": 3625,
+              "wins": 1230,
+              "win_rate": 0.3393
+            },
+            {
+              "label": "10%+ above list",
+              "n": 2826,
+              "wins": 749,
+              "win_rate": 0.265
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "line",
+          "baseline": 0.338,
+          "baseline_label": "Part-line baseline"
+        }
+      },
+      "stats": {
+        "raw_test": {
+          "test": "chi-square",
+          "chi2": 355.56,
+          "dof": 3,
+          "p_value": 9.33e-77,
+          "cramers_v": 0.1526
+        },
+        "list_price_coverage_all_lines": 0.2338,
+        "list_price_coverage_part_lines": 0.2515,
+        "materials_with_list_price": 0.2522,
+        "spearman_list_gap_vs_rel_price": {
+          "test": "Spearman",
+          "rho": 0.9537,
+          "p_value": 0.0,
+          "n": 15271
+        },
+        "logit_gap10_alone": {
+          "term": "gap10",
+          "coef": -0.3061,
+          "odds_ratio": 0.7363,
+          "or_ci_low": 0.7021,
+          "or_ci_high": 0.7722,
+          "p_value": 1.65e-36
+        },
+        "logit_gap10_with_prem10": {
+          "term": "gap10",
+          "coef": -0.2702,
+          "odds_ratio": 0.7632,
+          "or_ci_low": 0.6846,
+          "or_ci_high": 0.8508,
+          "p_value": 1.09e-06
+        },
+        "logit_prem10_with_gap10": {
+          "term": "prem10",
+          "coef": -0.0455,
+          "odds_ratio": 0.9556,
+          "or_ci_low": 0.8595,
+          "or_ci_high": 1.0623,
+          "p_value": 0.4
+        },
+        "n_lines_outside_compressors": 11858
+      },
+      "breakdowns": {
+        "a_label": "10%+ below list",
+        "b_label": "10%+ above list",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "a_n": 550,
+            "a_win_rate": 0.3982,
+            "b_n": 761,
+            "b_win_rate": 0.1735,
+            "gap_pp": 22.47,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Service Package",
+            "a_n": 388,
+            "a_win_rate": 0.4613,
+            "b_n": 733,
+            "b_win_rate": 0.2742,
+            "gap_pp": 18.71,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "a_n": 849,
+            "a_win_rate": 0.4947,
+            "b_n": 1400,
+            "b_win_rate": 0.255,
+            "gap_pp": 23.97,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "a_n": 443,
+            "a_win_rate": 0.5147,
+            "b_n": 693,
+            "b_win_rate": 0.2756,
+            "gap_pp": 23.91,
+            "small_sample": false
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "a_n": 1075,
+            "a_win_rate": 0.467,
+            "b_n": 1686,
+            "b_win_rate": 0.2669,
+            "gap_pp": 20.01,
+            "small_sample": false
+          },
+          {
+            "segment": "M02",
+            "a_n": 235,
+            "a_win_rate": 0.4851,
+            "b_n": 470,
+            "b_win_rate": 0.2426,
+            "gap_pp": 24.26,
+            "small_sample": false
+          },
+          {
+            "segment": "M03",
+            "a_n": 114,
+            "a_win_rate": 0.6228,
+            "b_n": 259,
+            "b_win_rate": 0.2355,
+            "gap_pp": 38.73,
+            "small_sample": false
+          },
+          {
+            "segment": "M04",
+            "a_n": 132,
+            "a_win_rate": 0.5379,
+            "b_n": 207,
+            "b_win_rate": 0.256,
+            "gap_pp": 28.18,
+            "small_sample": false
+          },
+          {
+            "segment": "M05",
+            "a_n": 56,
+            "a_win_rate": 0.5893,
+            "b_n": 145,
+            "b_win_rate": 0.2,
+            "gap_pp": 38.93,
+            "small_sample": false
+          },
+          {
+            "segment": "M06",
+            "a_n": 290,
+            "a_win_rate": 0.4069,
+            "b_n": 343,
+            "b_win_rate": 0.2478,
+            "gap_pp": 15.91,
+            "small_sample": false
+          },
+          {
+            "segment": "M07",
+            "a_n": 63,
+            "a_win_rate": 0.4444,
+            "b_n": 102,
+            "b_win_rate": 0.1471,
+            "gap_pp": 29.74,
+            "small_sample": false
+          },
+          {
+            "segment": "M08",
+            "a_n": 265,
+            "a_win_rate": 0.4113,
+            "b_n": 375,
+            "b_win_rate": 0.1973,
+            "gap_pp": 21.4,
+            "small_sample": false
+          }
+        ]
+      },
+      "cannot_say": [
+        "Only 23.4% of lines carry a list price, and those parts may not be typical.",
+        "Competitor discounts are not in the data, so 'our discount is too low compared with theirs' cannot be tested directly.",
+        "Discount to list and premium to the same-part median are two views of the same price decision; they cannot be separated cleanly."
+      ],
+      "action": "Use the same-part price check as the discount guide, and quote against list price only where one exists.",
+      "headline": "Deeper discounts win more, but it is the same lever as same-part price.",
+      "narrative": "Lines sold 10%+ below list win 46.9%; lines 10%+ above list win 24.6%, and the gap holds outside Compressors (49.2% vs 26.5%). Only 23.4% of lines carry a list price, and where they do, discount to list and premium to the same-part median move together (Spearman rho 0.95). Put both in one model and the list discount keeps its effect (odds ratio 0.76) while the same-part premium adds nothing more (p = 0.40).",
+      "verdict": "Confirmed",
+      "tone": "driver",
+      "raw_verdict": "Looks true",
+      "flips": false,
+      "narrative_source": "claude-cache",
+      "template_narrative": "Lines sold 10%+ below list win 46.9%; lines 10%+ above list win 24.6% (p < 0.0001), and the gap holds outside Compressors (49.2% vs 26.5%). Only 23.4% of lines have a list price at all. Where it exists, discount to list and premium to the same-part median are almost the same number (Spearman rho 0.95), so this is the price lever from H1 seen through a different lens, not a separate one."
+    },
+    {
+      "id": "H3",
+      "ref": "Ref · H3",
+      "pillar": "speed",
+      "business_title": "Quote Turnaround Speed",
+      "belief": "We quote too slowly",
+      "why_sales_believe": "Customers buy from whoever answers first.",
+      "claim": "Quotes that take longer from customer request to quote creation are won less often.",
+      "grain": "clean_quotes (decided, with a logged request date, migration batch excluded)",
+      "grain_reason": "Turnaround is a property of the whole quote: request date and creation date are the same on every line.",
+      "population": "5,662 decided quotes with a customer request date; 609 decided quotes from the 2025-09-12 SAP migration batch excluded.",
+      "raw": {
+        "title": "Request-to-quote turnaround",
+        "a": {
+          "label": "11–30 days",
+          "n": 162,
+          "wins": 36,
+          "win_rate": 0.2222
+        },
+        "b": {
+          "label": "0–3 days",
+          "n": 3668,
+          "wins": 1565,
+          "win_rate": 0.4267
+        },
+        "test": "two-proportion z",
+        "gap_pp": -20.44,
+        "z": -5.16,
+        "p_value": 2.43e-07
+      },
+      "controlled": {
+        "title": "Model-adjusted win rate: typical slow vs typical fast answer, all else as observed",
+        "a": {
+          "label": "Model: every quote answered in 12 days",
+          "n": 5662,
+          "win_rate": 0.2601,
+          "adjusted": true
+        },
+        "b": {
+          "label": "Model: every quote answered in 2 days",
+          "n": 5662,
+          "win_rate": 0.4255,
+          "adjusted": true
+        },
+        "gap_pp": -16.54,
+        "p_value": 6.59e-12,
+        "adjusted": true,
+        "method": "Quote-level logistic regression on turnaround days with relative price, line count, value, product line, account tier and sales office. Adjusted rates = average predicted win probability if every quote had the given turnaround (median of the 0–3 and 11–30 day buckets)."
+      },
+      "chart": {
+        "raw": {
+          "title": "Quote win rate by request-to-quote turnaround",
+          "bars": [
+            {
+              "label": "0–3 days",
+              "n": 3668,
+              "wins": 1565,
+              "win_rate": 0.4267
+            },
+            {
+              "label": "4–6 days",
+              "n": 1422,
+              "wins": 534,
+              "win_rate": 0.3755
+            },
+            {
+              "label": "7–10 days",
+              "n": 410,
+              "wins": 135,
+              "win_rate": 0.3293
+            },
+            {
+              "label": "11–30 days",
+              "n": 162,
+              "wins": 36,
+              "win_rate": 0.2222
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        },
+        "controlled": {
+          "title": "Fast (0–3 d) vs slow (7+ d) win rate by product line",
+          "bars": [
+            {
+              "label": "GSD Compressors · fast",
+              "n": 811,
+              "win_rate": 0.3625
+            },
+            {
+              "label": "GSD Service Package · fast",
+              "n": 735,
+              "win_rate": 0.4327
+            },
+            {
+              "label": "GSD Spare Parts · fast",
+              "n": 1412,
+              "win_rate": 0.4426
+            },
+            {
+              "label": "GSD Spare Parts Express · fast",
+              "n": 710,
+              "win_rate": 0.462
+            },
+            {
+              "label": "GSD Compressors · slow",
+              "n": 120,
+              "win_rate": 0.1667
+            },
+            {
+              "label": "GSD Service Package · slow",
+              "n": 106,
+              "win_rate": 0.3679
+            },
+            {
+              "label": "GSD Spare Parts · slow",
+              "n": 229,
+              "win_rate": 0.3144
+            },
+            {
+              "label": "GSD Spare Parts Express · slow",
+              "n": 117,
+              "win_rate": 0.3419
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        }
+      },
+      "stats": {
+        "raw_test": {
+          "test": "chi-square",
+          "chi2": 44.24,
+          "dof": 3,
+          "p_value": 1.34e-09,
+          "cramers_v": 0.0884
+        },
+        "spearman_turnaround": {
+          "test": "Spearman",
+          "rho": -0.0779,
+          "p_value": 4.4e-09,
+          "n": 5662
+        },
+        "logit_turnaround_per_day": {
+          "term": "turnaround_days",
+          "coef": -0.0779,
+          "odds_ratio": 0.9251,
+          "or_ci_low": 0.9047,
+          "or_ci_high": 0.9459,
+          "p_value": 6.59e-12
+        },
+        "request_date_coverage_lines": 0.4525,
+        "request_date_coverage_decided_quotes": 0.4482,
+        "max_turnaround_excl_migration": 30,
+        "max_turnaround_incl_migration": 835,
+        "fast_bucket_median_days": 2.0,
+        "slow_bucket_median_days": 12.0,
+        "by_product_line": [
+          {
+            "label": "GSD Compressors",
+            "fast": 0.3625,
+            "slow": 0.1667,
+            "n_fast": 811,
+            "n_slow": 120
+          },
+          {
+            "label": "GSD Service Package",
+            "fast": 0.4327,
+            "slow": 0.3679,
+            "n_fast": 735,
+            "n_slow": 106
+          },
+          {
+            "label": "GSD Spare Parts",
+            "fast": 0.4426,
+            "slow": 0.3144,
+            "n_fast": 1412,
+            "n_slow": 229
+          },
+          {
+            "label": "GSD Spare Parts Express",
+            "fast": 0.462,
+            "slow": 0.3419,
+            "n_fast": 710,
+            "n_slow": 117
+          }
+        ]
+      },
+      "breakdowns": {
+        "a_label": "0–3 days",
+        "b_label": "7+ days",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "a_n": 811,
+            "a_win_rate": 0.3625,
+            "b_n": 120,
+            "b_win_rate": 0.1667,
+            "gap_pp": 19.58,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Service Package",
+            "a_n": 735,
+            "a_win_rate": 0.4327,
+            "b_n": 106,
+            "b_win_rate": 0.3679,
+            "gap_pp": 6.47,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "a_n": 1412,
+            "a_win_rate": 0.4426,
+            "b_n": 229,
+            "b_win_rate": 0.3144,
+            "gap_pp": 12.82,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "a_n": 710,
+            "a_win_rate": 0.462,
+            "b_n": 117,
+            "b_win_rate": 0.3419,
+            "gap_pp": 12.01,
+            "small_sample": false
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "a_n": 1711,
+            "a_win_rate": 0.4348,
+            "b_n": 263,
+            "b_win_rate": 0.3042,
+            "gap_pp": 13.07,
+            "small_sample": false
+          },
+          {
+            "segment": "M02",
+            "a_n": 437,
+            "a_win_rate": 0.389,
+            "b_n": 69,
+            "b_win_rate": 0.3333,
+            "gap_pp": 5.57,
+            "small_sample": false
+          },
+          {
+            "segment": "M03",
+            "a_n": 246,
+            "a_win_rate": 0.5122,
+            "b_n": 30,
+            "b_win_rate": 0.2333,
+            "gap_pp": 27.89,
+            "small_sample": false
+          },
+          {
+            "segment": "M04",
+            "a_n": 276,
+            "a_win_rate": 0.4094,
+            "b_n": 46,
+            "b_win_rate": 0.3913,
+            "gap_pp": 1.81,
+            "small_sample": false
+          },
+          {
+            "segment": "M05",
+            "a_n": 133,
+            "a_win_rate": 0.4737,
+            "b_n": 17,
+            "b_win_rate": 0.2353,
+            "gap_pp": null,
+            "small_sample": true
+          },
+          {
+            "segment": "M06",
+            "a_n": 364,
+            "a_win_rate": 0.4148,
+            "b_n": 62,
+            "b_win_rate": 0.2419,
+            "gap_pp": 17.29,
+            "small_sample": false
+          },
+          {
+            "segment": "M07",
+            "a_n": 86,
+            "a_win_rate": 0.2791,
+            "b_n": 15,
+            "b_win_rate": 0.1333,
+            "gap_pp": null,
+            "small_sample": true
+          },
+          {
+            "segment": "M08",
+            "a_n": 415,
+            "a_win_rate": 0.4193,
+            "b_n": 70,
+            "b_win_rate": 0.3143,
+            "gap_pp": 10.5,
+            "small_sample": false
+          }
+        ]
+      },
+      "cannot_say": [
+        "The customer request date is logged on only 45.2% of lines; quotes without it may behave differently.",
+        "We do not know when the competitor answered, so 'whoever answers first wins' cannot be checked directly.",
+        "The 2025-09-12 migration batch shows turnarounds up to 835 days that are an artefact; it is excluded."
+      ],
+      "action": "Set a 3-day target for every quote request and review anything still open after 3 days each morning.",
+      "headline": "Speed wins: answered in 0–3 days, 42.7%; after 11–30 days, 22.2%.",
+      "narrative": "Requests answered within 0–3 days win 42.7%; those that take 11–30 days win 22.2% (p < 0.0001). Each extra day lowers the odds of winning (odds ratio 0.925 per day) even with price, size, product line and account held fixed: the model predicts 42.5% for a 2-day answer and 26.0% for a 12-day answer. Only 44.8% of decided quotes record a request date, and the 2025-09-12 migration batch is left out because its dates are not real.",
+      "verdict": "Confirmed",
+      "tone": "driver",
+      "raw_verdict": "Looks true",
+      "flips": false,
+      "narrative_source": "claude-cache",
+      "template_narrative": "Quotes created within 0–3 days of the customer's request win 42.7%; those taking 11–30 days win 22.2% (p < 0.0001). The effect holds in every product line and after controls: each extra day multiplies the odds of winning by 0.925 (p < 0.0001); with price, size, product line and account held as they are, a 2-day answer predicts 42.5% and a 12-day answer 26.0%. The 2025-09-12 migration batch is excluded because its dates are not real."
+    },
+    {
+      "id": "H4",
+      "ref": "Ref · H4",
+      "pillar": "accounts",
+      "business_title": "Competitor-Leaning Accounts",
+      "belief": "Certain customers prefer competitors",
+      "why_sales_believe": "Some customers ask us to quote but rarely order.",
+      "claim": "Some customers win far less often than their price, product mix and account tier would predict.",
+      "grain": "clean_quotes aggregated per SAP customer (accounts with 20+ decided quotes)",
+      "grain_reason": "Preference for a competitor is a property of the customer; 20 decided quotes is the minimum for a stable rate.",
+      "population": "214 accounts with 20+ decided quotes (12,858 decided quotes).",
+      "raw": {
+        "title": "Spread of account win rates",
+        "a": {
+          "label": "Lowest account (100438)",
+          "n": 31,
+          "win_rate": 0.0323
+        },
+        "b": {
+          "label": "Highest account (101533)",
+          "n": 31,
+          "win_rate": 0.6774
+        },
+        "gap_pp": -64.52
+      },
+      "controlled": {
+        "title": "10 accounts winning significantly less than the model predicts",
+        "a": {
+          "label": "Actual win rate, 10 below-expectation accounts",
+          "n": 434,
+          "win_rate": 0.1659
+        },
+        "b": {
+          "label": "Model-expected rate for the same quotes",
+          "n": 434,
+          "win_rate": 0.3694,
+          "adjusted": true
+        },
+        "gap_pp": -20.35,
+        "method": "Expected wins per account from the quote-level logit (price premium, line count, value, product line, account tier, office). z = (observed − expected) / binomial SD; |z| > 2.58 ≈ p < 0.01."
+      },
+      "chart": {
+        "raw": {
+          "title": "Number of accounts by decided win rate (20+ decided quotes)",
+          "bars": [
+            {
+              "label": "under 20%",
+              "n": 19,
+              "value": 19
+            },
+            {
+              "label": "20–30%",
+              "n": 37,
+              "value": 37
+            },
+            {
+              "label": "30–40%",
+              "n": 55,
+              "value": 55
+            },
+            {
+              "label": "40–50%",
+              "n": 59,
+              "value": 59
+            },
+            {
+              "label": "50–60%",
+              "n": 28,
+              "value": 28
+            },
+            {
+              "label": "60%+",
+              "n": 16,
+              "value": 16
+            }
+          ],
+          "unit": "count",
+          "grain": "quote"
+        },
+        "controlled": {
+          "title": "Accounts furthest below expectation: actual vs expected win rate",
+          "unit": "win_rate_vs_expected",
+          "bars": [
+            {
+              "label": "100438",
+              "n": 31,
+              "win_rate": 0.0323,
+              "expected": 0.3234
+            },
+            {
+              "label": "100049",
+              "n": 57,
+              "win_rate": 0.1579,
+              "expected": 0.3476
+            },
+            {
+              "label": "101571",
+              "n": 31,
+              "win_rate": 0.2581,
+              "expected": 0.5254
+            },
+            {
+              "label": "101159",
+              "n": 34,
+              "win_rate": 0.0882,
+              "expected": 0.3185
+            },
+            {
+              "label": "101291",
+              "n": 67,
+              "win_rate": 0.209,
+              "expected": 0.3743
+            },
+            {
+              "label": "101296",
+              "n": 35,
+              "win_rate": 0.1429,
+              "expected": 0.3636
+            },
+            {
+              "label": "101317",
+              "n": 26,
+              "win_rate": 0.1154,
+              "expected": 0.373
+            },
+            {
+              "label": "101326",
+              "n": 61,
+              "win_rate": 0.2459,
+              "expected": 0.4143
+            },
+            {
+              "label": "101128",
+              "n": 45,
+              "win_rate": 0.1556,
+              "expected": 0.3428
+            },
+            {
+              "label": "101050",
+              "n": 47,
+              "win_rate": 0.1489,
+              "expected": 0.3224
+            }
+          ],
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        }
+      },
+      "stats": {
+        "accounts_tested": 214,
+        "min_win_rate": 0.0323,
+        "min_account": "100438",
+        "max_win_rate": 0.6774,
+        "max_account": "101533",
+        "median_win_rate": 0.3888,
+        "accounts_sig_below": 10,
+        "accounts_sig_above": 7,
+        "quotes_in_sig_below_accounts": 434,
+        "share_of_decided_quotes_sig_below": 0.0327,
+        "overdispersion_chi2": 465.65,
+        "overdispersion_dof": 214,
+        "overdispersion_p": 0.0,
+        "worst_account_z": -3.53,
+        "worst_account_expected_rate": 0.3234,
+        "below_expectation_accounts": [
+          {
+            "sap_customer_id": "100438",
+            "name": "Zephyrine Maritime Co., Ltd.",
+            "n": 31,
+            "win_rate": 0.0323,
+            "expected_rate": 0.3234,
+            "z": -3.53
+          },
+          {
+            "sap_customer_id": "100049",
+            "name": "Ostrander Bulk Fleet Pte. Ltd.",
+            "n": 57,
+            "win_rate": 0.1579,
+            "expected_rate": 0.3476,
+            "z": -3.06
+          },
+          {
+            "sap_customer_id": "101571",
+            "name": "Vantor Carriers Fleet B.V.",
+            "n": 31,
+            "win_rate": 0.2581,
+            "expected_rate": 0.5254,
+            "z": -3.04
+          },
+          {
+            "sap_customer_id": "101159",
+            "name": "Lumen Marine Europe S.A.",
+            "n": 34,
+            "win_rate": 0.0882,
+            "expected_rate": 0.3185,
+            "z": -2.92
+          },
+          {
+            "sap_customer_id": "101291",
+            "name": "Halvard Maritime B.V.",
+            "n": 67,
+            "win_rate": 0.209,
+            "expected_rate": 0.3743,
+            "z": -2.84
+          },
+          {
+            "sap_customer_id": "101296",
+            "name": "Halvard Maritime Asia Inc.",
+            "n": 35,
+            "win_rate": 0.1429,
+            "expected_rate": 0.3636,
+            "z": -2.76
+          },
+          {
+            "sap_customer_id": "101317",
+            "name": "Halvard Maritime Europe A/S",
+            "n": 26,
+            "win_rate": 0.1154,
+            "expected_rate": 0.373,
+            "z": -2.75
+          },
+          {
+            "sap_customer_id": "101326",
+            "name": "Halvard Maritime Management B.V.",
+            "n": 61,
+            "win_rate": 0.2459,
+            "expected_rate": 0.4143,
+            "z": -2.72
+          },
+          {
+            "sap_customer_id": "101128",
+            "name": "Lumen Marine B.V.",
+            "n": 45,
+            "win_rate": 0.1556,
+            "expected_rate": 0.3428,
+            "z": -2.7
+          },
+          {
+            "sap_customer_id": "101050",
+            "name": "Vellmar Lines Chartering Co., Ltd.",
+            "n": 47,
+            "win_rate": 0.1489,
+            "expected_rate": 0.3224,
+            "z": -2.59
+          }
+        ]
+      },
+      "breakdowns": {
+        "a_label": "Accounts sig. below",
+        "b_label": "All accounts",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "n": 82,
+            "win_rate": 0.0488
+          },
+          {
+            "segment": "GSD Service Package",
+            "n": 80,
+            "win_rate": 0.2125
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "n": 186,
+            "win_rate": 0.1989
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "n": 86,
+            "win_rate": 0.1628
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "n": 114,
+            "win_rate": 0.2018
+          },
+          {
+            "segment": "M02",
+            "n": 45,
+            "win_rate": 0.1111
+          },
+          {
+            "segment": "M03",
+            "n": 11,
+            "win_rate": 0.0
+          },
+          {
+            "segment": "M04",
+            "n": 158,
+            "win_rate": 0.2025
+          },
+          {
+            "segment": "M05",
+            "n": 10,
+            "win_rate": 0.1
+          },
+          {
+            "segment": "M06",
+            "n": 15,
+            "win_rate": 0.1333
+          },
+          {
+            "segment": "M07",
+            "n": 5,
+            "win_rate": 0.2
+          },
+          {
+            "segment": "M08",
+            "n": 76,
+            "win_rate": 0.1053
+          }
+        ]
+      },
+      "cannot_say": [
+        "We see that these customers rarely order from us, not who they buy from instead or why.",
+        "A low rate can mean the customer uses our quote as a price benchmark (see H16 'budget quote'), not that they prefer a competitor.",
+        "Accounts with fewer than 20 decided quotes are left out; their rates are too noisy to judge."
+      ],
+      "action": "Review the below-expectation accounts with their key account manager before quoting them again.",
+      "headline": "Confirmed for a short list: 10 accounts win far less than expected.",
+      "narrative": "Across 214 accounts with 20+ decided quotes, win rates range from 3.2% to 67.7%. Part of that spread is price, product mix and account tier, but not all of it: 10 accounts still win significantly less than the model expects, 16.6% actual against 36.9% expected, across 434 decided quotes. That fits customers who use us as a price check before buying elsewhere, but the data cannot prove the motive.",
+      "verdict": "Confirmed",
+      "tone": "driver",
+      "raw_verdict": "Looks true",
+      "flips": false,
+      "narrative_source": "claude-cache",
+      "template_narrative": "Across 214 accounts with 20+ decided quotes, win rates run from 3.2% (account 100438) to 67.7%. Part of that spread is price and product mix, but not all: after the model accounts for both, 10 accounts still win significantly less than expected (16.6% actual vs 36.9% expected), covering 434 decided quotes."
+    },
+    {
+      "id": "H5",
+      "ref": "Ref · H5",
+      "pillar": "product",
+      "business_title": "Aftermarket Copyability of Spare Parts",
+      "belief": "Certain spare-part categories are structurally uncompetitive",
+      "why_sales_believe": "Some kinds of parts are easy to copy and cheap elsewhere.",
+      "claim": "Some part categories, especially easy-to-copy wear parts, are won much less often.",
+      "grain": "clean_part_lines (decided quotes) with the AI part taxonomy",
+      "grain_reason": "Part category is a property of the line; the 177 descriptions were grouped into 29 families and a copyability tier by the audited AI taxonomy.",
+      "population": "60,683 decided part lines in 29 part families.",
+      "raw": {
+        "title": "Lowest-winning part families vs the rest",
+        "a": {
+          "label": "5 lowest-winning part families",
+          "n": 13683,
+          "wins": 3666,
+          "win_rate": 0.2679
+        },
+        "b": {
+          "label": "All other families",
+          "n": 47000,
+          "wins": 16846,
+          "win_rate": 0.3584
+        },
+        "test": "two-proportion z",
+        "gap_pp": -9.05,
+        "z": -19.7,
+        "p_value": 2.35e-86
+      },
+      "controlled": {
+        "title": "Copyable vs proprietary parts, outside the Compressor product line",
+        "a": {
+          "label": "High copyability (outside Compressors)",
+          "n": 25800,
+          "wins": 9323,
+          "win_rate": 0.3614
+        },
+        "b": {
+          "label": "Low copyability (outside Compressors)",
+          "n": 5768,
+          "wins": 2002,
+          "win_rate": 0.3471
+        },
+        "test": "two-proportion z",
+        "gap_pp": 1.43,
+        "z": 2.04,
+        "p_value": 0.0411,
+        "method": "All five lowest families are compressor parts, so the test is repeated outside GSD Compressors, by copyability tier, with a line-level logit controlling for price premium and product line."
+      },
+      "chart": {
+        "raw": {
+          "title": "Line win rate by part family, compressor families highlighted",
+          "bars": [
+            {
+              "label": "Unloader valve",
+              "n": 3018,
+              "win_rate": 0.2611,
+              "highlight": true
+            },
+            {
+              "label": "Piston ring set",
+              "n": 2490,
+              "win_rate": 0.2614,
+              "highlight": true
+            },
+            {
+              "label": "Crankshaft bearing",
+              "n": 2961,
+              "win_rate": 0.2709,
+              "highlight": true
+            },
+            {
+              "label": "Valve plate",
+              "n": 2350,
+              "win_rate": 0.2719,
+              "highlight": true
+            },
+            {
+              "label": "Compressor overhaul kit",
+              "n": 2864,
+              "win_rate": 0.2744,
+              "highlight": true
+            },
+            {
+              "label": "Joystick module",
+              "n": 1859,
+              "win_rate": 0.3319,
+              "highlight": false
+            },
+            {
+              "label": "Roller",
+              "n": 1951,
+              "win_rate": 0.3368,
+              "highlight": false
+            },
+            {
+              "label": "Hydraulic pump",
+              "n": 1823,
+              "win_rate": 0.3406,
+              "highlight": false
+            },
+            {
+              "label": "Compression bar",
+              "n": 2162,
+              "win_rate": 0.3418,
+              "highlight": false
+            },
+            {
+              "label": "Motor contactor",
+              "n": 1662,
+              "win_rate": 0.3424,
+              "highlight": false
+            },
+            {
+              "label": "Bushing",
+              "n": 1804,
+              "win_rate": 0.3481,
+              "highlight": false
+            },
+            {
+              "label": "Wire rope",
+              "n": 2081,
+              "win_rate": 0.3503,
+              "highlight": false
+            },
+            {
+              "label": "Control card",
+              "n": 2126,
+              "win_rate": 0.3518,
+              "highlight": false
+            },
+            {
+              "label": "Hydraulic hose assy",
+              "n": 1819,
+              "win_rate": 0.3535,
+              "highlight": false
+            },
+            {
+              "label": "Hinge pin",
+              "n": 2036,
+              "win_rate": 0.3561,
+              "highlight": false
+            },
+            {
+              "label": "Slip ring unit",
+              "n": 1783,
+              "win_rate": 0.3573,
+              "highlight": false
+            },
+            {
+              "label": "Pressure relief valve",
+              "n": 1851,
+              "win_rate": 0.3576,
+              "highlight": false
+            },
+            {
+              "label": "Hydraulic cylinder seal kit",
+              "n": 1805,
+              "win_rate": 0.3607,
+              "highlight": false
+            },
+            {
+              "label": "O-ring set",
+              "n": 2554,
+              "win_rate": 0.361,
+              "highlight": false
+            },
+            {
+              "label": "Directional valve",
+              "n": 2062,
+              "win_rate": 0.3623,
+              "highlight": false
+            },
+            {
+              "label": "Rubber gasket",
+              "n": 2312,
+              "win_rate": 0.3633,
+              "highlight": false
+            },
+            {
+              "label": "Cleat assembly",
+              "n": 1853,
+              "win_rate": 0.3654,
+              "highlight": false
+            },
+            {
+              "label": "Wire sheave",
+              "n": 1927,
+              "win_rate": 0.3679,
+              "highlight": false
+            },
+            {
+              "label": "Filter element",
+              "n": 1799,
+              "win_rate": 0.368,
+              "highlight": false
+            },
+            {
+              "label": "Brake lining",
+              "n": 1698,
+              "win_rate": 0.3681,
+              "highlight": false
+            },
+            {
+              "label": "Bearing pad",
+              "n": 1888,
+              "win_rate": 0.3697,
+              "highlight": false
+            },
+            {
+              "label": "Wheel assembly",
+              "n": 1929,
+              "win_rate": 0.3748,
+              "highlight": false
+            },
+            {
+              "label": "Limit switch",
+              "n": 1833,
+              "win_rate": 0.3835,
+              "highlight": false
+            },
+            {
+              "label": "Hatch cover packing",
+              "n": 2383,
+              "win_rate": 0.3836,
+              "highlight": false
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "line",
+          "baseline": 0.338,
+          "baseline_label": "Part-line baseline"
+        },
+        "controlled": {
+          "title": "Line win rate by copyability tier, outside Compressors",
+          "bars": [
+            {
+              "label": "High - Commodity/Wear",
+              "n": 25800,
+              "wins": 9323,
+              "win_rate": 0.3614
+            },
+            {
+              "label": "Medium",
+              "n": 15432,
+              "wins": 5521,
+              "win_rate": 0.3578
+            },
+            {
+              "label": "Low - Proprietary/Complex",
+              "n": 5768,
+              "wins": 2002,
+              "win_rate": 0.3471
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "line",
+          "baseline": 0.338,
+          "baseline_label": "Part-line baseline"
+        }
+      },
+      "stats": {
+        "families": 29,
+        "bottom5_families": [
+          "Unloader valve",
+          "Piston ring set",
+          "Crankshaft bearing",
+          "Valve plate",
+          "Compressor overhaul kit"
+        ],
+        "bottom5_all_compressor_share": 1.0,
+        "non_compressor_family_min": 0.3319,
+        "non_compressor_family_max": 0.3836,
+        "raw_tier_compare": {
+          "a": {
+            "label": "High copyability (all lines)",
+            "n": 33504,
+            "wins": 11399,
+            "win_rate": 0.3402
+          },
+          "b": {
+            "label": "Low copyability (all lines)",
+            "n": 5768,
+            "wins": 2002,
+            "win_rate": 0.3471
+          },
+          "test": "two-proportion z",
+          "gap_pp": -0.69,
+          "z": -1.01,
+          "p_value": 0.31
+        },
+        "controlled_test": {
+          "test": "chi-square",
+          "chi2": 4.22,
+          "dof": 2,
+          "p_value": 0.121,
+          "cramers_v": 0.0095
+        },
+        "logit_high_vs_medium_nc": {
+          "term": "C(copyability_tier, Treatment('Medium'))[T.High - Commodity/Wear]",
+          "coef": 0.0159,
+          "odds_ratio": 1.016,
+          "or_ci_low": 0.9738,
+          "or_ci_high": 1.06,
+          "p_value": 0.463
+        },
+        "logit_low_vs_medium_nc": {
+          "term": "C(copyability_tier, Treatment('Medium'))[T.Low - Proprietary/Complex]",
+          "coef": -0.0472,
+          "odds_ratio": 0.9539,
+          "or_ci_low": 0.8944,
+          "or_ci_high": 1.0174,
+          "p_value": 0.151
+        }
+      },
+      "breakdowns": {
+        "a_label": "High copyability",
+        "b_label": "Low copyability",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "a_n": 7704,
+            "a_win_rate": 0.2695,
+            "b_n": 0,
+            "b_win_rate": null,
+            "gap_pp": null,
+            "small_sample": true
+          },
+          {
+            "segment": "GSD Service Package",
+            "a_n": 6498,
+            "a_win_rate": 0.3512,
+            "b_n": 1488,
+            "b_win_rate": 0.3548,
+            "gap_pp": -0.37,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "a_n": 12628,
+            "a_win_rate": 0.3612,
+            "b_n": 2798,
+            "b_win_rate": 0.3438,
+            "gap_pp": 1.74,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "a_n": 6674,
+            "a_win_rate": 0.3716,
+            "b_n": 1482,
+            "b_win_rate": 0.3455,
+            "gap_pp": 2.61,
+            "small_sample": false
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "a_n": 15807,
+            "a_win_rate": 0.35,
+            "b_n": 2774,
+            "b_win_rate": 0.3453,
+            "gap_pp": 0.47,
+            "small_sample": false
+          },
+          {
+            "segment": "M02",
+            "a_n": 3839,
+            "a_win_rate": 0.3233,
+            "b_n": 722,
+            "b_win_rate": 0.3186,
+            "gap_pp": 0.47,
+            "small_sample": false
+          },
+          {
+            "segment": "M03",
+            "a_n": 2237,
+            "a_win_rate": 0.3733,
+            "b_n": 373,
+            "b_win_rate": 0.4477,
+            "gap_pp": -7.45,
+            "small_sample": false
+          },
+          {
+            "segment": "M04",
+            "a_n": 2445,
+            "a_win_rate": 0.3207,
+            "b_n": 476,
+            "b_win_rate": 0.3655,
+            "gap_pp": -4.49,
+            "small_sample": false
+          },
+          {
+            "segment": "M05",
+            "a_n": 1127,
+            "a_win_rate": 0.331,
+            "b_n": 187,
+            "b_win_rate": 0.3209,
+            "gap_pp": 1.01,
+            "small_sample": false
+          },
+          {
+            "segment": "M06",
+            "a_n": 3662,
+            "a_win_rate": 0.3495,
+            "b_n": 607,
+            "b_win_rate": 0.3509,
+            "gap_pp": -0.14,
+            "small_sample": false
+          },
+          {
+            "segment": "M07",
+            "a_n": 886,
+            "a_win_rate": 0.2573,
+            "b_n": 54,
+            "b_win_rate": 0.2778,
+            "gap_pp": -2.04,
+            "small_sample": false
+          },
+          {
+            "segment": "M08",
+            "a_n": 3501,
+            "a_win_rate": 0.3213,
+            "b_n": 575,
+            "b_win_rate": 0.3217,
+            "gap_pp": -0.04,
+            "small_sample": false
+          }
+        ]
+      },
+      "cannot_say": [
+        "Copyability is a judgement made by the AI taxonomy (rationale per family in mappings/part_taxonomy.json), not a measured market fact.",
+        "We cannot see which competitor won or whether it sold a copied part.",
+        "The compressor families are only sold in the Compressor product line, so 'compressor parts' and 'compressor business' cannot be separated."
+      ],
+      "action": "Stop treating wear parts as a lost cause; put the effort into the Compressor line, where the real gap is.",
+      "headline": "Myth: easy-to-copy wear parts win as often as proprietary parts.",
+      "narrative": "The five weakest part families are all Compressor parts (26.8% vs 35.8% for the rest), which makes some categories look uncompetitive. Outside Compressors the pattern disappears: copyable wear parts win 36.1% and proprietary parts 34.7%, and every non-compressor family sits between 33.2% and 38.4%. With price and product line controlled, neither tier differs from the middle tier (p = 0.46 and p = 0.15).",
+      "verdict": "Myth / Confounded",
+      "tone": "myth",
+      "raw_verdict": "Looks true",
+      "flips": true,
+      "narrative_source": "claude-cache",
+      "template_narrative": "The five lowest-winning part families all belong to the Compressor line and win 26.8% against 35.8% for the rest, which looks like proof that some categories are uncompetitive. Outside Compressors the pattern disappears: easy-to-copy wear parts win 36.1% and proprietary parts 34.7% (if anything, copyable parts do slightly better), and every non-compressor family sits between 33.2% and 38.4%. With price and product line controlled, no copyability tier differs from the middle tier (p = 0.15 for proprietary parts). The problem is the product line, not how easy a part is to copy."
+    },
+    {
+      "id": "H6",
+      "ref": "Ref · H6",
+      "pillar": "scope",
+      "business_title": "Line-Item Complexity",
+      "belief": "Complex quotes are harder to win",
+      "why_sales_believe": "Quotes with many lines take longer and are compared item by item.",
+      "claim": "Quotes with more part lines are won less often.",
+      "grain": "clean_quotes (decided)",
+      "grain_reason": "Complexity is a property of the quote; charges (freight, handling, documents) are not counted as lines.",
+      "population": "13,262 decided quotes.",
+      "raw": {
+        "title": "Number of part lines on the quote",
+        "a": {
+          "label": "11+ part lines",
+          "n": 1130,
+          "wins": 363,
+          "win_rate": 0.3212
+        },
+        "b": {
+          "label": "1 part line",
+          "n": 2967,
+          "wins": 1303,
+          "win_rate": 0.4392
+        },
+        "test": "two-proportion z",
+        "gap_pp": -11.79,
+        "z": -6.87,
+        "p_value": 6.53e-12
+      },
+      "controlled": {
+        "title": "Model-adjusted: line count changed, value, price, product line and account kept as observed",
+        "a": {
+          "label": "Model: every quote with 13 part lines",
+          "n": 13262,
+          "win_rate": 0.3455,
+          "adjusted": true
+        },
+        "b": {
+          "label": "Model: every quote with 1 part line",
+          "n": 13262,
+          "win_rate": 0.4516,
+          "adjusted": true
+        },
+        "gap_pp": -10.62,
+        "p_value": 2.46e-08,
+        "adjusted": true,
+        "method": "Quote-level logistic regression with log2(part lines), log2(total value), same-part price premium, product line, account tier and sales office. Adjusted rates = average predicted win probability with every quote set to 1 line vs the median of the 11+ group."
+      },
+      "chart": {
+        "raw": {
+          "title": "Quote win rate by number of part lines",
+          "bars": [
+            {
+              "label": "1 line",
+              "n": 2967,
+              "wins": 1303,
+              "win_rate": 0.4392
+            },
+            {
+              "label": "2–3 lines",
+              "n": 4007,
+              "wins": 1669,
+              "win_rate": 0.4165
+            },
+            {
+              "label": "4–5 lines",
+              "n": 2357,
+              "wins": 941,
+              "win_rate": 0.3992
+            },
+            {
+              "label": "6–10 lines",
+              "n": 2801,
+              "wins": 1059,
+              "win_rate": 0.3781
+            },
+            {
+              "label": "11+ lines",
+              "n": 1130,
+              "wins": 363,
+              "win_rate": 0.3212
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        },
+        "controlled": {
+          "title": "1-line vs 11+-line win rate inside each quote-value quintile",
+          "bars": [
+            {
+              "label": "Value Q1 · 1 line",
+              "n": 1808,
+              "win_rate": 0.4502
+            },
+            {
+              "label": "Value Q2 · 1 line",
+              "n": 662,
+              "win_rate": 0.435
+            },
+            {
+              "label": "Value Q3 · 1 line",
+              "n": 302,
+              "win_rate": 0.4106
+            },
+            {
+              "label": "Value Q4 · 1 line",
+              "n": 132,
+              "win_rate": 0.4242
+            },
+            {
+              "label": "Value Q5 · 1 line",
+              "n": 63,
+              "win_rate": 0.3333
+            },
+            {
+              "label": "Value Q4 · 11+ lines",
+              "n": 206,
+              "win_rate": 0.3544
+            },
+            {
+              "label": "Value Q5 · 11+ lines",
+              "n": 907,
+              "win_rate": 0.3131
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        }
+      },
+      "stats": {
+        "raw_test": {
+          "test": "chi-square",
+          "chi2": 57.94,
+          "dof": 4,
+          "p_value": 7.84e-12,
+          "cramers_v": 0.0661
+        },
+        "spearman_lines": {
+          "test": "Spearman",
+          "rho": -0.0639,
+          "p_value": 1.7e-13,
+          "n": 13262
+        },
+        "logit_log2_lines_raw": {
+          "term": "log2_lines",
+          "coef": -0.1114,
+          "odds_ratio": 0.8945,
+          "or_ci_low": 0.8692,
+          "or_ci_high": 0.9206,
+          "p_value": 3.06e-14
+        },
+        "logit_log2_lines_controlled": {
+          "term": "log2_lines",
+          "coef": -0.1261,
+          "odds_ratio": 0.8816,
+          "or_ci_low": 0.8433,
+          "or_ci_high": 0.9215,
+          "p_value": 2.46e-08
+        },
+        "many_lines_median": 13.0,
+        "within_value_quintiles": [
+          {
+            "value_quintile": 1,
+            "one_line": 0.4502,
+            "n_one": 1808,
+            "many": null,
+            "n_many": 0
+          },
+          {
+            "value_quintile": 2,
+            "one_line": 0.435,
+            "n_one": 662,
+            "many": null,
+            "n_many": 0
+          },
+          {
+            "value_quintile": 3,
+            "one_line": 0.4106,
+            "n_one": 302,
+            "many": 0.3529,
+            "n_many": 17
+          },
+          {
+            "value_quintile": 4,
+            "one_line": 0.4242,
+            "n_one": 132,
+            "many": 0.3544,
+            "n_many": 206
+          },
+          {
+            "value_quintile": 5,
+            "one_line": 0.3333,
+            "n_one": 63,
+            "many": 0.3131,
+            "n_many": 907
+          }
+        ]
+      },
+      "breakdowns": {
+        "a_label": "1 line",
+        "b_label": "11+ lines",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "a_n": 632,
+            "a_win_rate": 0.3592,
+            "b_n": 241,
+            "b_win_rate": 0.2365,
+            "gap_pp": 12.27,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Service Package",
+            "a_n": 602,
+            "a_win_rate": 0.4867,
+            "b_n": 221,
+            "b_win_rate": 0.3348,
+            "gap_pp": 15.19,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "a_n": 1133,
+            "a_win_rate": 0.4545,
+            "b_n": 415,
+            "b_win_rate": 0.3446,
+            "gap_pp": 11.0,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "a_n": 600,
+            "a_win_rate": 0.4467,
+            "b_n": 253,
+            "b_win_rate": 0.3518,
+            "gap_pp": 9.49,
+            "small_sample": false
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "a_n": 1421,
+            "a_win_rate": 0.456,
+            "b_n": 529,
+            "b_win_rate": 0.3327,
+            "gap_pp": 12.33,
+            "small_sample": false
+          },
+          {
+            "segment": "M02",
+            "a_n": 326,
+            "a_win_rate": 0.4294,
+            "b_n": 120,
+            "b_win_rate": 0.3083,
+            "gap_pp": 12.11,
+            "small_sample": false
+          },
+          {
+            "segment": "M03",
+            "a_n": 193,
+            "a_win_rate": 0.487,
+            "b_n": 78,
+            "b_win_rate": 0.4487,
+            "gap_pp": 3.83,
+            "small_sample": false
+          },
+          {
+            "segment": "M04",
+            "a_n": 207,
+            "a_win_rate": 0.3768,
+            "b_n": 76,
+            "b_win_rate": 0.25,
+            "gap_pp": 12.68,
+            "small_sample": false
+          },
+          {
+            "segment": "M05",
+            "a_n": 88,
+            "a_win_rate": 0.4091,
+            "b_n": 40,
+            "b_win_rate": 0.225,
+            "gap_pp": 18.41,
+            "small_sample": false
+          },
+          {
+            "segment": "M06",
+            "a_n": 297,
+            "a_win_rate": 0.4478,
+            "b_n": 137,
+            "b_win_rate": 0.3431,
+            "gap_pp": 10.47,
+            "small_sample": false
+          },
+          {
+            "segment": "M07",
+            "a_n": 62,
+            "a_win_rate": 0.3548,
+            "b_n": 32,
+            "b_win_rate": 0.2188,
+            "gap_pp": 13.61,
+            "small_sample": false
+          },
+          {
+            "segment": "M08",
+            "a_n": 373,
+            "a_win_rate": 0.4075,
+            "b_n": 118,
+            "b_win_rate": 0.2797,
+            "gap_pp": 12.78,
+            "small_sample": false
+          }
+        ]
+      },
+      "cannot_say": [
+        "Line count is a proxy for complexity; we do not know how many lines the customer compared item by item.",
+        "Won quotes are often only partly ordered (see Data Trust: partial wins), so 'won' does not mean every line converted."
+      ],
+      "action": "Give every quote with 11+ part lines a named owner and a scheduled follow-up call.",
+      "headline": "More lines, lower odds: 1 line wins 43.9%, 11+ lines 32.1%.",
+      "narrative": "Single-line quotes win 43.9%; quotes with 11 or more part lines win 32.1% (p < 0.0001). This survives the controls: each doubling of part lines lowers the odds of winning (odds ratio 0.88) with value, price, product line and account held fixed. The model predicts 45.2% for a 1-line quote and 34.5% for a 13-line quote.",
+      "verdict": "Confirmed",
+      "tone": "driver",
+      "raw_verdict": "Looks true",
+      "flips": false,
+      "narrative_source": "claude-cache",
+      "template_narrative": "Single-line quotes win 43.9%; quotes with 11 or more part lines win 32.1% (p < 0.0001). Unlike quote value, this survives the controls: each doubling of part lines multiplies the odds of winning by 0.88 (p < 0.0001) even with value, price, product line and account held fixed. Holding everything else as observed, the model predicts 45.2% for a 1-line quote and 34.5% for a 13-line quote."
+    },
+    {
+      "id": "H7",
+      "ref": "Ref · H7",
+      "pillar": "product",
+      "business_title": "Shipboard Portfolio Coverage",
+      "belief": "We don't offer enough of the portfolio",
+      "why_sales_believe": "Customers want one supplier for everything on the ship.",
+      "claim": "Ships where we cover more of the installed equipment are won more often (customers want one supplier).",
+      "grain": "clean_quotes (decided) with ship equipment aggregated per IMO before joining",
+      "grain_reason": "Portfolio coverage is a property of the ship; equipment counts are aggregated per imo_number first, so no quote is duplicated.",
+      "population": "13,262 decided quotes on 1,376 ships.",
+      "raw": {
+        "title": "Ships with more MacGregor equipment types",
+        "a": {
+          "label": "Ships with 3 MacGregor equipment types",
+          "n": 3124,
+          "wins": 1059,
+          "win_rate": 0.339
+        },
+        "b": {
+          "label": "Ships with 2 types",
+          "n": 10138,
+          "wins": 4276,
+          "win_rate": 0.4218
+        },
+        "test": "two-proportion z",
+        "gap_pp": -8.28,
+        "z": -8.25,
+        "p_value": 1.57e-16
+      },
+      "controlled": {
+        "title": "Same comparison outside the Compressor product line",
+        "a": {
+          "label": "3 types (non-compressor quotes)",
+          "n": 920,
+          "wins": 366,
+          "win_rate": 0.3978
+        },
+        "b": {
+          "label": "2 types (non-compressor quotes)",
+          "n": 9360,
+          "wins": 4024,
+          "win_rate": 0.4299
+        },
+        "test": "two-proportion z",
+        "gap_pp": -3.21,
+        "z": -1.88,
+        "p_value": 0.0604,
+        "method": "Every 3-type ship carries an air compressor, so 3-type ships attract compressor quotes. Re-tested outside GSD Compressors and in the quote-level logit with product line and other controls."
+      },
+      "chart": {
+        "raw": {
+          "title": "Quote win rate by equipment types on the ship",
+          "bars": [
+            {
+              "label": "2 types",
+              "n": 10138,
+              "wins": 4276,
+              "win_rate": 0.4218
+            },
+            {
+              "label": "3 types",
+              "n": 3124,
+              "wins": 1059,
+              "win_rate": 0.339
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        },
+        "controlled": {
+          "title": "Same, outside Compressors",
+          "bars": [
+            {
+              "label": "2 types",
+              "n": 9360,
+              "wins": 4024,
+              "win_rate": 0.4299
+            },
+            {
+              "label": "3 types",
+              "n": 920,
+              "wins": 366,
+              "win_rate": 0.3978
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        }
+      },
+      "stats": {
+        "three_type_ships": 338,
+        "share_three_type_ships_with_air_compressor": 1.0,
+        "compressor_quote_share_2_types": 0.0767,
+        "compressor_quote_share_3_types": 0.7055,
+        "logit_eq3_raw": {
+          "term": "eq3",
+          "coef": -0.3523,
+          "odds_ratio": 0.703,
+          "or_ci_low": 0.6465,
+          "or_ci_high": 0.7646,
+          "p_value": 1.88e-16
+        },
+        "logit_eq3_controlled": {
+          "term": "eq3",
+          "coef": -0.1071,
+          "odds_ratio": 0.8985,
+          "or_ci_low": 0.8032,
+          "or_ci_high": 1.005,
+          "p_value": 0.0612
+        },
+        "equipment_types_in_registry": 11
+      },
+      "breakdowns": {
+        "a_label": "2 types",
+        "b_label": "3 types",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "a_n": 778,
+            "a_win_rate": 0.3239,
+            "b_n": 2204,
+            "b_win_rate": 0.3144,
+            "gap_pp": 0.95,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Service Package",
+            "a_n": 2357,
+            "a_win_rate": 0.4289,
+            "b_n": 230,
+            "b_win_rate": 0.4043,
+            "gap_pp": 2.46,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "a_n": 4622,
+            "a_win_rate": 0.4269,
+            "b_n": 458,
+            "b_win_rate": 0.4039,
+            "gap_pp": 2.29,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "a_n": 2381,
+            "a_win_rate": 0.4368,
+            "b_n": 232,
+            "b_win_rate": 0.3793,
+            "gap_pp": 5.75,
+            "small_sample": false
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "a_n": 4808,
+            "a_win_rate": 0.4332,
+            "b_n": 1485,
+            "b_win_rate": 0.338,
+            "gap_pp": 9.52,
+            "small_sample": false
+          },
+          {
+            "segment": "M02",
+            "a_n": 1235,
+            "a_win_rate": 0.413,
+            "b_n": 297,
+            "b_win_rate": 0.2997,
+            "gap_pp": 11.33,
+            "small_sample": false
+          },
+          {
+            "segment": "M03",
+            "a_n": 652,
+            "a_win_rate": 0.4693,
+            "b_n": 223,
+            "b_win_rate": 0.3274,
+            "gap_pp": 14.2,
+            "small_sample": false
+          },
+          {
+            "segment": "M04",
+            "a_n": 804,
+            "a_win_rate": 0.3905,
+            "b_n": 172,
+            "b_win_rate": 0.314,
+            "gap_pp": 7.66,
+            "small_sample": false
+          },
+          {
+            "segment": "M05",
+            "a_n": 323,
+            "a_win_rate": 0.4025,
+            "b_n": 112,
+            "b_win_rate": 0.3482,
+            "gap_pp": 5.43,
+            "small_sample": false
+          },
+          {
+            "segment": "M06",
+            "a_n": 1007,
+            "a_win_rate": 0.432,
+            "b_n": 360,
+            "b_win_rate": 0.3583,
+            "gap_pp": 7.36,
+            "small_sample": false
+          },
+          {
+            "segment": "M07",
+            "a_n": 248,
+            "a_win_rate": 0.3306,
+            "b_n": 85,
+            "b_win_rate": 0.2588,
+            "gap_pp": 7.18,
+            "small_sample": false
+          },
+          {
+            "segment": "M08",
+            "a_n": 1061,
+            "a_win_rate": 0.3921,
+            "b_n": 390,
+            "b_win_rate": 0.3872,
+            "gap_pp": 0.49,
+            "small_sample": false
+          }
+        ]
+      },
+      "cannot_say": [
+        "installed_equipment lists only MacGregor equipment; we cannot see the rest of the ship or what other suppliers already serve it.",
+        "Every ship has 2 or 3 types, so there is no 'one supplier for everything' group to compare against."
+      ],
+      "action": "Do not bundle extra equipment into a quote to 'cover the ship'; nothing in the data says it helps.",
+      "headline": "Confounded: every ship with 3 equipment types carries an air compressor.",
+      "narrative": "Quotes for ships with three MacGregor equipment types win 33.9% against 42.2% for two-type ships, which looks like a coverage penalty. But 100% of three-type ships carry an air compressor, so their quotes are mostly Compressor quotes, the weakest product line. Outside Compressors the gap shrinks to 3.2 pp and is not significant (p = 0.061).",
+      "verdict": "Myth / Confounded",
+      "tone": "myth",
+      "raw_verdict": "Looks true",
+      "flips": true,
+      "narrative_source": "claude-cache",
+      "template_narrative": "Quotes for ships with three MacGregor equipment types win 33.9% against 42.2% for two-type ships. But 100% of three-type ships carry an air compressor, so they attract the weak Compressor line. Outside Compressors the gap shrinks to 3.2 pp, and with product line controlled the odds ratio is 0.90 (p = 0.061)."
+    },
+    {
+      "id": "H8",
+      "ref": "Ref · H8",
+      "pillar": "scope",
+      "business_title": "Total Quote Value (EUR Size Illusion)",
+      "belief": "Large quotes have lower win probability",
+      "why_sales_believe": "Big orders get tendered and negotiated harder.",
+      "claim": "Larger quotes (by EUR value) have a lower win probability.",
+      "grain": "clean_quotes (decided)",
+      "grain_reason": "Quote value is the sum of all lines on the quote.",
+      "population": "13,262 decided quotes.",
+      "raw": {
+        "title": "Total quote value in EUR",
+        "a": {
+          "label": "Largest fifth of quotes (EUR)",
+          "n": 2653,
+          "wins": 926,
+          "win_rate": 0.349
+        },
+        "b": {
+          "label": "Smallest fifth (EUR)",
+          "n": 2653,
+          "wins": 1180,
+          "win_rate": 0.4448
+        },
+        "test": "two-proportion z",
+        "gap_pp": -9.57,
+        "z": -7.13,
+        "p_value": 1.03e-12
+      },
+      "controlled": {
+        "title": "Model-adjusted: value changed, line count, price, product line and account kept as observed",
+        "a": {
+          "label": "Model: every quote worth €23,289",
+          "n": 13262,
+          "win_rate": 0.4061,
+          "adjusted": true
+        },
+        "b": {
+          "label": "Model: every quote worth €572",
+          "n": 13262,
+          "win_rate": 0.3981,
+          "adjusted": true
+        },
+        "gap_pp": 0.81,
+        "p_value": 0.622,
+        "adjusted": true,
+        "p_value_model": 0.622,
+        "method": "Bigger quotes usually have more lines. The logit includes log2(value) and log2(lines) together. Adjusted rates = average predicted win probability with every quote set to the median value of the smallest vs the largest fifth."
+      },
+      "chart": {
+        "raw": {
+          "title": "Quote win rate by total value (quintiles)",
+          "bars": [
+            {
+              "label": "Q1 · €9 to €1,203",
+              "n": 2653,
+              "wins": 1180,
+              "win_rate": 0.4448
+            },
+            {
+              "label": "Q2 · €1,203 to €3,272",
+              "n": 2652,
+              "wins": 1147,
+              "win_rate": 0.4325
+            },
+            {
+              "label": "Q3 · €3,272 to €6,984",
+              "n": 2652,
+              "wins": 1058,
+              "win_rate": 0.3989
+            },
+            {
+              "label": "Q4 · €6,984 to €14,723",
+              "n": 2652,
+              "wins": 1024,
+              "win_rate": 0.3861
+            },
+            {
+              "label": "Q5 · €14,723 to €299,217",
+              "n": 2653,
+              "wins": 926,
+              "win_rate": 0.349
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        },
+        "controlled": {
+          "title": "Model-adjusted win rate at each value quintile (lines, price, product line, account as observed)",
+          "bars": [
+            {
+              "label": "Q1 · €9 to €1,203",
+              "n": 2653,
+              "win_rate": 0.3981,
+              "adjusted": true
+            },
+            {
+              "label": "Q2 · €1,203 to €3,272",
+              "n": 2652,
+              "win_rate": 0.4009,
+              "adjusted": true
+            },
+            {
+              "label": "Q3 · €3,272 to €6,984",
+              "n": 2652,
+              "win_rate": 0.4027,
+              "adjusted": true
+            },
+            {
+              "label": "Q4 · €6,984 to €14,723",
+              "n": 2652,
+              "win_rate": 0.4043,
+              "adjusted": true
+            },
+            {
+              "label": "Q5 · €14,723 to €299,217",
+              "n": 2653,
+              "win_rate": 0.4061,
+              "adjusted": true
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        }
+      },
+      "stats": {
+        "raw_test": {
+          "test": "chi-square",
+          "chi2": 64.28,
+          "dof": 4,
+          "p_value": 3.65e-13,
+          "cramers_v": 0.0696
+        },
+        "logit_log2_value_raw": {
+          "term": "log2_value",
+          "coef": -0.0719,
+          "odds_ratio": 0.9306,
+          "or_ci_low": 0.9151,
+          "or_ci_high": 0.9463,
+          "p_value": 4.04e-17
+        },
+        "logit_log2_value_controlled": {
+          "term": "log2_value",
+          "coef": 0.0066,
+          "odds_ratio": 1.0066,
+          "or_ci_low": 0.9805,
+          "or_ci_high": 1.0334,
+          "p_value": 0.622
+        },
+        "lr_test_value": {
+          "test": "likelihood ratio",
+          "lr_stat": 0.24,
+          "dof": 1,
+          "p_value": 0.622
+        },
+        "spearman_value_vs_lines": {
+          "test": "Spearman",
+          "rho": 0.7491,
+          "p_value": 0.0,
+          "n": 13262
+        },
+        "single_line_compare": {
+          "a": {
+            "label": "Largest fifth (1-line quotes only)",
+            "n": 594,
+            "wins": 239,
+            "win_rate": 0.4024
+          },
+          "b": {
+            "label": "Smallest fifth (1-line quotes only)",
+            "n": 594,
+            "wins": 291,
+            "win_rate": 0.4899
+          },
+          "test": "two-proportion z",
+          "gap_pp": -8.75,
+          "z": -3.04,
+          "p_value": 0.00241
+        },
+        "smallest_fifth_median_eur": 571.56,
+        "largest_fifth_median_eur": 23289.13
+      },
+      "breakdowns": {
+        "a_label": "Smallest fifth",
+        "b_label": "Largest fifth",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "a_n": 413,
+            "a_win_rate": 0.3777,
+            "b_n": 914,
+            "b_win_rate": 0.2954,
+            "gap_pp": 8.23,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Service Package",
+            "a_n": 575,
+            "a_win_rate": 0.4765,
+            "b_n": 436,
+            "b_win_rate": 0.4083,
+            "gap_pp": 6.83,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "a_n": 1112,
+            "a_win_rate": 0.4424,
+            "b_n": 850,
+            "b_win_rate": 0.3624,
+            "gap_pp": 8.01,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "a_n": 553,
+            "a_win_rate": 0.4665,
+            "b_n": 453,
+            "b_win_rate": 0.3753,
+            "gap_pp": 9.13,
+            "small_sample": false
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "a_n": 1278,
+            "a_win_rate": 0.4601,
+            "b_n": 1238,
+            "b_win_rate": 0.3586,
+            "gap_pp": 10.15,
+            "small_sample": false
+          },
+          {
+            "segment": "M02",
+            "a_n": 290,
+            "a_win_rate": 0.4448,
+            "b_n": 290,
+            "b_win_rate": 0.3414,
+            "gap_pp": 10.34,
+            "small_sample": false
+          },
+          {
+            "segment": "M03",
+            "a_n": 179,
+            "a_win_rate": 0.486,
+            "b_n": 175,
+            "b_win_rate": 0.3886,
+            "gap_pp": 9.75,
+            "small_sample": false
+          },
+          {
+            "segment": "M04",
+            "a_n": 192,
+            "a_win_rate": 0.349,
+            "b_n": 194,
+            "b_win_rate": 0.3402,
+            "gap_pp": 0.88,
+            "small_sample": false
+          },
+          {
+            "segment": "M05",
+            "a_n": 89,
+            "a_win_rate": 0.3933,
+            "b_n": 86,
+            "b_win_rate": 0.3372,
+            "gap_pp": 5.6,
+            "small_sample": false
+          },
+          {
+            "segment": "M06",
+            "a_n": 249,
+            "a_win_rate": 0.4699,
+            "b_n": 293,
+            "b_win_rate": 0.3379,
+            "gap_pp": 13.2,
+            "small_sample": false
+          },
+          {
+            "segment": "M07",
+            "a_n": 48,
+            "a_win_rate": 0.3333,
+            "b_n": 101,
+            "b_win_rate": 0.2673,
+            "gap_pp": 6.6,
+            "small_sample": false
+          },
+          {
+            "segment": "M08",
+            "a_n": 328,
+            "a_win_rate": 0.4299,
+            "b_n": 276,
+            "b_win_rate": 0.3406,
+            "gap_pp": 8.93,
+            "small_sample": false
+          }
+        ]
+      },
+      "cannot_say": [
+        "We cannot see whether large quotes were formally tendered; 'negotiated harder' is not recorded.",
+        "Value and line count are strongly linked, so the data supports 'many lines' as the risk, not 'big euros'."
+      ],
+      "action": "Never discount a quote just because it is large; manage it by its line count and its price premium.",
+      "headline": "Size illusion: euro value has no effect once line count is known.",
+      "narrative": "The largest fifth of quotes wins 34.9% against 44.5% for the smallest, so big quotes look hard to win. But big quotes are big because they have more lines (Spearman rho 0.75). Hold line count, price, product line and account fixed and value stops mattering (odds ratio 1.01 per doubling, p = 0.62): the model predicts 39.8% for a €572 quote and 40.6% for a €23,289 quote.",
+      "verdict": "Myth / Confounded",
+      "tone": "myth",
+      "raw_verdict": "Looks true",
+      "flips": true,
+      "narrative_source": "claude-cache",
+      "template_narrative": "The largest fifth of quotes wins 34.9% against 44.5% for the smallest, so big quotes look harder to win. Big quotes simply have more lines (Spearman rho 0.75). With line count, price, product line and account held fixed, value has an odds ratio of 1.01 per doubling (p = 0.62): no effect. The model predicts 39.8% for a €572 quote and 40.6% for a €23,289 quote with the same lines, price and customer."
+    },
+    {
+      "id": "H9",
+      "ref": "Ref · H9",
+      "pillar": "accounts",
+      "business_title": "Account Tier & Repeat Relationship",
+      "belief": "Existing customer relationships increase win rate",
+      "why_sales_believe": "Customers who know us keep buying from us.",
+      "claim": "Customers with a stronger relationship (higher account tier, more past wins) are won more often.",
+      "grain": "clean_quotes (decided)",
+      "grain_reason": "Account tier and prior wins are properties of the customer at the time of the quote.",
+      "population": "13,262 decided quotes; prior wins = won quotes of the same SAP customer created on an earlier day.",
+      "raw": {
+        "title": "Key-account tier",
+        "a": {
+          "label": "Unclassified accounts",
+          "n": 4507,
+          "wins": 1515,
+          "win_rate": 0.3361
+        },
+        "b": {
+          "label": "A · Priority accounts",
+          "n": 1144,
+          "wins": 611,
+          "win_rate": 0.5341
+        },
+        "test": "two-proportion z",
+        "gap_pp": -19.79,
+        "z": -12.34,
+        "p_value": 5.34e-35
+      },
+      "controlled": {
+        "title": "Model-adjusted: tier changed, price, size, product line and office kept as observed",
+        "a": {
+          "label": "Model: every quote to an unclassified account",
+          "n": 13262,
+          "win_rate": 0.3552,
+          "adjusted": true
+        },
+        "b": {
+          "label": "Model: every quote to an A · Priority account",
+          "n": 13262,
+          "win_rate": 0.5162,
+          "adjusted": true
+        },
+        "gap_pp": -16.11,
+        "p_value": 0.0,
+        "adjusted": true,
+        "method": "Tier coefficients from the quote-level logit (reference tier C; LR test for tier as a whole) and a second model adding log(1 + prior wins). Adjusted rates = average predicted win probability with every quote assigned to the tier."
+      },
+      "chart": {
+        "raw": {
+          "title": "Quote win rate by account tier",
+          "bars": [
+            {
+              "label": "A · Priority",
+              "n": 1144,
+              "wins": 611,
+              "win_rate": 0.5341
+            },
+            {
+              "label": "B · Grow",
+              "n": 2138,
+              "wins": 987,
+              "win_rate": 0.4616
+            },
+            {
+              "label": "C · Recurring",
+              "n": 4573,
+              "wins": 1911,
+              "win_rate": 0.4179
+            },
+            {
+              "label": "D · Account",
+              "n": 900,
+              "wins": 311,
+              "win_rate": 0.3456
+            },
+            {
+              "label": "Unclassified",
+              "n": 4507,
+              "wins": 1515,
+              "win_rate": 0.3361
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        },
+        "controlled": {
+          "title": "Quote win rate by number of earlier wins with the same customer",
+          "bars": [
+            {
+              "label": "0 prior wins",
+              "n": 699,
+              "wins": 241,
+              "win_rate": 0.3448
+            },
+            {
+              "label": "1–2",
+              "n": 1367,
+              "wins": 471,
+              "win_rate": 0.3446
+            },
+            {
+              "label": "3–5",
+              "n": 1856,
+              "wins": 661,
+              "win_rate": 0.3561
+            },
+            {
+              "label": "6–10",
+              "n": 2310,
+              "wins": 884,
+              "win_rate": 0.3827
+            },
+            {
+              "label": "11+",
+              "n": 7030,
+              "wins": 3078,
+              "win_rate": 0.4378
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        }
+      },
+      "stats": {
+        "raw_test": {
+          "test": "chi-square",
+          "chi2": 212.66,
+          "dof": 4,
+          "p_value": 7.11e-45,
+          "cramers_v": 0.1266
+        },
+        "logit_tier_vs_C": {
+          "A": {
+            "term": "C(account_tier, Treatment('C'))[T.A]",
+            "coef": 0.456,
+            "odds_ratio": 1.5778,
+            "or_ci_low": 1.379,
+            "or_ci_high": 1.8052,
+            "p_value": 3.2e-11
+          },
+          "B": {
+            "term": "C(account_tier, Treatment('C'))[T.B]",
+            "coef": 0.2053,
+            "odds_ratio": 1.2279,
+            "or_ci_low": 1.1019,
+            "or_ci_high": 1.3683,
+            "p_value": 0.000202
+          },
+          "D": {
+            "term": "C(account_tier, Treatment('C'))[T.D]",
+            "coef": -0.3356,
+            "odds_ratio": 0.7149,
+            "or_ci_low": 0.6135,
+            "or_ci_high": 0.8332,
+            "p_value": 1.73e-05
+          },
+          "Unclassified": {
+            "term": "C(account_tier, Treatment('C'))[T.Unclassified]",
+            "coef": -0.2309,
+            "odds_ratio": 0.7938,
+            "or_ci_low": 0.7248,
+            "or_ci_high": 0.8693,
+            "p_value": 6.35e-07
+          }
+        },
+        "lr_test_tier": {
+          "test": "likelihood ratio",
+          "lr_stat": 148.34,
+          "dof": 4,
+          "p_value": 0.0
+        },
+        "prior_wins_compare": {
+          "a": {
+            "label": "0 prior wins",
+            "n": 699,
+            "wins": 241,
+            "win_rate": 0.3448
+          },
+          "b": {
+            "label": "11+ prior wins",
+            "n": 7030,
+            "wins": 3078,
+            "win_rate": 0.4378
+          },
+          "test": "two-proportion z",
+          "gap_pp": -9.31,
+          "z": -4.74,
+          "p_value": 2.13e-06
+        },
+        "logit_prior_wins": {
+          "term": "log1p_prior_wins",
+          "coef": 0.1125,
+          "odds_ratio": 1.1191,
+          "or_ci_low": 1.0871,
+          "or_ci_high": 1.152,
+          "p_value": 3.07e-14
+        },
+        "mean_rel_price_by_tier": {
+          "A": 0.9906,
+          "B": 0.9882,
+          "C": 0.989,
+          "D": 0.9877,
+          "Unclassified": 1.0383
+        },
+        "prior_wins_test": {
+          "test": "chi-square",
+          "chi2": 85.65,
+          "dof": 4,
+          "p_value": 1.11e-17,
+          "cramers_v": 0.0804
+        }
+      },
+      "breakdowns": {
+        "a_label": "A · Priority",
+        "b_label": "Unclassified",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "a_n": 227,
+            "a_win_rate": 0.4405,
+            "b_n": 1044,
+            "b_win_rate": 0.2739,
+            "gap_pp": 16.66,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Service Package",
+            "a_n": 242,
+            "a_win_rate": 0.5041,
+            "b_n": 872,
+            "b_win_rate": 0.3452,
+            "gap_pp": 15.89,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "a_n": 435,
+            "a_win_rate": 0.5793,
+            "b_n": 1718,
+            "b_win_rate": 0.3568,
+            "gap_pp": 22.25,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "a_n": 240,
+            "a_win_rate": 0.5708,
+            "b_n": 873,
+            "b_win_rate": 0.3608,
+            "gap_pp": 21.0,
+            "small_sample": false
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "a_n": 725,
+            "a_win_rate": 0.5559,
+            "b_n": 2028,
+            "b_win_rate": 0.356,
+            "gap_pp": 19.98,
+            "small_sample": false
+          },
+          {
+            "segment": "M02",
+            "a_n": 90,
+            "a_win_rate": 0.5444,
+            "b_n": 840,
+            "b_win_rate": 0.3357,
+            "gap_pp": 20.87,
+            "small_sample": false
+          },
+          {
+            "segment": "M03",
+            "a_n": 157,
+            "a_win_rate": 0.4713,
+            "b_n": 230,
+            "b_win_rate": 0.2913,
+            "gap_pp": 18.0,
+            "small_sample": false
+          },
+          {
+            "segment": "M04",
+            "a_n": 19,
+            "a_win_rate": 0.5263,
+            "b_n": 183,
+            "b_win_rate": 0.3005,
+            "gap_pp": null,
+            "small_sample": true
+          },
+          {
+            "segment": "M05",
+            "a_n": 22,
+            "a_win_rate": 0.7273,
+            "b_n": 202,
+            "b_win_rate": 0.3267,
+            "gap_pp": null,
+            "small_sample": true
+          },
+          {
+            "segment": "M06",
+            "a_n": 51,
+            "a_win_rate": 0.4314,
+            "b_n": 302,
+            "b_win_rate": 0.3576,
+            "gap_pp": 7.38,
+            "small_sample": false
+          },
+          {
+            "segment": "M07",
+            "a_n": 32,
+            "a_win_rate": 0.4062,
+            "b_n": 121,
+            "b_win_rate": 0.2727,
+            "gap_pp": 13.35,
+            "small_sample": false
+          },
+          {
+            "segment": "M08",
+            "a_n": 48,
+            "a_win_rate": 0.5,
+            "b_n": 601,
+            "b_win_rate": 0.3028,
+            "gap_pp": 19.72,
+            "small_sample": false
+          }
+        ]
+      },
+      "cannot_say": [
+        "The account classification is today's; we do not know each customer's tier on the day of each quote.",
+        "Prior wins only count quotes in this extract (from 2023); older history is invisible.",
+        "Tier is partly a result of winning: customers become Priority accounts because they buy from us."
+      ],
+      "action": "Protect Priority accounts, and quote unclassified customers at the same-part benchmark, not above it.",
+      "headline": "Relationships matter: Priority accounts win 53.4%, unclassified 33.6%.",
+      "narrative": "Priority (A) accounts win 53.4% of decided quotes and unclassified customers 33.6%; customers with 11+ earlier wins convert 43.8% against 34.5% for first-time buyers. Part of the tier gap is our own pricing: unclassified customers are quoted at 1.038× the same-part median, A accounts at 0.991×. With price and mix held as observed, the model still predicts 51.6% for Priority and 35.5% for unclassified accounts.",
+      "verdict": "Confirmed",
+      "tone": "driver",
+      "raw_verdict": "Looks true",
+      "flips": false,
+      "narrative_source": "claude-cache",
+      "template_narrative": "Priority (A) accounts win 53.4% of decided quotes; unclassified customers win 33.6%. Customers with 11+ earlier wins convert 43.8% against 34.5% for first-time buyers. Part of the gap is price: unclassified customers are quoted at 1.038× the same-part median against 0.991× for A accounts. With price and mix held as observed, the model still predicts 51.6% for Priority and 35.5% for unclassified accounts."
+    },
+    {
+      "id": "H10",
+      "ref": "Ref · H10",
+      "pillar": "accounts",
+      "business_title": "Salesperson & Team Performance",
+      "belief": "Some salespeople perform differently",
+      "why_sales_believe": "Win rates seem to depend on who handles the quote.",
+      "claim": "Win rates depend on who handles the quote.",
+      "grain": "clean_quotes (decided); sales_group = most frequent group on the quote's lines",
+      "grain_reason": "There is no salesperson field. sales_group is the closest proxy, but it changes between lines on most quotes.",
+      "population": "13,262 decided quotes across 16 sales groups.",
+      "raw": {
+        "title": "Sales group (team) win rates",
+        "a": {
+          "label": "Lowest team (M07-A)",
+          "n": 215,
+          "wins": 64,
+          "win_rate": 0.2977
+        },
+        "b": {
+          "label": "Highest team (M06-B)",
+          "n": 563,
+          "wins": 246,
+          "win_rate": 0.4369
+        },
+        "test": "two-proportion z",
+        "gap_pp": -13.93,
+        "z": -3.55,
+        "p_value": 0.000388
+      },
+      "controlled": {
+        "title": "Model-adjusted: same two teams once price, size, product line, account and office are accounted for",
+        "a": {
+          "label": "Model: every quote handled by M07-A",
+          "n": 13262,
+          "win_rate": 0.3551,
+          "adjusted": true
+        },
+        "b": {
+          "label": "Model: every quote handled by M06-B",
+          "n": 13262,
+          "win_rate": 0.4318,
+          "adjusted": true
+        },
+        "gap_pp": -7.67,
+        "p_value": 0.282,
+        "adjusted": true,
+        "method": "Likelihood-ratio test: quote-level logit with office (plant) vs with sales group in its place (each group belongs to one office, so this tests the extra team-within-office variation). Adjusted rates = average predicted win probability with every quote assigned to the team."
+      },
+      "chart": {
+        "raw": {
+          "title": "Quote win rate by sales group",
+          "bars": [
+            {
+              "label": "M01-A",
+              "n": 3754,
+              "wins": 1563,
+              "win_rate": 0.4164
+            },
+            {
+              "label": "M01-B",
+              "n": 2539,
+              "wins": 1022,
+              "win_rate": 0.4025
+            },
+            {
+              "label": "M02-A",
+              "n": 904,
+              "wins": 366,
+              "win_rate": 0.4049
+            },
+            {
+              "label": "M02-B",
+              "n": 628,
+              "wins": 233,
+              "win_rate": 0.371
+            },
+            {
+              "label": "M03-A",
+              "n": 532,
+              "wins": 230,
+              "win_rate": 0.4323
+            },
+            {
+              "label": "M03-B",
+              "n": 343,
+              "wins": 149,
+              "win_rate": 0.4344
+            },
+            {
+              "label": "M04-A",
+              "n": 585,
+              "wins": 230,
+              "win_rate": 0.3932
+            },
+            {
+              "label": "M04-B",
+              "n": 391,
+              "wins": 138,
+              "win_rate": 0.3529
+            },
+            {
+              "label": "M05-A",
+              "n": 245,
+              "wins": 102,
+              "win_rate": 0.4163
+            },
+            {
+              "label": "M05-B",
+              "n": 190,
+              "wins": 67,
+              "win_rate": 0.3526
+            },
+            {
+              "label": "M06-A",
+              "n": 804,
+              "wins": 318,
+              "win_rate": 0.3955
+            },
+            {
+              "label": "M06-B",
+              "n": 563,
+              "wins": 246,
+              "win_rate": 0.4369
+            },
+            {
+              "label": "M07-A",
+              "n": 215,
+              "wins": 64,
+              "win_rate": 0.2977
+            },
+            {
+              "label": "M07-B",
+              "n": 118,
+              "wins": 40,
+              "win_rate": 0.339
+            },
+            {
+              "label": "M08-A",
+              "n": 873,
+              "wins": 328,
+              "win_rate": 0.3757
+            },
+            {
+              "label": "M08-B",
+              "n": 578,
+              "wins": 239,
+              "win_rate": 0.4135
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        },
+        "controlled": {
+          "title": "Quote win rate by key account manager (account-level, not quote handler)",
+          "bars": [
+            {
+              "label": "KAM 1",
+              "n": 2065,
+              "wins": 875,
+              "win_rate": 0.4237
+            },
+            {
+              "label": "KAM 2",
+              "n": 786,
+              "wins": 327,
+              "win_rate": 0.416
+            },
+            {
+              "label": "KAM 3",
+              "n": 192,
+              "wins": 69,
+              "win_rate": 0.3594
+            },
+            {
+              "label": "KAM 4",
+              "n": 854,
+              "wins": 398,
+              "win_rate": 0.466
+            },
+            {
+              "label": "KAM 5",
+              "n": 48,
+              "wins": 18,
+              "win_rate": 0.375
+            },
+            {
+              "label": "KAM 6",
+              "n": 958,
+              "wins": 387,
+              "win_rate": 0.404
+            },
+            {
+              "label": "KAM 7",
+              "n": 1762,
+              "wins": 857,
+              "win_rate": 0.4864
+            },
+            {
+              "label": "KAM 8",
+              "n": 436,
+              "wins": 165,
+              "win_rate": 0.3784
+            },
+            {
+              "label": "KAM 9",
+              "n": 663,
+              "wins": 286,
+              "win_rate": 0.4314
+            },
+            {
+              "label": "KAM 10",
+              "n": 421,
+              "wins": 202,
+              "win_rate": 0.4798
+            },
+            {
+              "label": "KAM 12",
+              "n": 570,
+              "wins": 236,
+              "win_rate": 0.414
+            },
+            {
+              "label": "No KAM",
+              "n": 4507,
+              "wins": 1515,
+              "win_rate": 0.3361
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        }
+      },
+      "stats": {
+        "sales_groups": 16,
+        "share_quotes_with_multiple_sales_groups": 0.7076,
+        "lr_test_sales_group": {
+          "test": "likelihood ratio",
+          "lr_stat": 9.77,
+          "dof": 8,
+          "p_value": 0.282
+        },
+        "lr_test_key_account_manager": {
+          "test": "likelihood ratio",
+          "lr_stat": 28.36,
+          "dof": 11,
+          "p_value": 0.00285
+        },
+        "raw_test": {
+          "test": "chi-square",
+          "chi2": 33.03,
+          "dof": 15,
+          "p_value": 0.00465,
+          "cramers_v": 0.0499
+        },
+        "salesperson_field_present": false,
+        "sales_group_min_rate": 0.2977,
+        "sales_group_max_rate": 0.4369,
+        "n_sales_group_terms_p_below_005": 1
+      },
+      "breakdowns": {
+        "a_label": "Team",
+        "b_label": "",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "n": 2982,
+            "win_rate": 0.3169
+          },
+          {
+            "segment": "GSD Service Package",
+            "n": 2587,
+            "win_rate": 0.4267
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "n": 5080,
+            "win_rate": 0.4248
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "n": 2613,
+            "win_rate": 0.4317
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "n": 6293,
+            "win_rate": 0.4108
+          },
+          {
+            "segment": "M02",
+            "n": 1532,
+            "win_rate": 0.391
+          },
+          {
+            "segment": "M03",
+            "n": 875,
+            "win_rate": 0.4331
+          },
+          {
+            "segment": "M04",
+            "n": 976,
+            "win_rate": 0.377
+          },
+          {
+            "segment": "M05",
+            "n": 435,
+            "win_rate": 0.3885
+          },
+          {
+            "segment": "M06",
+            "n": 1367,
+            "win_rate": 0.4126
+          },
+          {
+            "segment": "M07",
+            "n": 333,
+            "win_rate": 0.3123
+          },
+          {
+            "segment": "M08",
+            "n": 1451,
+            "win_rate": 0.3908
+          }
+        ]
+      },
+      "cannot_say": [
+        "The export has no salesperson ID, so individual performance cannot be measured at all.",
+        "sales_group changes between lines on 71% of quotes, so it does not identify one owner per quote.",
+        "key_account_manager belongs to the customer group, not to the person who prepared the quote."
+      ],
+      "action": "Add the quote owner to the SAP and Salesforce export before judging anyone's performance.",
+      "headline": "Cannot test: the export has no salesperson ID.",
+      "narrative": "Without a salesperson field, individual performance cannot be measured. The closest proxy, 16 sales groups, ranges from 29.8% to 43.7%, but adding the group to a model that already holds price, size, product line, account and office does not improve it (p = 0.28), and the group changes between lines on 71% of quotes. Key account manager groups do differ (p = 0.003), but a KAM owns a set of customers, so that mixes the person with the accounts.",
+      "verdict": "Cannot test",
+      "tone": "cannot",
+      "raw_verdict": "Looks true",
+      "flips": false,
+      "narrative_source": "claude-cache",
+      "template_narrative": "There is no salesperson field in the data. The closest proxy, the 16 sales groups, ranges from 29.8% to 43.7%, but once price, size, product line, account tier and office are in the model, adding sales group does not improve it (p = 0.28). The group also changes between lines on 71% of quotes, so it is not a quote owner. Key account manager groups do differ (p = 0.003), but a KAM is tied to the customers they own, so that mixes the person with the accounts."
+    },
+    {
+      "id": "H11",
+      "ref": "Ref · H11",
+      "pillar": "product",
+      "business_title": "Compressor Product-Line Gap",
+      "belief": "We are structurally uncompetitive on certain products",
+      "why_sales_believe": "Some product lines lose no matter what we do.",
+      "claim": "One product line loses no matter what we do.",
+      "grain": "clean_quotes (decided) and clean_part_lines",
+      "grain_reason": "Product line (service_package) is set per quote; line-level rates are shown as a cross-check.",
+      "population": "13,262 decided quotes; 60,683 decided part lines.",
+      "raw": {
+        "title": "Compressors vs every other product line (quote level)",
+        "a": {
+          "label": "GSD Compressors",
+          "n": 2982,
+          "wins": 945,
+          "win_rate": 0.3169
+        },
+        "b": {
+          "label": "All other product lines",
+          "n": 10280,
+          "wins": 4390,
+          "win_rate": 0.427
+        },
+        "test": "two-proportion z",
+        "gap_pp": -11.01,
+        "z": -10.8,
+        "p_value": 3.48e-27
+      },
+      "controlled": {
+        "title": "Model-adjusted: product line changed, price, size, account and office kept as observed",
+        "a": {
+          "label": "Model: every quote as a Compressor quote",
+          "n": 13262,
+          "win_rate": 0.3184,
+          "adjusted": true
+        },
+        "b": {
+          "label": "Model: every quote as a standard Spare Parts quote",
+          "n": 13262,
+          "win_rate": 0.425,
+          "adjusted": true
+        },
+        "gap_pp": -10.66,
+        "p_value": 1.24e-20,
+        "adjusted": true,
+        "odds_ratio_model": 0.6196,
+        "p_value_model": 1.24e-20,
+        "method": "Compressor coefficient in the quote-level logit (reference: GSD Spare Parts). Adjusted rates = average predicted win probability with every quote assigned to the product line. Compressor parts are not priced higher than other parts, so price does not explain the gap."
+      },
+      "chart": {
+        "raw": {
+          "title": "Quote win rate by product line",
+          "bars": [
+            {
+              "label": "GSD Spare Parts",
+              "n": 5080,
+              "wins": 2158,
+              "win_rate": 0.4248
+            },
+            {
+              "label": "GSD Spare Parts Express",
+              "n": 2613,
+              "wins": 1128,
+              "win_rate": 0.4317
+            },
+            {
+              "label": "GSD Service Package",
+              "n": 2587,
+              "wins": 1104,
+              "win_rate": 0.4267
+            },
+            {
+              "label": "GSD Compressors",
+              "n": 2982,
+              "wins": 945,
+              "win_rate": 0.3169
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        },
+        "controlled": {
+          "title": "Line win rate by product line",
+          "bars": [
+            {
+              "label": "GSD Spare Parts",
+              "n": 22941,
+              "wins": 8222,
+              "win_rate": 0.3584
+            },
+            {
+              "label": "GSD Spare Parts Express",
+              "n": 12168,
+              "wins": 4450,
+              "win_rate": 0.3657
+            },
+            {
+              "label": "GSD Service Package",
+              "n": 11891,
+              "wins": 4174,
+              "win_rate": 0.351
+            },
+            {
+              "label": "GSD Compressors",
+              "n": 13683,
+              "wins": 3666,
+              "win_rate": 0.2679
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "line",
+          "baseline": 0.338,
+          "baseline_label": "Part-line baseline"
+        }
+      },
+      "stats": {
+        "raw_test": {
+          "test": "chi-square",
+          "chi2": 116.96,
+          "dof": 3,
+          "p_value": 3.48e-25,
+          "cramers_v": 0.0939
+        },
+        "logit_compressors_vs_spare_parts": {
+          "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Compressors]",
+          "coef": -0.4787,
+          "odds_ratio": 0.6196,
+          "or_ci_low": 0.5602,
+          "or_ci_high": 0.6853,
+          "p_value": 1.24e-20
+        },
+        "line_level_compare": {
+          "a": {
+            "label": "Compressor part lines",
+            "n": 13683,
+            "wins": 3666,
+            "win_rate": 0.2679
+          },
+          "b": {
+            "label": "Other part lines",
+            "n": 47000,
+            "wins": 16846,
+            "win_rate": 0.3584
+          },
+          "test": "two-proportion z",
+          "gap_pp": -9.05,
+          "z": -19.7,
+          "p_value": 2.35e-86
+        },
+        "mean_rel_price_compressors": 1.0041,
+        "mean_rel_price_other": 1.0056,
+        "compressor_gap_by_plant": [
+          {
+            "segment": "M01",
+            "a_n": 1345,
+            "a_win_rate": 0.3123,
+            "b_n": 4948,
+            "b_win_rate": 0.4376,
+            "gap_pp": -12.53,
+            "small_sample": false
+          },
+          {
+            "segment": "M02",
+            "a_n": 281,
+            "a_win_rate": 0.3167,
+            "b_n": 1251,
+            "b_win_rate": 0.4077,
+            "gap_pp": -9.09,
+            "small_sample": false
+          },
+          {
+            "segment": "M03",
+            "a_n": 196,
+            "a_win_rate": 0.3367,
+            "b_n": 679,
+            "b_win_rate": 0.461,
+            "gap_pp": -12.42,
+            "small_sample": false
+          },
+          {
+            "segment": "M04",
+            "a_n": 167,
+            "a_win_rate": 0.2814,
+            "b_n": 809,
+            "b_win_rate": 0.3968,
+            "gap_pp": -11.53,
+            "small_sample": false
+          },
+          {
+            "segment": "M05",
+            "a_n": 91,
+            "a_win_rate": 0.3187,
+            "b_n": 344,
+            "b_win_rate": 0.407,
+            "gap_pp": -8.83,
+            "small_sample": false
+          },
+          {
+            "segment": "M06",
+            "a_n": 305,
+            "a_win_rate": 0.3148,
+            "b_n": 1062,
+            "b_win_rate": 0.4407,
+            "gap_pp": -12.59,
+            "small_sample": false
+          },
+          {
+            "segment": "M07",
+            "a_n": 252,
+            "a_win_rate": 0.2698,
+            "b_n": 81,
+            "b_win_rate": 0.4444,
+            "gap_pp": -17.46,
+            "small_sample": false
+          },
+          {
+            "segment": "M08",
+            "a_n": 345,
+            "a_win_rate": 0.3768,
+            "b_n": 1106,
+            "b_win_rate": 0.3951,
+            "gap_pp": -1.83,
+            "small_sample": false
+          }
+        ],
+        "lost_line_rejections_compressors": {
+          "Y1 Price too high": 0.3987,
+          "Y2 Delivery time too long": 0.2718,
+          "Y9 Validity expired": 0.2063,
+          "Y8 Lost to competitor": 0.1232
+        },
+        "lost_line_rejections_other": {
+          "Y1 Price too high": 0.3951,
+          "Y2 Delivery time too long": 0.2655,
+          "Y9 Validity expired": 0.2062,
+          "Y8 Lost to competitor": 0.1332
+        },
+        "compressor_share_of_decided_quotes": 0.2249
+      },
+      "breakdowns": {
+        "a_label": "Compressors",
+        "b_label": "Other lines",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "n": 2982,
+            "win_rate": 0.3169
+          },
+          {
+            "segment": "GSD Service Package",
+            "n": 2587,
+            "win_rate": 0.4267
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "n": 5080,
+            "win_rate": 0.4248
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "n": 2613,
+            "win_rate": 0.4317
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "a_n": 1345,
+            "a_win_rate": 0.3123,
+            "b_n": 4948,
+            "b_win_rate": 0.4376,
+            "gap_pp": -12.53,
+            "small_sample": false
+          },
+          {
+            "segment": "M02",
+            "a_n": 281,
+            "a_win_rate": 0.3167,
+            "b_n": 1251,
+            "b_win_rate": 0.4077,
+            "gap_pp": -9.09,
+            "small_sample": false
+          },
+          {
+            "segment": "M03",
+            "a_n": 196,
+            "a_win_rate": 0.3367,
+            "b_n": 679,
+            "b_win_rate": 0.461,
+            "gap_pp": -12.42,
+            "small_sample": false
+          },
+          {
+            "segment": "M04",
+            "a_n": 167,
+            "a_win_rate": 0.2814,
+            "b_n": 809,
+            "b_win_rate": 0.3968,
+            "gap_pp": -11.53,
+            "small_sample": false
+          },
+          {
+            "segment": "M05",
+            "a_n": 91,
+            "a_win_rate": 0.3187,
+            "b_n": 344,
+            "b_win_rate": 0.407,
+            "gap_pp": -8.83,
+            "small_sample": false
+          },
+          {
+            "segment": "M06",
+            "a_n": 305,
+            "a_win_rate": 0.3148,
+            "b_n": 1062,
+            "b_win_rate": 0.4407,
+            "gap_pp": -12.59,
+            "small_sample": false
+          },
+          {
+            "segment": "M07",
+            "a_n": 252,
+            "a_win_rate": 0.2698,
+            "b_n": 81,
+            "b_win_rate": 0.4444,
+            "gap_pp": -17.46,
+            "small_sample": false
+          },
+          {
+            "segment": "M08",
+            "a_n": 345,
+            "a_win_rate": 0.3768,
+            "b_n": 1106,
+            "b_win_rate": 0.3951,
+            "gap_pp": -1.83,
+            "small_sample": false
+          }
+        ]
+      },
+      "cannot_say": [
+        "The data shows that Compressors lose more, not why: competitor strength, part quality or customer base are not recorded.",
+        "Compressor parts are only sold in this product line, so 'compressor parts' and 'compressor business' are the same group."
+      ],
+      "action": "Run a dedicated compressor review (competitor prices, lead times, customer list) instead of generic price cuts.",
+      "headline": "Confirmed: Compressors win 31.7% of quotes against 42.7% elsewhere.",
+      "narrative": "GSD Compressors wins 31.7% of decided quotes against 42.7% for all other product lines, and 26.8% vs 35.8% at line level. It is not a pricing artefact: compressor parts are quoted at 1.004× the same-part median, the same as other parts at 1.006×. With every control in place, the model predicts 31.8% if every quote were a Compressor quote and 42.5% if every quote were standard spare parts (p < 0.0001).",
+      "verdict": "Confirmed",
+      "tone": "driver",
+      "raw_verdict": "Looks true",
+      "flips": false,
+      "narrative_source": "claude-cache",
+      "template_narrative": "GSD Compressors wins 31.7% of decided quotes against 42.7% for all other product lines (26.8% vs 35.8% at line level). It is not a pricing artefact: compressor parts are quoted at 1.004× the same-part median, the same as other parts (1.006×). With all controls the odds of winning a compressor quote are 0.62× those of a standard spare-parts quote (p < 0.0001)."
+    },
+    {
+      "id": "H12",
+      "ref": "Ref · H12",
+      "pillar": "scope",
+      "business_title": "Compounding Risk Factors",
+      "belief": "Combinations of factors drive losses",
+      "why_sales_believe": "It is never just one thing: e.g. a big, complex quote that is also late.",
+      "claim": "Losses come from combinations of factors that make each other worse.",
+      "grain": "clean_quotes (decided, with request date, migration batch excluded)",
+      "grain_reason": "All three factors (turnaround, price premium, line count) are quote properties; turnaround is only known where the request date was logged.",
+      "population": "5,662 decided quotes with a usable turnaround.",
+      "raw": {
+        "title": "Best vs worst combination of speed, price and complexity",
+        "a": {
+          "label": "Slow + above-median price + complex",
+          "n": 490,
+          "wins": 140,
+          "win_rate": 0.2857
+        },
+        "b": {
+          "label": "Fast + fair price + simple",
+          "n": 1025,
+          "wins": 534,
+          "win_rate": 0.521
+        },
+        "test": "two-proportion z",
+        "gap_pp": -23.53,
+        "z": -8.62,
+        "p_value": 6.72e-18
+      },
+      "controlled": {
+        "title": "Model-adjusted with product line, account and office held as observed",
+        "a": {
+          "label": "Model: all 3 risk factors",
+          "n": 5662,
+          "win_rate": 0.2749,
+          "adjusted": true
+        },
+        "b": {
+          "label": "Model: none of the 3",
+          "n": 5662,
+          "win_rate": 0.5081,
+          "adjusted": true
+        },
+        "gap_pp": -23.32,
+        "p_value": 0.0,
+        "adjusted": true,
+        "p_value_interaction": 0.763,
+        "method": "Additive logit (slow, over-priced, complex + product line, account tier, office). Adjusted rates switch all three factors on vs off for every quote. A full three-way interaction model is compared with the additive one by likelihood-ratio test on the 4 interaction terms."
+      },
+      "chart": {
+        "raw": {
+          "title": "Quote win rate by number of risk factors",
+          "bars": [
+            {
+              "label": "0 risk factors",
+              "n": 1025,
+              "wins": 534,
+              "win_rate": 0.521
+            },
+            {
+              "label": "1 risk factor",
+              "n": 2295,
+              "wins": 953,
+              "win_rate": 0.4153
+            },
+            {
+              "label": "2 risk factors",
+              "n": 1852,
+              "wins": 643,
+              "win_rate": 0.3472
+            },
+            {
+              "label": "All 3 risk factors",
+              "n": 490,
+              "wins": 140,
+              "win_rate": 0.2857
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        },
+        "controlled": {
+          "title": "All 8 combinations (slow = >3 days, over-priced = above same-part median, complex = >3 part lines)",
+          "bars": [
+            {
+              "label": "fast + fair price + simple",
+              "n": 1025,
+              "win_rate": 0.521
+            },
+            {
+              "label": "fast + fair price + complex",
+              "n": 855,
+              "win_rate": 0.4573
+            },
+            {
+              "label": "slow + fair price + simple",
+              "n": 525,
+              "win_rate": 0.4229
+            },
+            {
+              "label": "slow + fair price + complex",
+              "n": 491,
+              "win_rate": 0.3951
+            },
+            {
+              "label": "fast + over-priced + simple",
+              "n": 915,
+              "win_rate": 0.3716
+            },
+            {
+              "label": "fast + over-priced + complex",
+              "n": 873,
+              "win_rate": 0.3436
+            },
+            {
+              "label": "slow + over-priced + simple",
+              "n": 488,
+              "win_rate": 0.3053
+            },
+            {
+              "label": "slow + over-priced + complex",
+              "n": 490,
+              "win_rate": 0.2857
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        }
+      },
+      "stats": {
+        "raw_test": {
+          "test": "chi-square",
+          "chi2": 112.81,
+          "dof": 3,
+          "p_value": 2.73e-24,
+          "cramers_v": 0.1412
+        },
+        "definitions": {
+          "slow_days_over": 3,
+          "price_premium_over": 1.0,
+          "complex_lines_over": 3
+        },
+        "additive_model": {
+          "slow": {
+            "term": "slow",
+            "coef": -0.3244,
+            "odds_ratio": 0.723,
+            "or_ci_low": 0.6444,
+            "or_ci_high": 0.8111,
+            "p_value": 3.29e-08
+          },
+          "over": {
+            "term": "over",
+            "coef": -0.5194,
+            "odds_ratio": 0.5949,
+            "or_ci_low": 0.5328,
+            "or_ci_high": 0.6642,
+            "p_value": 2.61e-20
+          },
+          "complex": {
+            "term": "complex",
+            "coef": -0.1786,
+            "odds_ratio": 0.8364,
+            "or_ci_low": 0.7499,
+            "or_ci_high": 0.9329,
+            "p_value": 0.00134
+          }
+        },
+        "lr_test_interactions": {
+          "test": "likelihood ratio",
+          "lr_stat": 1.85,
+          "dof": 4,
+          "p_value": 0.763
+        },
+        "lr_test_three_factors_joint": {
+          "test": "likelihood ratio",
+          "lr_stat": 129.89,
+          "dof": 3,
+          "p_value": 0.0
+        },
+        "combinations": [
+          {
+            "label": "fast + fair price + simple",
+            "n": 1025,
+            "win_rate": 0.521
+          },
+          {
+            "label": "fast + fair price + complex",
+            "n": 855,
+            "win_rate": 0.4573
+          },
+          {
+            "label": "slow + fair price + simple",
+            "n": 525,
+            "win_rate": 0.4229
+          },
+          {
+            "label": "slow + fair price + complex",
+            "n": 491,
+            "win_rate": 0.3951
+          },
+          {
+            "label": "fast + over-priced + simple",
+            "n": 915,
+            "win_rate": 0.3716
+          },
+          {
+            "label": "fast + over-priced + complex",
+            "n": 873,
+            "win_rate": 0.3436
+          },
+          {
+            "label": "slow + over-priced + simple",
+            "n": 488,
+            "win_rate": 0.3053
+          },
+          {
+            "label": "slow + over-priced + complex",
+            "n": 490,
+            "win_rate": 0.2857
+          }
+        ]
+      },
+      "breakdowns": {
+        "a_label": "0 risk factors",
+        "b_label": "All 3",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "a_n": 233,
+            "a_win_rate": 0.4592,
+            "b_n": 101,
+            "b_win_rate": 0.2079,
+            "gap_pp": 25.13,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Service Package",
+            "a_n": 213,
+            "a_win_rate": 0.507,
+            "b_n": 103,
+            "b_win_rate": 0.2816,
+            "gap_pp": 22.55,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "a_n": 384,
+            "a_win_rate": 0.5495,
+            "b_n": 183,
+            "b_win_rate": 0.3279,
+            "gap_pp": 22.16,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "a_n": 195,
+            "a_win_rate": 0.5538,
+            "b_n": 103,
+            "b_win_rate": 0.2913,
+            "gap_pp": 26.26,
+            "small_sample": false
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "a_n": 478,
+            "a_win_rate": 0.5586,
+            "b_n": 240,
+            "b_win_rate": 0.2875,
+            "gap_pp": 27.11,
+            "small_sample": false
+          },
+          {
+            "segment": "M02",
+            "a_n": 127,
+            "a_win_rate": 0.4567,
+            "b_n": 65,
+            "b_win_rate": 0.3231,
+            "gap_pp": 13.36,
+            "small_sample": false
+          },
+          {
+            "segment": "M03",
+            "a_n": 70,
+            "a_win_rate": 0.5429,
+            "b_n": 24,
+            "b_win_rate": 0.2083,
+            "gap_pp": null,
+            "small_sample": true
+          },
+          {
+            "segment": "M04",
+            "a_n": 89,
+            "a_win_rate": 0.4494,
+            "b_n": 33,
+            "b_win_rate": 0.303,
+            "gap_pp": 14.64,
+            "small_sample": false
+          },
+          {
+            "segment": "M05",
+            "a_n": 32,
+            "a_win_rate": 0.5312,
+            "b_n": 15,
+            "b_win_rate": 0.3333,
+            "gap_pp": null,
+            "small_sample": true
+          },
+          {
+            "segment": "M06",
+            "a_n": 96,
+            "a_win_rate": 0.4792,
+            "b_n": 47,
+            "b_win_rate": 0.2979,
+            "gap_pp": 18.13,
+            "small_sample": false
+          },
+          {
+            "segment": "M07",
+            "a_n": 20,
+            "a_win_rate": 0.3,
+            "b_n": 14,
+            "b_win_rate": 0.2143,
+            "gap_pp": null,
+            "small_sample": true
+          },
+          {
+            "segment": "M08",
+            "a_n": 113,
+            "a_win_rate": 0.5487,
+            "b_n": 52,
+            "b_win_rate": 0.25,
+            "gap_pp": 29.87,
+            "small_sample": false
+          }
+        ]
+      },
+      "cannot_say": [
+        "Only quotes with a logged request date can be scored on speed, which is less than half of them.",
+        "The three cut-offs are simple rules of thumb (3 days, part median, 3 lines), not optimised thresholds."
+      ],
+      "action": "Check every quote for speed, price and line count before it goes out; two or more risks means a manager review.",
+      "headline": "Risks add up: 52.1% with none of the three, 28.6% with all three.",
+      "narrative": "Quotes that are fast, fairly priced and simple win 52.1%; quotes that are slow, above the same-part price and complex win 28.6%. The three risks add up rather than amplify each other (interaction test p = 0.76), so fixing any one of them helps on its own. With product line and account held as observed, the model predicts 50.8% with no risk factor and 27.5% with all three.",
+      "verdict": "Confirmed",
+      "tone": "driver",
+      "raw_verdict": "Looks true",
+      "flips": false,
+      "narrative_source": "claude-cache",
+      "template_narrative": "Quotes that are fast (0–3 days), at or below the same-part price and simple (3 lines or fewer) win 52.1%; quotes that are slow, above the part price and complex win 28.6%. The factors add up rather than amplify each other: the interaction terms add nothing (p = 0.76), so fixing any one of them helps on its own. With product line and account held as observed, the model predicts 50.8% with no risk factor and 27.5% with all three."
+    },
+    {
+      "id": "H13",
+      "ref": "Ref · H13",
+      "pillar": "product",
+      "business_title": "Service Package Structure",
+      "belief": "Service package type changes the outcome",
+      "why_sales_believe": "How the offer is packaged matters.",
+      "claim": "How the offer is packaged (spare parts, express, service package) changes the outcome.",
+      "grain": "clean_quotes (decided)",
+      "grain_reason": "The package is set per quote.",
+      "population": "13,262 decided quotes.",
+      "raw": {
+        "title": "Spread across all four packages",
+        "a": {
+          "label": "GSD Compressors",
+          "n": 2982,
+          "wins": 945,
+          "win_rate": 0.3169
+        },
+        "b": {
+          "label": "Best package (GSD Spare Parts Express)",
+          "n": 2613,
+          "wins": 1128,
+          "win_rate": 0.4317
+        },
+        "test": "two-proportion z",
+        "gap_pp": -11.48,
+        "z": -8.87,
+        "p_value": 7.32e-19
+      },
+      "controlled": {
+        "title": "Spread across the three non-compressor packages",
+        "a": {
+          "label": "Lowest non-compressor (GSD Spare Parts)",
+          "n": 5080,
+          "wins": 2158,
+          "win_rate": 0.4248
+        },
+        "b": {
+          "label": "Highest non-compressor (GSD Spare Parts Express)",
+          "n": 2613,
+          "wins": 1128,
+          "win_rate": 0.4317
+        },
+        "test": "two-proportion z",
+        "gap_pp": -0.69,
+        "z": -0.58,
+        "p_value": 0.563,
+        "p_value_test": 0.846,
+        "method": "Chi-square across the three non-compressor packages, and package terms in the quote-level logit (reference GSD Spare Parts)."
+      },
+      "chart": {
+        "raw": {
+          "title": "Quote win rate by package (all)",
+          "bars": [
+            {
+              "label": "GSD Spare Parts",
+              "n": 5080,
+              "wins": 2158,
+              "win_rate": 0.4248
+            },
+            {
+              "label": "GSD Spare Parts Express",
+              "n": 2613,
+              "wins": 1128,
+              "win_rate": 0.4317
+            },
+            {
+              "label": "GSD Service Package",
+              "n": 2587,
+              "wins": 1104,
+              "win_rate": 0.4267
+            },
+            {
+              "label": "GSD Compressors",
+              "n": 2982,
+              "wins": 945,
+              "win_rate": 0.3169
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        },
+        "controlled": {
+          "title": "Quote win rate by package, Compressors removed",
+          "bars": [
+            {
+              "label": "GSD Spare Parts",
+              "n": 5080,
+              "wins": 2158,
+              "win_rate": 0.4248
+            },
+            {
+              "label": "GSD Spare Parts Express",
+              "n": 2613,
+              "wins": 1128,
+              "win_rate": 0.4317
+            },
+            {
+              "label": "GSD Service Package",
+              "n": 2587,
+              "wins": 1104,
+              "win_rate": 0.4267
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "quote",
+          "baseline": 0.4023,
+          "baseline_label": "Quote baseline"
+        }
+      },
+      "stats": {
+        "raw_test": {
+          "test": "chi-square",
+          "chi2": 116.96,
+          "dof": 3,
+          "p_value": 3.48e-25,
+          "cramers_v": 0.0939
+        },
+        "controlled_test": {
+          "test": "chi-square",
+          "chi2": 0.34,
+          "dof": 2,
+          "p_value": 0.846,
+          "cramers_v": 0.0057
+        },
+        "logit_package_terms": {
+          "GSD Spare Parts Express": {
+            "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Spare Parts Express]",
+            "coef": 0.0304,
+            "odds_ratio": 1.0308,
+            "or_ci_low": 0.9351,
+            "or_ci_high": 1.1364,
+            "p_value": 0.541
+          },
+          "GSD Service Package": {
+            "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Service Package]",
+            "coef": -0.0044,
+            "odds_ratio": 0.9956,
+            "or_ci_low": 0.9028,
+            "or_ci_high": 1.0979,
+            "p_value": 0.929
+          },
+          "GSD Compressors": {
+            "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Compressors]",
+            "coef": -0.4787,
+            "odds_ratio": 0.6196,
+            "or_ci_low": 0.5602,
+            "or_ci_high": 0.6853,
+            "p_value": 1.24e-20
+          }
+        }
+      },
+      "breakdowns": {
+        "a_label": "",
+        "b_label": "",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "n": 2982,
+            "win_rate": 0.3169
+          },
+          {
+            "segment": "GSD Service Package",
+            "n": 2587,
+            "win_rate": 0.4267
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "n": 5080,
+            "win_rate": 0.4248
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "n": 2613,
+            "win_rate": 0.4317
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "n": 4948,
+            "win_rate": 0.4376
+          },
+          {
+            "segment": "M02",
+            "n": 1251,
+            "win_rate": 0.4077
+          },
+          {
+            "segment": "M03",
+            "n": 679,
+            "win_rate": 0.461
+          },
+          {
+            "segment": "M04",
+            "n": 809,
+            "win_rate": 0.3968
+          },
+          {
+            "segment": "M05",
+            "n": 344,
+            "win_rate": 0.407
+          },
+          {
+            "segment": "M06",
+            "n": 1062,
+            "win_rate": 0.4407
+          },
+          {
+            "segment": "M07",
+            "n": 81,
+            "win_rate": 0.4444
+          },
+          {
+            "segment": "M08",
+            "n": 1106,
+            "win_rate": 0.3951
+          }
+        ]
+      },
+      "cannot_say": [
+        "Package is not assigned at random: the office and the customer's request decide it, so this is not an A/B test of packaging."
+      ],
+      "action": "Let the customer choose the package; it is not a win-rate lever outside Compressors.",
+      "headline": "Myth: packaging does not matter outside Compressors.",
+      "narrative": "Win rates across the four service packages run from 31.7% to 43.2%, which makes packaging look important. The whole spread comes from Compressors: Spare Parts, Spare Parts Express and Service Package win within 0.7 pp of each other (p = 0.85).",
+      "verdict": "Myth / Confounded",
+      "tone": "myth",
+      "raw_verdict": "Looks true",
+      "flips": true,
+      "narrative_source": "claude-cache",
+      "template_narrative": "Across all four packages, win rates range from 31.7% (Compressors) to 43.2%, which makes packaging look important. The whole spread comes from Compressors (H11). Spare Parts, Spare Parts Express and Service Package win within 0.7 pp of each other (p = 0.85)."
+    },
+    {
+      "id": "H14",
+      "ref": "Ref · H14",
+      "pillar": "speed",
+      "business_title": "Stock Availability (Stocked vs Bought-In)",
+      "belief": "Bought-in items lose more than stocked items",
+      "why_sales_believe": "Parts we must buy in first are slower and dearer.",
+      "claim": "Parts we must buy in (not stocked) lose more than stocked parts.",
+      "grain": "clean_part_lines (decided) joined to stock on material_number + plant",
+      "grain_reason": "Stock is held per part and sales office; charges are excluded from the join.",
+      "population": "60,683 decided part lines.",
+      "raw": {
+        "title": "Stock status today (snapshot)",
+        "a": {
+          "label": "Not in stock table (bought-in)",
+          "n": 11335,
+          "wins": 3658,
+          "win_rate": 0.3227
+        },
+        "b": {
+          "label": "In stock (qty > 0)",
+          "n": 32548,
+          "wins": 11307,
+          "win_rate": 0.3474
+        },
+        "test": "two-proportion z",
+        "gap_pp": -2.47,
+        "z": -4.77,
+        "p_value": 1.81e-06
+      },
+      "controlled": {
+        "title": "Same comparison outside Compressors, with price and office controls",
+        "a": {
+          "label": "Not in stock table (non-compressor)",
+          "n": 8832,
+          "wins": 3004,
+          "win_rate": 0.3401
+        },
+        "b": {
+          "label": "In stock (non-compressor)",
+          "n": 25140,
+          "wins": 9264,
+          "win_rate": 0.3685
+        },
+        "test": "two-proportion z",
+        "gap_pp": -2.84,
+        "z": -4.78,
+        "p_value": 1.8e-06,
+        "odds_ratio_model": 0.8896,
+        "p_value_model": 7.92e-07,
+        "method": "Line-level logit with stock status, same-part price premium, product line and office (quote-clustered errors)."
+      },
+      "chart": {
+        "raw": {
+          "title": "Line win rate by stock status (2026-11-15 snapshot)",
+          "bars": [
+            {
+              "label": "In stock (qty > 0)",
+              "n": 32548,
+              "wins": 11307,
+              "win_rate": 0.3474
+            },
+            {
+              "label": "Listed, zero stock",
+              "n": 16800,
+              "wins": 5547,
+              "win_rate": 0.3302
+            },
+            {
+              "label": "Not in stock table",
+              "n": 11335,
+              "wins": 3658,
+              "win_rate": 0.3227
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "line",
+          "baseline": 0.338,
+          "baseline_label": "Part-line baseline"
+        },
+        "controlled": {
+          "title": "Same, outside Compressors",
+          "bars": [
+            {
+              "label": "In stock (qty > 0)",
+              "n": 25140,
+              "wins": 9264,
+              "win_rate": 0.3685
+            },
+            {
+              "label": "Listed, zero stock",
+              "n": 13028,
+              "wins": 4578,
+              "win_rate": 0.3514
+            },
+            {
+              "label": "Not in stock table",
+              "n": 8832,
+              "wins": 3004,
+              "win_rate": 0.3401
+            }
+          ],
+          "unit": "win_rate",
+          "grain": "line",
+          "baseline": 0.338,
+          "baseline_label": "Part-line baseline"
+        }
+      },
+      "stats": {
+        "snapshot_date": "2026-11-15",
+        "raw_test": {
+          "test": "chi-square",
+          "chi2": 29.26,
+          "dof": 2,
+          "p_value": 4.42e-07,
+          "cramers_v": 0.022
+        },
+        "logit_not_in_table_vs_in_stock": {
+          "term": "C(stock_status, Treatment('In stock (qty > 0)'))[T.Not in stock table]",
+          "coef": -0.117,
+          "odds_ratio": 0.8896,
+          "or_ci_low": 0.8492,
+          "or_ci_high": 0.9319,
+          "p_value": 7.92e-07
+        },
+        "share_lines_in_stock": 0.5364
+      },
+      "breakdowns": {
+        "a_label": "In stock",
+        "b_label": "Not in stock table",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "a_n": 7408,
+            "a_win_rate": 0.2758,
+            "b_n": 2503,
+            "b_win_rate": 0.2613,
+            "gap_pp": 1.45,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Service Package",
+            "a_n": 6371,
+            "a_win_rate": 0.3514,
+            "b_n": 2231,
+            "b_win_rate": 0.3344,
+            "gap_pp": 1.71,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "a_n": 12242,
+            "a_win_rate": 0.3724,
+            "b_n": 4324,
+            "b_win_rate": 0.3367,
+            "gap_pp": 3.57,
+            "small_sample": false
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "a_n": 6527,
+            "a_win_rate": 0.3778,
+            "b_n": 2277,
+            "b_win_rate": 0.3522,
+            "gap_pp": 2.56,
+            "small_sample": false
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "a_n": 15760,
+            "a_win_rate": 0.3571,
+            "b_n": 5239,
+            "b_win_rate": 0.3295,
+            "gap_pp": 2.77,
+            "small_sample": false
+          },
+          {
+            "segment": "M02",
+            "a_n": 3630,
+            "a_win_rate": 0.3344,
+            "b_n": 1314,
+            "b_win_rate": 0.3113,
+            "gap_pp": 2.32,
+            "small_sample": false
+          },
+          {
+            "segment": "M03",
+            "a_n": 2121,
+            "a_win_rate": 0.3706,
+            "b_n": 750,
+            "b_win_rate": 0.3547,
+            "gap_pp": 1.59,
+            "small_sample": false
+          },
+          {
+            "segment": "M04",
+            "a_n": 2356,
+            "a_win_rate": 0.3366,
+            "b_n": 797,
+            "b_win_rate": 0.2886,
+            "gap_pp": 4.8,
+            "small_sample": false
+          },
+          {
+            "segment": "M05",
+            "a_n": 1072,
+            "a_win_rate": 0.3228,
+            "b_n": 366,
+            "b_win_rate": 0.3251,
+            "gap_pp": -0.24,
+            "small_sample": false
+          },
+          {
+            "segment": "M06",
+            "a_n": 3535,
+            "a_win_rate": 0.3491,
+            "b_n": 1225,
+            "b_win_rate": 0.3388,
+            "gap_pp": 1.03,
+            "small_sample": false
+          },
+          {
+            "segment": "M07",
+            "a_n": 800,
+            "a_win_rate": 0.2487,
+            "b_n": 351,
+            "b_win_rate": 0.2821,
+            "gap_pp": -3.33,
+            "small_sample": false
+          },
+          {
+            "segment": "M08",
+            "a_n": 3274,
+            "a_win_rate": 0.3381,
+            "b_n": 1293,
+            "b_win_rate": 0.3047,
+            "gap_pp": 3.34,
+            "small_sample": false
+          }
+        ]
+      },
+      "cannot_say": [
+        "stock.csv is a single snapshot from 2026-11-15, taken after every quote was decided. Stock today says little about stock on the quote date (look-ahead bias).",
+        "Winning an order can itself empty or refill the shelf, so the direction of cause is unclear."
+      ],
+      "action": "Keep a monthly stock history per part and office so the next analysis can test this belief.",
+      "headline": "Cannot test: the stock file was taken after the quotes closed.",
+      "narrative": "Lines for parts in stock today win 34.7%; parts missing from the stock table win 32.3%. The stock file is a single snapshot from 2026-11-15, after every one of these quotes was decided, so it cannot show whether the part was on the shelf when we quoted. Treat the 2.5 pp gap as a reason to keep stock history, not as proof.",
+      "verdict": "Cannot test",
+      "tone": "cannot",
+      "raw_verdict": "Looks true",
+      "flips": false,
+      "narrative_source": "claude-cache",
+      "template_narrative": "Lines for parts in stock today win 34.7%; parts not in the stock table win 32.3%, a 2.5 pp gap. The stock file is one snapshot from 2026-11-15, after all these quotes were decided, so it cannot show whether the part was on the shelf when we quoted. Treat the gap as a reason to collect stock history, not as proof."
+    },
+    {
+      "id": "H15",
+      "ref": "Ref · H15",
+      "pillar": "speed",
+      "business_title": "Delivery Lead Time",
+      "belief": "Long delivery times lose quotes",
+      "why_sales_believe": "Ships can't wait; the fastest supplier wins.",
+      "claim": "Long delivery times lose quotes.",
+      "grain": "Not testable directly — no quoted lead-time column. Proxies at quote and line level.",
+      "grain_reason": "The export has no promised delivery date or lead time on the quote.",
+      "population": "7,927 Closed Lost quotes; 38,135 part lines on them.",
+      "raw": {
+        "title": "How often 'delivery' is given as the loss reason",
+        "a": {
+          "label": "Lost quotes with Salesforce reason 'Delivery time or location'",
+          "n": 713,
+          "win_rate": 0.0899
+        },
+        "b": {
+          "label": "Lost part lines with SAP code 'Y2 Delivery time too long'",
+          "n": 5092,
+          "win_rate": 0.1335
+        },
+        "gap_pp": null,
+        "metric": "share"
+      },
+      "controlled": {
+        "title": "Indirect proxy: does the express product line win more?",
+        "a": {
+          "label": "GSD Spare Parts Express",
+          "n": 2613,
+          "wins": 1128,
+          "win_rate": 0.4317
+        },
+        "b": {
+          "label": "GSD Spare Parts (standard)",
+          "n": 5080,
+          "wins": 2158,
+          "win_rate": 0.4248
+        },
+        "test": "two-proportion z",
+        "gap_pp": 0.69,
+        "z": 0.58,
+        "p_value": 0.563,
+        "method": "Spare Parts Express promises faster delivery than standard Spare Parts; if speed of delivery decided outcomes, Express should win clearly more."
+      },
+      "chart": {
+        "raw": {
+          "title": "Closed Lost quotes by Salesforce loss reason (share)",
+          "unit": "share",
+          "bars": [
+            {
+              "label": "Reason not defined in Salesforce",
+              "n": 2993,
+              "win_rate": 0.3776
+            },
+            {
+              "label": "Expired",
+              "n": 1267,
+              "win_rate": 0.1598
+            },
+            {
+              "label": "(blank)",
+              "n": 936,
+              "win_rate": 0.1181
+            },
+            {
+              "label": "Price",
+              "n": 859,
+              "win_rate": 0.1084
+            },
+            {
+              "label": "Delivery time or location",
+              "n": 713,
+              "win_rate": 0.0899
+            },
+            {
+              "label": "Budget quote (no purchase made)",
+              "n": 535,
+              "win_rate": 0.0675
+            },
+            {
+              "label": "Time to quote",
+              "n": 347,
+              "win_rate": 0.0438
+            },
+            {
+              "label": "Other reason",
+              "n": 277,
+              "win_rate": 0.0349
+            }
+          ],
+          "grain": "quote"
+        },
+        "controlled": {
+          "title": "Lost part lines by SAP rejection code (share)",
+          "unit": "share",
+          "bars": [
+            {
+              "label": "(no code)",
+              "n": 19071,
+              "win_rate": 0.5001
+            },
+            {
+              "label": "Y1 Price too high",
+              "n": 7549,
+              "win_rate": 0.198
+            },
+            {
+              "label": "Y2 Delivery time too long",
+              "n": 5092,
+              "win_rate": 0.1335
+            },
+            {
+              "label": "Y9 Validity expired",
+              "n": 3932,
+              "win_rate": 0.1031
+            },
+            {
+              "label": "Y8 Lost to competitor",
+              "n": 2491,
+              "win_rate": 0.0653
+            }
+          ],
+          "grain": "quote"
+        }
+      },
+      "stats": {
+        "lead_time_field_present": false,
+        "loss_reason_delivery_share": 0.0899,
+        "rejection_y2_share_lost_part_lines": 0.1335,
+        "loss_reason_shares": {
+          "Reason not defined in Salesforce": 0.3776,
+          "Expired": 0.1598,
+          "(blank)": 0.1181,
+          "Price": 0.1084,
+          "Delivery time or location": 0.0899,
+          "Budget quote (no purchase made)": 0.0675,
+          "Time to quote": 0.0438,
+          "Other reason": 0.0349
+        },
+        "rejection_shares_lost_part_lines": {
+          "(no code)": 0.5001,
+          "Y1 Price too high": 0.198,
+          "Y2 Delivery time too long": 0.1335,
+          "Y9 Validity expired": 0.1031,
+          "Y8 Lost to competitor": 0.0653
+        },
+        "express_vs_standard": {
+          "a": {
+            "label": "GSD Spare Parts Express",
+            "n": 2613,
+            "wins": 1128,
+            "win_rate": 0.4317
+          },
+          "b": {
+            "label": "GSD Spare Parts (standard)",
+            "n": 5080,
+            "wins": 2158,
+            "win_rate": 0.4248
+          },
+          "test": "two-proportion z",
+          "gap_pp": 0.69,
+          "z": 0.58,
+          "p_value": 0.563
+        }
+      },
+      "breakdowns": {
+        "a_label": "",
+        "b_label": "",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "n": 2037,
+            "win_rate": 0.0889
+          },
+          {
+            "segment": "GSD Service Package",
+            "n": 1483,
+            "win_rate": 0.0856
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "n": 2922,
+            "win_rate": 0.0893
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "n": 1485,
+            "win_rate": 0.097
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "n": 3708,
+            "win_rate": 0.0885
+          },
+          {
+            "segment": "M02",
+            "n": 933,
+            "win_rate": 0.0986
+          },
+          {
+            "segment": "M03",
+            "n": 496,
+            "win_rate": 0.0927
+          },
+          {
+            "segment": "M04",
+            "n": 608,
+            "win_rate": 0.0938
+          },
+          {
+            "segment": "M05",
+            "n": 266,
+            "win_rate": 0.0827
+          },
+          {
+            "segment": "M06",
+            "n": 803,
+            "win_rate": 0.1034
+          },
+          {
+            "segment": "M07",
+            "n": 229,
+            "win_rate": 0.083
+          },
+          {
+            "segment": "M08",
+            "n": 884,
+            "win_rate": 0.0747
+          }
+        ]
+      },
+      "cannot_say": [
+        "No quoted lead time or promised delivery date exists in the export, so delivery speed cannot be linked to outcomes.",
+        "Loss reasons are picked by the salesperson after the fact (survivorship bias) and half of them are blank or 'not defined'."
+      ],
+      "action": "Add the promised delivery date to every quote.",
+      "headline": "Cannot test: the export holds no quoted lead time.",
+      "narrative": "Without a promised delivery date, this belief cannot be tested. The proxies are weak: 'Delivery time or location' is the loss reason on 9.0% of Closed Lost quotes, and SAP code Y2 'Delivery time too long' appears on 13.4% of lost part lines. The Express package wins 43.2% against 42.5% for standard spare parts (p = 0.56), which does not suggest delivery speed decides many deals.",
+      "verdict": "Cannot test",
+      "tone": "cannot",
+      "raw_verdict": "Cannot test",
+      "flips": false,
+      "narrative_source": "claude-cache",
+      "template_narrative": "The export has no quoted lead time, so this belief cannot be tested. The available proxies are weak: 'Delivery time or location' is the Salesforce loss reason on 9.0% of Closed Lost quotes, and SAP code Y2 'Delivery time too long' sits on 13.4% of lost part lines. The express product line wins 43.2% against 42.5% for standard spare parts, which does not suggest delivery speed decides many deals."
+    },
+    {
+      "id": "H16",
+      "ref": "Ref · H16",
+      "pillar": "accounts",
+      "business_title": "Abandoned Projects in the 'Lost' Pile",
+      "belief": "Many 'lost' quotes are abandoned projects",
+      "why_sales_believe": "A lot of what we call lost was never a real purchase.",
+      "claim": "A large part of what is recorded as 'lost' was never a real purchase decision.",
+      "grain": "clean_quotes (all 15,000)",
+      "grain_reason": "Status and loss reason are quote-level fields.",
+      "population": "15,000 quotes: 5,335 won, 7,927 Closed Lost, 1,411 abandoned, 327 open.",
+      "raw": {
+        "title": "Closed quotes that never reached a decision",
+        "a": {
+          "label": "Abandoned (Inactive, closed Quote Follow-up, Cancelled)",
+          "n": 1411,
+          "win_rate": 0.1511
+        },
+        "b": {
+          "label": "Closed Lost that are Expired or Budget quotes",
+          "n": 1802,
+          "win_rate": 0.2273
+        },
+        "gap_pp": null,
+        "metric": "share"
+      },
+      "controlled": {
+        "title": "Closed Lost quotes with no usable reason",
+        "a": {
+          "label": "No reason defined (blank or 'not defined')",
+          "n": 3929,
+          "win_rate": 0.4956
+        },
+        "b": {
+          "label": "Expired",
+          "n": 1267,
+          "win_rate": 0.1598
+        },
+        "gap_pp": null,
+        "metric": "share",
+        "method": "Descriptive: Salesforce loss_reason on Closed Lost quotes."
+      },
+      "chart": {
+        "raw": {
+          "title": "Where 15,000 quotes ended",
+          "unit": "quotes",
+          "bars": [
+            {
+              "label": "Won",
+              "n": 5335,
+              "win_rate": 0.3557
+            },
+            {
+              "label": "Closed Lost",
+              "n": 7927,
+              "win_rate": 0.5285
+            },
+            {
+              "label": "Abandoned (no decision)",
+              "n": 1411,
+              "win_rate": 0.0941
+            },
+            {
+              "label": "Still open",
+              "n": 327,
+              "win_rate": 0.0218
+            }
+          ],
+          "grain": "quote"
+        },
+        "controlled": {
+          "title": "Closed Lost quotes by loss reason (share)",
+          "unit": "share",
+          "bars": [
+            {
+              "label": "Reason not defined in Salesforce",
+              "n": 2993,
+              "win_rate": 0.3776
+            },
+            {
+              "label": "Expired",
+              "n": 1267,
+              "win_rate": 0.1598
+            },
+            {
+              "label": "(blank)",
+              "n": 936,
+              "win_rate": 0.1181
+            },
+            {
+              "label": "Price",
+              "n": 859,
+              "win_rate": 0.1084
+            },
+            {
+              "label": "Delivery time or location",
+              "n": 713,
+              "win_rate": 0.0899
+            },
+            {
+              "label": "Budget quote (no purchase made)",
+              "n": 535,
+              "win_rate": 0.0675
+            },
+            {
+              "label": "Time to quote",
+              "n": 347,
+              "win_rate": 0.0438
+            },
+            {
+              "label": "Other reason",
+              "n": 277,
+              "win_rate": 0.0349
+            }
+          ],
+          "grain": "quote"
+        }
+      },
+      "stats": {
+        "quotes": 15000,
+        "abandoned": 1411,
+        "abandoned_by_status": {
+          "Inactive": 606,
+          "Quote Follow-up": 511,
+          "Cancelled": 294
+        },
+        "closed_non_won": 9338,
+        "abandoned_share_of_closed_non_won": 0.1511,
+        "closed_lost": 7927,
+        "expired": 1267,
+        "expired_share": 0.1598,
+        "budget_quote": 535,
+        "budget_share": 0.067491,
+        "expired_or_budget_share": 0.2273,
+        "no_reason": 3929,
+        "no_reason_blank": 936,
+        "no_reason_share": 0.4956,
+        "decided_win_rate": 0.4023,
+        "win_rate_if_abandoned_counted_as_lost": 0.3636,
+        "open": 327
+      },
+      "breakdowns": {
+        "a_label": "",
+        "b_label": "",
+        "service_package": [
+          {
+            "segment": "GSD Compressors",
+            "n": 2370,
+            "win_rate": 0.1405
+          },
+          {
+            "segment": "GSD Service Package",
+            "n": 1727,
+            "win_rate": 0.1413
+          },
+          {
+            "segment": "GSD Spare Parts",
+            "n": 3467,
+            "win_rate": 0.1572
+          },
+          {
+            "segment": "GSD Spare Parts Express",
+            "n": 1774,
+            "win_rate": 0.1629
+          }
+        ],
+        "plant": [
+          {
+            "segment": "M01",
+            "n": 4378,
+            "win_rate": 0.153
+          },
+          {
+            "segment": "M02",
+            "n": 1105,
+            "win_rate": 0.1557
+          },
+          {
+            "segment": "M03",
+            "n": 574,
+            "win_rate": 0.1359
+          },
+          {
+            "segment": "M04",
+            "n": 720,
+            "win_rate": 0.1556
+          },
+          {
+            "segment": "M05",
+            "n": 312,
+            "win_rate": 0.1474
+          },
+          {
+            "segment": "M06",
+            "n": 935,
+            "win_rate": 0.1412
+          },
+          {
+            "segment": "M07",
+            "n": 260,
+            "win_rate": 0.1192
+          },
+          {
+            "segment": "M08",
+            "n": 1054,
+            "win_rate": 0.1613
+          }
+        ]
+      },
+      "cannot_say": [
+        "Whether an 'Expired' quote was a real purchase that went elsewhere or a price check cannot be told apart.",
+        "Loss reasons are optional and filled in after the fact; half of Closed Lost quotes have none."
+      ],
+      "action": "Make the loss reason mandatory, and close stale follow-ups as 'No decision' rather than 'Lost'.",
+      "headline": "Confirmed: 1,411 closed quotes never reached a buying decision.",
+      "narrative": "1,411 closed quotes (15.1% of closed non-won quotes) are Inactive, closed follow-ups or Cancelled: the customer never decided. Inside Closed Lost, 16.0% simply expired and 6.7% were budget quotes, 22.7% together, and 49.6% carry no usable reason. Counting abandoned quotes as losses would understate the win rate: 36.4% instead of 40.2%.",
+      "verdict": "Confirmed",
+      "tone": "driver",
+      "raw_verdict": "Looks true",
+      "flips": false,
+      "narrative_source": "claude-cache",
+      "template_narrative": "1,411 closed quotes (15.1% of closed non-won quotes) are Inactive, closed follow-ups or Cancelled: no purchase decision was made. Inside Closed Lost, 16.0% simply expired and 6.7% were budget quotes, together 22.7%, and 49.6% have no usable reason. Counting abandoned quotes as losses would drop the win rate from 40.2% to 36.4%."
+    }
+  ],
+  "models": {
+    "main": {
+      "label": "Quote-level logit: decided quotes",
+      "formula": "won ~ prem10 + log2_lines + log2_value + C(service_package, Treatment('GSD Spare Parts')) + C(account_tier, Treatment('C')) + C(plant)",
+      "n": 13262,
+      "pseudo_r2": 0.0385,
+      "terms": [
+        {
+          "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Compressors]",
+          "coef": -0.4787,
+          "odds_ratio": 0.6196,
+          "or_ci_low": 0.5602,
+          "or_ci_high": 0.6853,
+          "p_value": 1.24e-20
+        },
+        {
+          "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Service Package]",
+          "coef": -0.0044,
+          "odds_ratio": 0.9956,
+          "or_ci_low": 0.9028,
+          "or_ci_high": 1.0979,
+          "p_value": 0.929
+        },
+        {
+          "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Spare Parts Express]",
+          "coef": 0.0304,
+          "odds_ratio": 1.0308,
+          "or_ci_low": 0.9351,
+          "or_ci_high": 1.1364,
+          "p_value": 0.541
+        },
+        {
+          "term": "C(account_tier, Treatment('C'))[T.A]",
+          "coef": 0.456,
+          "odds_ratio": 1.5778,
+          "or_ci_low": 1.379,
+          "or_ci_high": 1.8052,
+          "p_value": 3.2e-11
+        },
+        {
+          "term": "C(account_tier, Treatment('C'))[T.B]",
+          "coef": 0.2053,
+          "odds_ratio": 1.2279,
+          "or_ci_low": 1.1019,
+          "or_ci_high": 1.3683,
+          "p_value": 0.000202
+        },
+        {
+          "term": "C(account_tier, Treatment('C'))[T.D]",
+          "coef": -0.3356,
+          "odds_ratio": 0.7149,
+          "or_ci_low": 0.6135,
+          "or_ci_high": 0.8332,
+          "p_value": 1.73e-05
+        },
+        {
+          "term": "C(account_tier, Treatment('C'))[T.Unclassified]",
+          "coef": -0.2309,
+          "odds_ratio": 0.7938,
+          "or_ci_low": 0.7248,
+          "or_ci_high": 0.8693,
+          "p_value": 6.35e-07
+        },
+        {
+          "term": "C(plant)[T.M02]",
+          "coef": -0.0158,
+          "odds_ratio": 0.9843,
+          "or_ci_low": 0.8735,
+          "or_ci_high": 1.1092,
+          "p_value": 0.795
+        },
+        {
+          "term": "C(plant)[T.M03]",
+          "coef": 0.0414,
+          "odds_ratio": 1.0422,
+          "or_ci_low": 0.8991,
+          "or_ci_high": 1.2081,
+          "p_value": 0.583
+        },
+        {
+          "term": "C(plant)[T.M04]",
+          "coef": -0.1752,
+          "odds_ratio": 0.8393,
+          "or_ci_low": 0.7274,
+          "or_ci_high": 0.9684,
+          "p_value": 0.0164
+        },
+        {
+          "term": "C(plant)[T.M05]",
+          "coef": -0.0147,
+          "odds_ratio": 0.9854,
+          "or_ci_low": 0.8031,
+          "or_ci_high": 1.2091,
+          "p_value": 0.888
+        },
+        {
+          "term": "C(plant)[T.M06]",
+          "coef": -0.0213,
+          "odds_ratio": 0.9789,
+          "or_ci_low": 0.8654,
+          "or_ci_high": 1.1073,
+          "p_value": 0.734
+        },
+        {
+          "term": "C(plant)[T.M07]",
+          "coef": -0.1683,
+          "odds_ratio": 0.8451,
+          "or_ci_low": 0.6599,
+          "or_ci_high": 1.0823,
+          "p_value": 0.182
+        },
+        {
+          "term": "C(plant)[T.M08]",
+          "coef": -0.0786,
+          "odds_ratio": 0.9244,
+          "or_ci_low": 0.8173,
+          "or_ci_high": 1.0455,
+          "p_value": 0.211
+        },
+        {
+          "term": "prem10",
+          "coef": -0.2936,
+          "odds_ratio": 0.7456,
+          "or_ci_low": 0.72,
+          "or_ci_high": 0.772,
+          "p_value": 3.25e-61
+        },
+        {
+          "term": "log2_lines",
+          "coef": -0.1261,
+          "odds_ratio": 0.8816,
+          "or_ci_low": 0.8433,
+          "or_ci_high": 0.9215,
+          "p_value": 2.46e-08
+        },
+        {
+          "term": "log2_value",
+          "coef": 0.0066,
+          "odds_ratio": 1.0066,
+          "or_ci_low": 0.9805,
+          "or_ci_high": 1.0334,
+          "p_value": 0.622
+        }
+      ]
+    },
+    "time": {
+      "label": "Quote-level logit: quotes with request date (migration batch excluded)",
+      "formula": "won ~ turnaround_days + prem10 + log2_lines + log2_value + C(service_package, Treatment('GSD Spare Parts')) + C(account_tier, Treatment('C')) + C(plant)",
+      "n": 5662,
+      "pseudo_r2": 0.0418,
+      "terms": [
+        {
+          "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Compressors]",
+          "coef": -0.3906,
+          "odds_ratio": 0.6766,
+          "or_ci_low": 0.5793,
+          "or_ci_high": 0.7903,
+          "p_value": 8.15e-07
+        },
+        {
+          "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Service Package]",
+          "coef": -0.0357,
+          "odds_ratio": 0.9649,
+          "or_ci_low": 0.8313,
+          "or_ci_high": 1.1201,
+          "p_value": 0.639
+        },
+        {
+          "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Spare Parts Express]",
+          "coef": 0.0882,
+          "odds_ratio": 1.0922,
+          "or_ci_low": 0.9395,
+          "or_ci_high": 1.2696,
+          "p_value": 0.251
+        },
+        {
+          "term": "C(account_tier, Treatment('C'))[T.A]",
+          "coef": 0.4145,
+          "odds_ratio": 1.5136,
+          "or_ci_low": 1.227,
+          "or_ci_high": 1.8671,
+          "p_value": 0.000109
+        },
+        {
+          "term": "C(account_tier, Treatment('C'))[T.B]",
+          "coef": 0.1071,
+          "odds_ratio": 1.113,
+          "or_ci_low": 0.9438,
+          "or_ci_high": 1.3126,
+          "p_value": 0.203
+        },
+        {
+          "term": "C(account_tier, Treatment('C'))[T.D]",
+          "coef": -0.6426,
+          "odds_ratio": 0.5259,
+          "or_ci_low": 0.4109,
+          "or_ci_high": 0.6731,
+          "p_value": 3.3e-07
+        },
+        {
+          "term": "C(account_tier, Treatment('C'))[T.Unclassified]",
+          "coef": -0.1869,
+          "odds_ratio": 0.8295,
+          "or_ci_low": 0.7226,
+          "or_ci_high": 0.9524,
+          "p_value": 0.00798
+        },
+        {
+          "term": "C(plant)[T.M02]",
+          "coef": -0.089,
+          "odds_ratio": 0.9148,
+          "or_ci_low": 0.7611,
+          "or_ci_high": 1.0996,
+          "p_value": 0.343
+        },
+        {
+          "term": "C(plant)[T.M03]",
+          "coef": 0.1279,
+          "odds_ratio": 1.1365,
+          "or_ci_low": 0.9053,
+          "or_ci_high": 1.4266,
+          "p_value": 0.27
+        },
+        {
+          "term": "C(plant)[T.M04]",
+          "coef": -0.1688,
+          "odds_ratio": 0.8446,
+          "or_ci_low": 0.6782,
+          "or_ci_high": 1.0519,
+          "p_value": 0.132
+        },
+        {
+          "term": "C(plant)[T.M05]",
+          "coef": 0.1747,
+          "odds_ratio": 1.1908,
+          "or_ci_low": 0.8846,
+          "or_ci_high": 1.603,
+          "p_value": 0.249
+        },
+        {
+          "term": "C(plant)[T.M06]",
+          "coef": -0.0926,
+          "odds_ratio": 0.9116,
+          "or_ci_low": 0.7515,
+          "or_ci_high": 1.1058,
+          "p_value": 0.347
+        },
+        {
+          "term": "C(plant)[T.M07]",
+          "coef": -0.2465,
+          "odds_ratio": 0.7816,
+          "or_ci_low": 0.5267,
+          "or_ci_high": 1.1597,
+          "p_value": 0.221
+        },
+        {
+          "term": "C(plant)[T.M08]",
+          "coef": -0.0477,
+          "odds_ratio": 0.9534,
+          "or_ci_low": 0.7921,
+          "or_ci_high": 1.1475,
+          "p_value": 0.614
+        },
+        {
+          "term": "turnaround_days",
+          "coef": -0.0779,
+          "odds_ratio": 0.9251,
+          "or_ci_low": 0.9047,
+          "or_ci_high": 0.9459,
+          "p_value": 6.59e-12
+        },
+        {
+          "term": "prem10",
+          "coef": -0.3008,
+          "odds_ratio": 0.7402,
+          "or_ci_low": 0.7015,
+          "or_ci_high": 0.7812,
+          "p_value": 6.36e-28
+        },
+        {
+          "term": "log2_lines",
+          "coef": -0.1296,
+          "odds_ratio": 0.8785,
+          "or_ci_low": 0.8207,
+          "or_ci_high": 0.9403,
+          "p_value": 0.000191
+        },
+        {
+          "term": "log2_value",
+          "coef": 0.0172,
+          "odds_ratio": 1.0173,
+          "or_ci_low": 0.9771,
+          "or_ci_high": 1.0592,
+          "p_value": 0.405
+        }
+      ]
+    },
+    "line_price": {
+      "label": "Line-level logit: decided part lines, quote-clustered SEs",
+      "formula": "won ~ prem10 + C(service_package, Treatment('GSD Spare Parts')) + C(account_tier, Treatment('C')) + C(plant)",
+      "n": 60683,
+      "pseudo_r2": 0.0296,
+      "terms": [
+        {
+          "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Compressors]",
+          "coef": -0.4188,
+          "odds_ratio": 0.6578,
+          "or_ci_low": 0.582,
+          "or_ci_high": 0.7436,
+          "p_value": 2.12e-11
+        },
+        {
+          "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Service Package]",
+          "coef": -0.0344,
+          "odds_ratio": 0.9662,
+          "or_ci_low": 0.8541,
+          "or_ci_high": 1.0929,
+          "p_value": 0.584
+        },
+        {
+          "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Spare Parts Express]",
+          "coef": 0.032,
+          "odds_ratio": 1.0325,
+          "or_ci_low": 0.9144,
+          "or_ci_high": 1.166,
+          "p_value": 0.606
+        },
+        {
+          "term": "C(account_tier, Treatment('C'))[T.A]",
+          "coef": 0.4024,
+          "odds_ratio": 1.4953,
+          "or_ci_low": 1.2729,
+          "or_ci_high": 1.7567,
+          "p_value": 9.78e-07
+        },
+        {
+          "term": "C(account_tier, Treatment('C'))[T.B]",
+          "coef": 0.1917,
+          "odds_ratio": 1.2113,
+          "or_ci_low": 1.0607,
+          "or_ci_high": 1.3834,
+          "p_value": 0.00467
+        },
+        {
+          "term": "C(account_tier, Treatment('C'))[T.D]",
+          "coef": -0.2976,
+          "odds_ratio": 0.7426,
+          "or_ci_low": 0.6147,
+          "or_ci_high": 0.8971,
+          "p_value": 0.00203
+        },
+        {
+          "term": "C(account_tier, Treatment('C'))[T.Unclassified]",
+          "coef": -0.2117,
+          "odds_ratio": 0.8092,
+          "or_ci_low": 0.7217,
+          "or_ci_high": 0.9073,
+          "p_value": 0.000289
+        },
+        {
+          "term": "C(plant)[T.M02]",
+          "coef": -0.0431,
+          "odds_ratio": 0.9579,
+          "or_ci_low": 0.8273,
+          "or_ci_high": 1.1091,
+          "p_value": 0.565
+        },
+        {
+          "term": "C(plant)[T.M03]",
+          "coef": 0.058,
+          "odds_ratio": 1.0597,
+          "or_ci_low": 0.8866,
+          "or_ci_high": 1.2666,
+          "p_value": 0.524
+        },
+        {
+          "term": "C(plant)[T.M04]",
+          "coef": -0.1173,
+          "odds_ratio": 0.8893,
+          "or_ci_low": 0.7469,
+          "or_ci_high": 1.0589,
+          "p_value": 0.188
+        },
+        {
+          "term": "C(plant)[T.M05]",
+          "coef": -0.0651,
+          "odds_ratio": 0.9369,
+          "or_ci_low": 0.7324,
+          "or_ci_high": 1.1987,
+          "p_value": 0.604
+        },
+        {
+          "term": "C(plant)[T.M06]",
+          "coef": -0.0544,
+          "odds_ratio": 0.947,
+          "or_ci_low": 0.8099,
+          "or_ci_high": 1.1074,
+          "p_value": 0.495
+        },
+        {
+          "term": "C(plant)[T.M07]",
+          "coef": -0.2073,
+          "odds_ratio": 0.8128,
+          "or_ci_low": 0.5944,
+          "or_ci_high": 1.1115,
+          "p_value": 0.194
+        },
+        {
+          "term": "C(plant)[T.M08]",
+          "coef": -0.0984,
+          "odds_ratio": 0.9063,
+          "or_ci_low": 0.7771,
+          "or_ci_high": 1.0569,
+          "p_value": 0.21
+        },
+        {
+          "term": "prem10",
+          "coef": -0.2645,
+          "odds_ratio": 0.7676,
+          "or_ci_low": 0.7376,
+          "or_ci_high": 0.7989,
+          "p_value": 1.55e-38
+        }
+      ]
+    },
+    "lr_tests": {
+      "sales_group": {
+        "test": "likelihood ratio",
+        "lr_stat": 9.77,
+        "dof": 8,
+        "p_value": 0.282
+      },
+      "key_account_manager": {
+        "test": "likelihood ratio",
+        "lr_stat": 28.36,
+        "dof": 11,
+        "p_value": 0.00285
+      },
+      "total_value": {
+        "test": "likelihood ratio",
+        "lr_stat": 0.24,
+        "dof": 1,
+        "p_value": 0.622
+      },
+      "h12_interactions": {
+        "test": "likelihood ratio",
+        "lr_stat": 1.85,
+        "dof": 4,
+        "p_value": 0.763
+      }
+    },
+    "pretty_terms": {
+      "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Compressors]": "Product line: GSD Compressors",
+      "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Service Package]": "Product line: GSD Service Package",
+      "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Spare Parts Express]": "Product line: GSD Spare Parts Express",
+      "C(account_tier, Treatment('C'))[T.A]": "Account tier: A",
+      "C(account_tier, Treatment('C'))[T.B]": "Account tier: B",
+      "C(account_tier, Treatment('C'))[T.D]": "Account tier: D",
+      "C(account_tier, Treatment('C'))[T.Unclassified]": "Account tier: Unclassified",
+      "C(plant)[T.M02]": "Sales office: M02",
+      "C(plant)[T.M03]": "Sales office: M03",
+      "C(plant)[T.M04]": "Sales office: M04",
+      "C(plant)[T.M05]": "Sales office: M05",
+      "C(plant)[T.M06]": "Sales office: M06",
+      "C(plant)[T.M07]": "Sales office: M07",
+      "C(plant)[T.M08]": "Sales office: M08",
+      "prem10": "Same-part price premium (+10 pts vs part median)",
+      "log2_lines": "Part lines on quote (per doubling)",
+      "log2_value": "Total quote value EUR (per doubling)",
+      "turnaround_days": "Request-to-quote turnaround (per extra day)"
+    }
+  },
+  "playbook": [
+    {
+      "rank": 1,
+      "lever": "Price to the same-part benchmark",
+      "refs": [
+        "H1",
+        "H2",
+        "H9"
+      ],
+      "do": "Show the part's usual price next to every line in the quote tool; any line more than 10% above it needs a reason before sending.",
+      "evidence": "Lowest-priced fifth of lines wins 44.4%, highest-priced fifth 25.1%.",
+      "owner": "Sales office manager"
+    },
+    {
+      "rank": 2,
+      "lever": "Answer within 3 days",
+      "refs": [
+        "H3",
+        "H12"
+      ],
+      "do": "Track request-to-quote days per office each week; escalate anything open for more than 6 days.",
+      "evidence": "0–3 days wins 42.7%; 11–30 days wins 22.2%.",
+      "owner": "Sales office manager"
+    },
+    {
+      "rank": 3,
+      "lever": "Give complex quotes an owner",
+      "refs": [
+        "H6",
+        "H12"
+      ],
+      "do": "Quotes with more than 10 part lines get a named owner and a follow-up call within a week.",
+      "evidence": "1-line quotes win 43.9%; 11+ lines win 32.1%.",
+      "owner": "Team lead"
+    },
+    {
+      "rank": 4,
+      "lever": "Run a compressor review",
+      "refs": [
+        "H11",
+        "H5",
+        "H13"
+      ],
+      "do": "Look at compressor competitors, prices and lead times separately; stop drawing conclusions about 'copyable parts' or 'packages' from compressor results.",
+      "evidence": "Compressors win 31.7% vs 42.7% for other lines, in every office.",
+      "owner": "Product line manager, Compressors"
+    },
+    {
+      "rank": 5,
+      "lever": "Work the account watch-list",
+      "refs": [
+        "H4",
+        "H9"
+      ],
+      "do": "Review the accounts that win far below expectation with their key account manager before quoting them again.",
+      "evidence": "10 accounts win significantly less than price and mix predict.",
+      "owner": "Key account managers"
+    },
+    {
+      "rank": 6,
+      "lever": "Fix the data we decide on",
+      "refs": [
+        "H10",
+        "H14",
+        "H15",
+        "H16"
+      ],
+      "do": "Add quote owner and promised delivery date to the export, keep monthly stock history, and make the loss reason mandatory.",
+      "evidence": "49.6% of Closed Lost quotes have no usable reason; no salesperson or lead-time field exists.",
+      "owner": "Sales operations"
+    }
+  ],
+  "executive_summary": "We win 40.2% of 13,262 decided quotes. Nine of the sixteen sales beliefs hold up, four are myths once the Compressor product line and line count are accounted for, and three cannot be tested with this export. The levers a sales manager controls are price against the same part (44.4% for the lowest-priced fifth vs 25.1% for the highest) and speed (42.7% when answered in 0–3 days vs 22.2% after 11–30 days). The largest single problem is the Compressor line, which wins 31.7% against 42.7% elsewhere at the same relative price."
+}

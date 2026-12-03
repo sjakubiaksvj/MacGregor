@@ -1,0 +1,170 @@
+import { useEffect, useState } from "react";
+import { Drawer } from "vaul";
+import { Comparison } from "@/components/Comparison";
+import { IconClose } from "@/components/icons";
+import { BreakdownTables, StatsPanel } from "@/components/StatsPanel";
+import { Button } from "@/components/ui/button";
+import { VerdictChip } from "@/components/VerdictChip";
+import { ChartTable, unitCaption, WinRateChart } from "@/components/WinRateChart";
+import { HYP, PILLAR_TITLE } from "@/data";
+import { cn } from "@/lib/utils";
+import type { Hypothesis, Mode } from "@/types";
+
+function Section({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
+  return (
+    <section className={cn("border-t border-line pt-5", className)}>
+      <h3 className="mb-3 font-mono text-[11px] font-medium tracking-[0.08em] text-ink-3 uppercase">{title}</h3>
+      {children}
+    </section>
+  );
+}
+
+function ChartPanel({ h, view, active }: { h: Hypothesis; view: Mode; active: boolean }) {
+  const chart = h.chart[view];
+  const cmp = view === "raw" ? h.raw : h.controlled;
+  return (
+    <div className={cn("rounded-[3px] border bg-card", active ? "border-navy/40" : "border-line")} data-testid={`chart-${view}`}>
+      <div className={cn("h-[3px]", active ? "bg-navy" : "bg-transparent")} />
+      <div className="p-4">
+        <div className="mb-1 flex items-center justify-between gap-3">
+          <span className="font-mono text-[11px] tracking-[0.06em] text-ink-3 uppercase">
+            {view === "raw" ? "Sales intuition · raw view" : "Controlled statistical reality"}
+          </span>
+          {active && <span className="hidden font-mono text-[10.5px] whitespace-nowrap text-navy sm:inline">shown on cards</span>}
+        </div>
+        <h4 className="text-[15px] leading-snug font-semibold text-ink">{chart.title}</h4>
+        <p className="mb-3 text-xs text-ink-3">{unitCaption(chart)}</p>
+        <WinRateChart chart={chart} />
+        <div className="mt-4 border-t border-line pt-3">
+          <p className="mb-2 text-xs text-ink-3">{cmp.title}</p>
+          <Comparison c={cmp} />
+        </div>
+        <details className="group mt-3">
+          <summary className="cursor-pointer text-xs font-medium text-steel select-none hover:underline">Show as table</summary>
+          <div className="mt-2">
+            <ChartTable chart={chart} />
+          </div>
+        </details>
+      </div>
+    </div>
+  );
+}
+
+export function BeliefDrawer({ id, mode, onClose }: { id: string | null; mode: Mode; onClose: () => void }) {
+  // Keep the last belief rendered while the drawer animates closed.
+  const [shown, setShown] = useState<Hypothesis | null>(id ? HYP[id] : null);
+  useEffect(() => {
+    if (id && HYP[id]) setShown(HYP[id]);
+  }, [id]);
+  const h = (id && HYP[id]) || shown;
+  const open = Boolean(id && HYP[id]);
+
+  return (
+    <Drawer.Root open={open} onOpenChange={(o) => !o && onClose()} direction="right">
+      <Drawer.Portal>
+        <Drawer.Overlay className="fixed inset-0 z-40 bg-navy/30" />
+        <Drawer.Content
+          className="fixed top-0 right-0 bottom-0 z-50 flex w-[min(940px,100vw)] flex-col border-l border-line bg-canvas outline-none"
+          data-testid="belief-drawer"
+        >
+          {h && (
+            <>
+              <div className="flex items-center justify-between gap-4 border-b border-line bg-card px-6 py-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="font-mono text-[11px] tracking-wide text-ink-3">{h.ref}</span>
+                  <span className="truncate text-xs text-ink-3">{PILLAR_TITLE[h.pillar]}</span>
+                </div>
+                <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close analysis">
+                  <IconClose />
+                </Button>
+              </div>
+              <div className="flex-1 overflow-y-auto px-6 pt-6 pb-16" data-vaul-no-drag>
+                <div className="mx-auto max-w-[860px] space-y-7">
+                  <header>
+                    <Drawer.Title className="font-serif text-[30px] leading-tight font-medium text-navy">{h.business_title}</Drawer.Title>
+                    <Drawer.Description className="mt-2 font-serif text-[17px] leading-snug text-ink-2 italic">
+                      Sales belief: “{h.belief}”
+                    </Drawer.Description>
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                      <VerdictChip h={h} mode="raw" />
+                      <span className="text-ink-3" aria-hidden="true">→</span>
+                      <VerdictChip h={h} mode="controlled" />
+                      {h.flips && <span className="font-mono text-[11px] text-cargo-ink">flips under controls</span>}
+                    </div>
+                  </header>
+
+                  <div className="rounded-[3px] border border-line bg-card p-5">
+                    <p className="text-[17px] leading-snug font-semibold text-ink">{h.headline}</p>
+                    <p className="mt-2 text-[15px] leading-7 text-ink-2">{h.narrative}</p>
+                    <p className="mt-3 font-mono text-[10.5px] text-ink-3">
+                      {h.narrative_source === "claude-cache"
+                        ? "Copy written by Claude; every number passed the grounding check against findings.json."
+                        : "Deterministic template copy generated from findings.json."}
+                    </p>
+                  </div>
+
+                  <div className="grid gap-4">
+                    <ChartPanel h={h} view="raw" active={mode === "raw"} />
+                    <ChartPanel h={h} view="controlled" active={mode === "controlled"} />
+                  </div>
+
+                  <Section title="What sales should do">
+                    <p className="border-l-2 border-navy pl-4 text-[15px] leading-7 text-ink">{h.action}</p>
+                  </Section>
+
+                  <Section title="What the data cannot say">
+                    <ul className="space-y-2 text-[14px] leading-6 text-ink-2">
+                      {h.cannot_say.map((c) => (
+                        <li key={c} className="flex gap-2.5">
+                          <span className="mt-[9px] h-[5px] w-[5px] shrink-0 bg-fog" aria-hidden="true" />
+                          <span>{c}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Section>
+
+                  <Section title="How it was tested">
+                    <dl className="grid gap-3 text-[14px] leading-6">
+                      <div>
+                        <dt className="text-xs text-ink-3">Why sales believe it</dt>
+                        <dd className="text-ink-2">{h.why_sales_believe}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs text-ink-3">Testable claim</dt>
+                        <dd className="text-ink-2">{h.claim}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs text-ink-3">Grain</dt>
+                        <dd className="text-ink-2">
+                          <span className="font-mono text-[12.5px] text-ink">{h.grain}</span>. {h.grain_reason}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs text-ink-3">Population</dt>
+                        <dd className="text-ink-2">{h.population}</dd>
+                      </div>
+                      {h.controlled.method && (
+                        <div>
+                          <dt className="text-xs text-ink-3">Controlled method</dt>
+                          <dd className="text-ink-2">{h.controlled.method}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  </Section>
+
+                  <Section title="Does it hold in every product line and office?">
+                    <BreakdownTables bd={h.breakdowns} />
+                  </Section>
+
+                  <Section title="Statistics">
+                    <StatsPanel stats={h.stats} />
+                  </Section>
+                </div>
+              </div>
+            </>
+          )}
+        </Drawer.Content>
+      </Drawer.Portal>
+    </Drawer.Root>
+  );
+}

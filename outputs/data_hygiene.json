@@ -1,0 +1,125 @@
+{
+  "source_rows": {
+    "quote_lines": 74329,
+    "customers": 240,
+    "account_classification": 151,
+    "vessels": 1376,
+    "installed_equipment": 5785,
+    "stock": 25361,
+    "plants": 8
+  },
+  "fanout": {
+    "naive_join": "quote_lines → vessels → installed_equipment on imo_number",
+    "rows_before": 74329,
+    "rows_after": 303810,
+    "multiplier": 4.09,
+    "fix": "installed_equipment joined on equipment_number (1:1); ship-level counts aggregated per imo_number before joining quotes"
+  },
+  "duplicates": {
+    "exact_duplicate_rows": 60,
+    "quotes_affected": 60,
+    "rows_before": 74329,
+    "rows_after": 74269
+  },
+  "net_value": {
+    "missing_raw_rows": 8620,
+    "missing_after_dedup": 8611,
+    "rule": "net_value_eur = quantity × net_price_eur",
+    "max_abs_deviation_on_populated_rows_eur": 0.0,
+    "populated_rows_checked": 65658
+  },
+  "charges": {
+    "charge_lines": 5245,
+    "by_type": {
+      "FREIGHT": 1818,
+      "HANDLING": 1743,
+      "DOC": 1684
+    },
+    "part_lines": 69024,
+    "distinct_part_materials": 4000,
+    "distinct_materials_incl_charges": 4003
+  },
+  "imo_backfill": {
+    "raw_lines_missing_imo": 2249,
+    "part_lines_backfilled_from_equipment": 2100,
+    "charge_lines_filled_from_quote": 146,
+    "imo_conflicts_between_line_and_equipment": 0,
+    "quotes_with_more_than_one_imo": 0,
+    "lines_still_missing_imo": 0
+  },
+  "customers": {
+    "raw_name_variants": 469,
+    "master_records": 240,
+    "resolved_ids": 240,
+    "match_methods": {
+      "ambiguous_case_insensitive": 1,
+      "case_insensitive": 131,
+      "exact": 240,
+      "legal_suffix_normalised": 97
+    },
+    "ambiguous_strings": 1,
+    "ambiguous_quotes": 13,
+    "ambiguous_quotes_reassigned_by_vessel_manager": 5,
+    "lines_not_exact_master_name": 5772,
+    "classified_accounts": 151
+  },
+  "stock": {
+    "snapshot_dates": [
+      "2026-11-15"
+    ],
+    "stock_rows": 25361,
+    "part_materials_quoted": 4000,
+    "part_materials_found_in_stock_table": 4000,
+    "materials_incl_charges_quoted": 4003,
+    "note": "Single snapshot taken after every quote was decided (look-ahead bias)."
+  },
+  "dates": {
+    "migration_date": "2025-09-12",
+    "migration_quotes": 663,
+    "migration_lines": 3309,
+    "valid_to_before_creation_lines": 3158,
+    "valid_to_before_creation_in_migration": 3158,
+    "order_before_creation_lines": 1079,
+    "order_before_creation_in_migration": 1079,
+    "max_turnaround_days_all": 835,
+    "max_turnaround_days_excl_migration": 30,
+    "lines_turnaround_over_30d": 1532,
+    "share_over_30d_from_migration": 1.0,
+    "extract_date": "2026-11-15",
+    "order_after_extract_lines": 21,
+    "order_after_extract_quotes": 7,
+    "creation_date_min": "2023-01-01",
+    "creation_date_max": "2026-10-31",
+    "request_date_coverage_lines": 0.4525
+  },
+  "outcomes": {
+    "quotes": 15000,
+    "won": 5335,
+    "lost": 7927,
+    "abandoned": 1411,
+    "open": 327,
+    "decided": 13262,
+    "decided_win_rate": 0.4023,
+    "by_status": {
+      "Abandoned | Cancelled": 294,
+      "Abandoned | Inactive": 606,
+      "Abandoned | Quote Follow-up": 511,
+      "Lost | Closed Lost": 7927,
+      "Open | Quote Follow-up": 109,
+      "Open | Quote Preparation": 104,
+      "Open | Sent": 114,
+      "Won | Closed Won": 4033,
+      "Won | Invoiced": 642,
+      "Won | PO Received": 660
+    },
+    "won_quotes_with_unconverted_lines": 1630,
+    "won_quotes_with_unconverted_part_lines": 1469,
+    "won_quotes_with_sales_order": 5335,
+    "non_won_quotes_with_sales_order": 0
+  },
+  "grains": {
+    "clean_quotes_rows": 15000,
+    "clean_part_lines_rows": 69024,
+    "all_lines_rows": 74269
+  }
+}

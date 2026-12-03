@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Front-end build
+ui/node_modules/
+ui/dist/
+
+# Intermediate data (rebuilt by run_pipeline.py)
+build/
+
+# QA artefacts
+qa/screenshots/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets
+.env
+.claude/settings.local.json
+
+# Explicitly tracked deliverables (never ignore)
+!MacGregor-Quote-Audit.html
+!mappings/
+!mappings/*.json
+!outputs/
+!outputs/*

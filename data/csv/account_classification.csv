@@ -1,0 +1,152 @@
+sap_customer_id,account_name,customer_classification,top_parent_account,key_account_manager
+100000,Corvane Lines Pte. Ltd.,C - Recurring Account,Corvane Lines Group,KAM 8
+100009,Granholm Marine AS,C - Recurring Account,Granholm Marine Group,KAM 12
+100017,Granholm Marine Holding Pte. Ltd.,C - Recurring Account,Granholm Marine Group,KAM 12
+100068,Northgale Tankers A/S,D - Account,Northgale Tankers Group,KAM 7
+100073,Northgale Tankers Technical Pte. Ltd.,D - Account,Northgale Tankers Group,KAM 7
+100078,Northgale Tankers Fleet AS,D - Account,Northgale Tankers Group,KAM 7
+100085,Northgale Tankers Management AS,D - Account,Northgale Tankers Group,KAM 7
+100095,Northgale Tankers Europe AS,D - Account,Northgale Tankers Group,KAM 7
+100127,Corvane Bulk Ltd,B - Grow Account,Corvane Bulk Group,KAM 8
+100138,"Corvane Bulk Fleet Co., Ltd.",B - Grow Account,Corvane Bulk Group,KAM 8
+100142,Arcturus Shipping Inc.,D - Account,Arcturus Shipping Group,KAM 6
+100149,Kirkhaven Navigation AS,B - Grow Account,Kirkhaven Navigation Group,KAM 4
+100156,Kirkhaven Navigation Technical AS,B - Grow Account,Kirkhaven Navigation Group,KAM 4
+100165,Kirkhaven Navigation Technical GmbH,B - Grow Account,Kirkhaven Navigation Group,KAM 4
+100173,"Kirkhaven Navigation Holding Co., Ltd.",B - Grow Account,Kirkhaven Navigation Group,KAM 4
+100180,Kirkhaven Navigation Technical A/S,B - Grow Account,Kirkhaven Navigation Group,KAM 4
+100185,Kirkhaven Navigation Fleet AB,B - Grow Account,Kirkhaven Navigation Group,KAM 4
+100217,Quillon Marine Inc.,B - Grow Account,Quillon Marine Group,KAM 10
+100228,Quillon Marine Fleet Inc.,B - Grow Account,Quillon Marine Group,KAM 10
+100235,"Kirkhaven Marine Co., Ltd.",C - Recurring Account,Kirkhaven Marine Group,KAM 4
+100238,Kirkhaven Marine Holding B.V.,C - Recurring Account,Kirkhaven Marine Group,KAM 4
+100245,Kirkhaven Marine Management Ltd,C - Recurring Account,Kirkhaven Marine Group,KAM 4
+100257,Kirkhaven Marine Technical AS,C - Recurring Account,Kirkhaven Marine Group,KAM 4
+100259,Kirkhaven Marine Management Pte. Ltd.,C - Recurring Account,Kirkhaven Marine Group,KAM 4
+100270,Kirkhaven Marine Chartering AS,C - Recurring Account,Kirkhaven Marine Group,KAM 4
+100277,Elmsund Navigation B.V.,A - MacGregor Priority Account,Elmsund Navigation Group,KAM 10
+100285,Corvane Marine Inc.,C - Recurring Account,Corvane Marine Group,KAM 8
+100327,Driftwood Bulk Ltd,C - Recurring Account,Driftwood Bulk Group,KAM 9
+100330,Driftwood Bulk Holding AB,C - Recurring Account,Driftwood Bulk Group,KAM 9
+100340,Driftwood Bulk Asia B.V.,C - Recurring Account,Driftwood Bulk Group,KAM 9
+100347,Driftwood Bulk Management B.V.,C - Recurring Account,Driftwood Bulk Group,KAM 9
+100351,Driftwood Bulk Holding GmbH,C - Recurring Account,Driftwood Bulk Group,KAM 9
+100361,Isola Carriers AS,D - Account,Isola Carriers Group,KAM 2
+100367,Isola Carriers Chartering Pte. Ltd.,D - Account,Isola Carriers Group,KAM 2
+100373,Tidewell Navigation S.A.,C - Recurring Account,Tidewell Navigation Group,KAM 1
+100383,Caldera Shipmanagement GmbH,B - Grow Account,Caldera Shipmanagement Group,KAM 8
+100386,Caldera Shipmanagement Technical B.V.,B - Grow Account,Caldera Shipmanagement Group,KAM 8
+100394,Umbra Marine AB,B - Grow Account,Umbra Marine Group,KAM 2
+100425,"Tidewell Offshore Co., Ltd.",C - Recurring Account,Tidewell Offshore Group,KAM 1
+100427,Halvard Navigation GmbH,C - Recurring Account,Halvard Navigation Group,KAM 1
+100444,Altamar Lines B.V.,A - MacGregor Priority Account,Altamar Lines Group,KAM 6
+100448,"Altamar Lines Technical Co., Ltd.",A - MacGregor Priority Account,Altamar Lines Group,KAM 6
+100456,Altamar Lines Holding A/S,A - MacGregor Priority Account,Altamar Lines Group,KAM 6
+100465,Altamar Lines Asia Ltd,A - MacGregor Priority Account,Altamar Lines Group,KAM 6
+100471,Altamar Lines Management Inc.,A - MacGregor Priority Account,Altamar Lines Group,KAM 6
+100502,Elmsund Offshore Pte. Ltd.,B - Grow Account,Elmsund Offshore Group,KAM 10
+100509,Elmsund Offshore Management S.A.,B - Grow Account,Elmsund Offshore Group,KAM 10
+100512,Elmsund Offshore Management B.V.,B - Grow Account,Elmsund Offshore Group,KAM 10
+100522,Elmsund Offshore Europe B.V.,B - Grow Account,Elmsund Offshore Group,KAM 10
+100528,Cindral Shipmanagement AS,D - Account,Cindral Shipmanagement Group,KAM 8
+100537,Cindral Shipmanagement Management B.V.,D - Account,Cindral Shipmanagement Group,KAM 8
+100540,"Cindral Shipmanagement Holding Co., Ltd.",D - Account,Cindral Shipmanagement Group,KAM 8
+100550,Cindral Shipmanagement Chartering Ltd,D - Account,Cindral Shipmanagement Group,KAM 8
+100557,Cindral Shipmanagement Technical Ltd,D - Account,Cindral Shipmanagement Group,KAM 8
+100607,"Iversen Maritime Co., Ltd.",C - Recurring Account,Iversen Maritime Group,KAM 2
+100609,"Iversen Maritime Holding Co., Ltd.",C - Recurring Account,Iversen Maritime Group,KAM 2
+100620,Iversen Maritime Fleet Ltd,C - Recurring Account,Iversen Maritime Group,KAM 2
+100623,Iversen Maritime Technical A/S,C - Recurring Account,Iversen Maritime Group,KAM 2
+100665,"Mistral Marine Co., Ltd.",C - Recurring Account,Mistral Marine Group,KAM 6
+100675,Mistral Marine Chartering GmbH,C - Recurring Account,Mistral Marine Group,KAM 6
+100684,Mistral Marine Holding S.A.,C - Recurring Account,Mistral Marine Group,KAM 6
+100687,Mistral Marine Fleet Ltd,C - Recurring Account,Mistral Marine Group,KAM 6
+100695,Mistral Marine Asia Ltd,C - Recurring Account,Mistral Marine Group,KAM 6
+100705,Saltmarsh Shipmanagement Ltd,D - Account,Saltmarsh Shipmanagement Group,KAM 12
+100710,Saltmarsh Shipmanagement Asia AS,D - Account,Saltmarsh Shipmanagement Group,KAM 12
+100718,Saltmarsh Shipmanagement Holding Pte. Ltd.,D - Account,Saltmarsh Shipmanagement Group,KAM 12
+100764,Driftwood Maritime Ltd,B - Grow Account,Driftwood Maritime Group,KAM 9
+100772,Iversen Shipping Ltd,C - Recurring Account,Iversen Shipping Group,KAM 2
+100778,Iversen Shipping Management GmbH,C - Recurring Account,Iversen Shipping Group,KAM 2
+100786,Iversen Shipping Asia S.A.,C - Recurring Account,Iversen Shipping Group,KAM 2
+100793,Iversen Shipping Europe B.V.,C - Recurring Account,Iversen Shipping Group,KAM 2
+100801,Iversen Shipping Asia B.V.,C - Recurring Account,Iversen Shipping Group,KAM 2
+100815,Kestrel Bulk Pte. Ltd.,B - Grow Account,Kestrel Bulk Group,KAM 4
+100821,"Kestrel Bulk Asia Co., Ltd.",B - Grow Account,Kestrel Bulk Group,KAM 4
+100830,Kestrel Bulk Chartering AB,B - Grow Account,Kestrel Bulk Group,KAM 4
+100833,Kestrel Bulk Holding S.A.,B - Grow Account,Kestrel Bulk Group,KAM 4
+100841,Brightwater Marine AS,B - Grow Account,Brightwater Marine Group,KAM 7
+100852,Brightwater Marine Asia Pte. Ltd.,B - Grow Account,Brightwater Marine Group,KAM 7
+100855,Brightwater Marine Management GmbH,B - Grow Account,Brightwater Marine Group,KAM 7
+100864,Brightwater Marine Holding AB,B - Grow Account,Brightwater Marine Group,KAM 7
+100869,"Brightwater Marine Asia Co., Ltd.",B - Grow Account,Brightwater Marine Group,KAM 7
+100876,Elmsund Carriers B.V.,A - MacGregor Priority Account,Elmsund Carriers Group,KAM 10
+100885,Elmsund Carriers Management B.V.,A - MacGregor Priority Account,Elmsund Carriers Group,KAM 10
+100890,Elmsund Carriers Asia Inc.,A - MacGregor Priority Account,Elmsund Carriers Group,KAM 10
+100900,Brightwater Navigation A/S,A - MacGregor Priority Account,Brightwater Navigation Group,KAM 7
+100903,Brightwater Navigation Fleet B.V.,A - MacGregor Priority Account,Brightwater Navigation Group,KAM 7
+100914,Brightwater Navigation Europe Pte. Ltd.,A - MacGregor Priority Account,Brightwater Navigation Group,KAM 7
+100922,Brightwater Navigation Holding GmbH,A - MacGregor Priority Account,Brightwater Navigation Group,KAM 7
+100945,Aldren Bulk AB,C - Recurring Account,Aldren Bulk Group,KAM 6
+101008,Zephyrine Shipping B.V.,C - Recurring Account,Zephyrine Shipping Group,KAM 7
+101018,Zephyrine Shipping Chartering AS,C - Recurring Account,Zephyrine Shipping Group,KAM 7
+101027,Zephyrine Shipping Holding S.A.,C - Recurring Account,Zephyrine Shipping Group,KAM 7
+101030,Zephyrine Shipping Holding Ltd,C - Recurring Account,Zephyrine Shipping Group,KAM 7
+101041,Solberg Bulk Ltd,D - Account,Solberg Bulk Group,KAM 12
+101065,"Glimmer Offshore Co., Ltd.",C - Recurring Account,Glimmer Offshore Group,KAM 12
+101074,Glimmer Offshore Holding Pte. Ltd.,C - Recurring Account,Glimmer Offshore Group,KAM 12
+101083,Glimmer Offshore Europe Pte. Ltd.,C - Recurring Account,Glimmer Offshore Group,KAM 12
+101089,Lumen Navigation Inc.,C - Recurring Account,Lumen Navigation Group,KAM 5
+101171,Glimmer Navigation A/S,B - Grow Account,Glimmer Navigation Group,KAM 12
+101180,Glimmer Navigation Fleet Inc.,B - Grow Account,Glimmer Navigation Group,KAM 12
+101186,Glimmer Navigation Holding GmbH,B - Grow Account,Glimmer Navigation Group,KAM 12
+101190,Glimmer Navigation Management AB,B - Grow Account,Glimmer Navigation Group,KAM 12
+101199,Tidewell Shipping AS,B - Grow Account,Tidewell Shipping Group,KAM 1
+101207,Tidewell Shipping Fleet Ltd,B - Grow Account,Tidewell Shipping Group,KAM 1
+101212,Tidewell Shipping Asia Pte. Ltd.,B - Grow Account,Tidewell Shipping Group,KAM 1
+101220,Tidewell Shipping Chartering Ltd,B - Grow Account,Tidewell Shipping Group,KAM 1
+101230,Thalassa Bulk Inc.,C - Recurring Account,Thalassa Bulk Group,KAM 1
+101236,Thalassa Bulk Fleet A/S,C - Recurring Account,Thalassa Bulk Group,KAM 1
+101242,Thalassa Bulk Holding AS,C - Recurring Account,Thalassa Bulk Group,KAM 1
+101291,Halvard Maritime B.V.,C - Recurring Account,Halvard Maritime Group,KAM 1
+101296,Halvard Maritime Asia Inc.,C - Recurring Account,Halvard Maritime Group,KAM 1
+101303,Halvard Maritime Europe Pte. Ltd.,C - Recurring Account,Halvard Maritime Group,KAM 1
+101312,Halvard Maritime Holding AS,C - Recurring Account,Halvard Maritime Group,KAM 1
+101317,Halvard Maritime Europe A/S,C - Recurring Account,Halvard Maritime Group,KAM 1
+101326,Halvard Maritime Management B.V.,C - Recurring Account,Halvard Maritime Group,KAM 1
+101332,Vantor Maritime A/S,C - Recurring Account,Vantor Maritime Group,KAM 3
+101369,Isola Shipmanagement B.V.,C - Recurring Account,Isola Shipmanagement Group,KAM 2
+101372,Isola Shipmanagement Holding GmbH,C - Recurring Account,Isola Shipmanagement Group,KAM 2
+101384,Isola Shipmanagement Management AB,C - Recurring Account,Isola Shipmanagement Group,KAM 2
+101389,Isola Shipmanagement Fleet S.A.,C - Recurring Account,Isola Shipmanagement Group,KAM 2
+101397,Isola Shipmanagement Holding AS,C - Recurring Account,Isola Shipmanagement Group,KAM 2
+101400,"Elmsund Maritime Co., Ltd.",D - Account,Elmsund Maritime Group,KAM 10
+101407,Bluefin Lines Inc.,B - Grow Account,Bluefin Lines Group,KAM 7
+101416,Bluefin Lines Holding AS,B - Grow Account,Bluefin Lines Group,KAM 7
+101423,Bluefin Lines Technical Pte. Ltd.,B - Grow Account,Bluefin Lines Group,KAM 7
+101432,Bluefin Lines Asia AS,B - Grow Account,Bluefin Lines Group,KAM 7
+101437,Bluefin Lines Europe GmbH,B - Grow Account,Bluefin Lines Group,KAM 7
+101444,Bluefin Lines Technical A/S,B - Grow Account,Bluefin Lines Group,KAM 7
+101486,Westerhavn Marine Pte. Ltd.,C - Recurring Account,Westerhavn Marine Group,KAM 4
+101495,Westerhavn Marine Management B.V.,C - Recurring Account,Westerhavn Marine Group,KAM 4
+101503,Westerhavn Marine Europe Pte. Ltd.,C - Recurring Account,Westerhavn Marine Group,KAM 4
+101509,Westerhavn Marine Holding Ltd,C - Recurring Account,Westerhavn Marine Group,KAM 4
+101512,Westerhavn Marine Chartering AB,C - Recurring Account,Westerhavn Marine Group,KAM 4
+101519,Westerhavn Marine Holding Inc.,C - Recurring Account,Westerhavn Marine Group,KAM 4
+101543,Vantor Carriers B.V.,A - MacGregor Priority Account,Vantor Carriers Group,KAM 3
+101549,Vantor Carriers Management S.A.,A - MacGregor Priority Account,Vantor Carriers Group,KAM 3
+101555,Vantor Carriers Chartering GmbH,A - MacGregor Priority Account,Vantor Carriers Group,KAM 3
+101563,Vantor Carriers Chartering AS,A - MacGregor Priority Account,Vantor Carriers Group,KAM 3
+101571,Vantor Carriers Fleet B.V.,A - MacGregor Priority Account,Vantor Carriers Group,KAM 3
+101601,Solberg Tankers AS,C - Recurring Account,Solberg Tankers Group,KAM 12
+101607,Solberg Tankers Chartering S.A.,C - Recurring Account,Solberg Tankers Group,KAM 12
+101610,Solberg Tankers Management Ltd,C - Recurring Account,Solberg Tankers Group,KAM 12
+101618,Solberg Tankers Europe Pte. Ltd.,C - Recurring Account,Solberg Tankers Group,KAM 12
+101624,Solberg Tankers Holding AB,C - Recurring Account,Solberg Tankers Group,KAM 12
+101634,Solberg Tankers Asia A/S,C - Recurring Account,Solberg Tankers Group,KAM 12
+101642,"Zephyrine Lines Co., Ltd.",A - MacGregor Priority Account,Zephyrine Lines Group,KAM 7
+101649,Zephyrine Lines Technical AB,A - MacGregor Priority Account,Zephyrine Lines Group,KAM 7
+101654,Zephyrine Lines Fleet AS,A - MacGregor Priority Account,Zephyrine Lines Group,KAM 7
+101663,Zephyrine Lines Asia AB,A - MacGregor Priority Account,Zephyrine Lines Group,KAM 7
+101666,"Zephyrine Lines Europe Co., Ltd.",A - MacGregor Priority Account,Zephyrine Lines Group,KAM 7
+101675,Zephyrine Lines Holding S.A.,A - MacGregor Priority Account,Zephyrine Lines Group,KAM 7
