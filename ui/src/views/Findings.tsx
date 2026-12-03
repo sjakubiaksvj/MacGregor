@@ -708,7 +708,6 @@ function TryIt() {
 // ---------------------------------------------------------------------------
 
 function Trust({ onData }: { onData: () => void }) {
-  const ai = F.meta.ai_provenance;
   const cannot = F.hypotheses.filter((h) => h.tone === "cannot");
   const cards = [
     {
@@ -725,17 +724,12 @@ function Trust({ onData }: { onData: () => void }) {
       ],
       more: "Every finding is a pattern in past quotes. The suggested trials are how to prove cause.",
     },
-    {
-      title: "How AI was used",
-      items: [ai.narratives, ai.part_taxonomy],
-      more: "The statistics are plain code. AI wrote words, never numbers: each number it used was checked against the analysis.",
-    },
   ];
   return (
     <section id="trust" className="scroll-mt-20 pt-20 sm:pt-24" data-testid="section-trust">
       <h2 className="max-w-[24ch] text-[30px] leading-[1.1] font-bold text-navy sm:text-[40px]">Can I trust this?</h2>
-      <p className="mt-3 max-w-[62ch] text-[16px] leading-7 text-ink-2">Honest about the data: what we cleaned, what we could not see, and where AI helped.</p>
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <p className="mt-3 max-w-[62ch] text-[16px] leading-7 text-ink-2">Honest about the data: what we cleaned and what we could not see.</p>
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
         {cards.map((c) => (
           <Card key={c.title} className="flex flex-col p-6">
             <span className="bg-grad h-1 w-10 rounded-full" aria-hidden="true" />
