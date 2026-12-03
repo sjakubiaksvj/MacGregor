@@ -158,16 +158,20 @@ def adjusted_rate(res: LogitResult, data: pd.DataFrame, overrides: dict) -> floa
     return float(np.asarray(res.result.predict(d)).mean())
 
 
-def adjusted_compare(res: LogitResult, data: pd.DataFrame, a_label: str, a_over: dict, b_label: str, b_over: dict, p_value) -> dict:
+def adjusted_compare(res: LogitResult, data: pd.DataFrame, a_label: str, a_over: dict, b_label: str, b_over: dict, p_value,
+                     *, a_n: int, b_n: int) -> dict:
+    """Like-for-like rates. ``n`` on each side is the real number of quotes in that group;
+    ``model_n`` is how many quotes the estimate averages over (all of them)."""
     a = adjusted_rate(res, data, a_over)
     b = adjusted_rate(res, data, b_over)
     n = int(res.n)
     return {
-        "a": {"label": a_label, "n": n, "win_rate": r4(a), "adjusted": True},
-        "b": {"label": b_label, "n": n, "win_rate": r4(b), "adjusted": True},
+        "a": {"label": a_label, "n": int(a_n), "win_rate": r4(a), "adjusted": True},
+        "b": {"label": b_label, "n": int(b_n), "win_rate": r4(b), "adjusted": True},
         "gap_pp": r2((a - b) * 100),
         "p_value": pval(p_value),
         "adjusted": True,
+        "model_n": n,
     }
 
 

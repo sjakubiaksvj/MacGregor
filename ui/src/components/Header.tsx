@@ -3,7 +3,7 @@ import type { View } from "@/components/CommandMenu";
 import { IconAnchor, IconSearch } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { counts, F } from "@/data";
+import { F, MODE_LABEL, PIVOT_TRUE, verdictCounts } from "@/data";
 import { cn } from "@/lib/utils";
 import type { Mode } from "@/types";
 
@@ -28,7 +28,7 @@ export function Header({
   onMode: (m: Mode) => void;
   onSearch: () => void;
 }) {
-  const c = counts(mode);
+  const c = verdictCounts();
   const n = F.meta.n_hypotheses;
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-canvas">
@@ -75,12 +75,12 @@ export function Header({
               onClick={() => onMode("raw")}
               className={cn("cursor-pointer text-[13.5px] transition-colors", mode === "raw" ? "font-semibold text-ink" : "text-ink-3 hover:text-ink")}
             >
-              Sales Intuition <span className="hidden sm:inline">(Raw View)</span>
+              {MODE_LABEL.raw}
             </button>
             <Switch
               checked={mode === "controlled"}
               onCheckedChange={(on) => onMode(on ? "controlled" : "raw")}
-              aria-label="Show controlled statistical reality"
+              aria-label="Show the like-for-like comparison"
               data-testid="reality-switch"
             />
             <button
@@ -88,23 +88,37 @@ export function Header({
               onClick={() => onMode("controlled")}
               className={cn("cursor-pointer text-[13.5px] transition-colors", mode === "controlled" ? "font-semibold text-ink" : "text-ink-3 hover:text-ink")}
             >
-              Controlled Statistical Reality
+              {MODE_LABEL.controlled}
             </button>
           </div>
           <div className="flex items-center gap-4 text-[12.5px] text-ink-2" aria-live="polite" data-testid="reality-counts">
-            <span className="inline-flex items-baseline gap-1">
-              <span className="text-ink-3">{mode === "raw" ? "Look true" : "Confirmed"}</span>
-              <NumberFlow value={c.holds} className="font-semibold text-ink" />
-              <span className="text-ink-3">/ {n}</span>
-            </span>
-            <span className="inline-flex items-baseline gap-1">
-              <span className="text-ink-3">Myths</span>
-              <NumberFlow value={c.myths} className={cn("font-semibold", c.myths ? "text-cargo-ink" : "text-ink")} />
-            </span>
-            <span className="inline-flex items-baseline gap-1">
-              <span className="text-ink-3">Cannot test</span>
-              <NumberFlow value={c.cannot} className="font-semibold text-ink" />
-            </span>
+            {mode === "raw" ? (
+              <span className="inline-flex items-baseline gap-1">
+                <span className="text-ink-3">Pivot says true</span>
+                <NumberFlow value={PIVOT_TRUE} className="font-semibold text-ink" />
+                <span className="text-ink-3">/ {n}</span>
+              </span>
+            ) : (
+              <>
+                <span className="inline-flex items-baseline gap-1">
+                  <span className="text-ink-3">Confirmed</span>
+                  <NumberFlow value={c.confirmed} className="font-semibold text-forest" />
+                  <span className="text-ink-3">/ {n}</span>
+                </span>
+                <span className="inline-flex items-baseline gap-1">
+                  <span className="text-ink-3">Partly</span>
+                  <NumberFlow value={c.partly} className="font-semibold text-ink" />
+                </span>
+                <span className="inline-flex items-baseline gap-1">
+                  <span className="text-ink-3">Wrong cause</span>
+                  <NumberFlow value={c.wrongCause} className={cn("font-semibold", c.wrongCause ? "text-cargo-ink" : "text-ink")} />
+                </span>
+                <span className="inline-flex items-baseline gap-1">
+                  <span className="text-ink-3">Cannot test</span>
+                  <NumberFlow value={c.cannot} className="font-semibold text-ink" />
+                </span>
+              </>
+            )}
           </div>
           <nav className="flex items-center gap-1 lg:hidden" aria-label="Views (compact)">
             {TABS.map((t) => (

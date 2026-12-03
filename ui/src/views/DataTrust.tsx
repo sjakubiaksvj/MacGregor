@@ -1,12 +1,16 @@
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Table, TBody, Td, Th, THead, Tr } from "@/components/ui/table";
-import { F } from "@/data";
-import { fmtOr, isRecord, num, pLabel, prettyKey } from "@/lib/format";
+import { F, HYP } from "@/data";
+import { fmtOr, isRecord, num, pct, pLabel, prettyKey } from "@/lib/format";
 
 const SEVERITY_TONE: Record<string, "myth" | "partial" | "cannot"> = { critical: "myth", high: "partial", medium: "cannot", low: "cannot" };
 
+const S16 = HYP.H16.stats as Record<string, number>;
+
 const LIMITS = [
+  `Win rates leave out the ${num(S16.abandoned)} quotes that ended with no decision and the ${num(S16.open)} still open. Counting the abandoned ones as losses would give ${pct(S16.win_rate_if_abandoned_counted_as_lost)} instead of ${pct(F.meta.baseline_win_rate)}; Compressors would still trail every other product line.`,
+  "Like for like means alike in what the export records: price, size, line count, product line, account tier and office. Anything not recorded, such as a competitor's offer, cannot be held equal.",
   "No competitor prices, competitor identity, quoted lead time or salesperson ID in the export.",
   "Stock is one snapshot taken after every quote was decided, so it cannot show availability at quote time.",
   "Loss reasons are picked after the fact and are blank or 'not defined' for about half of Closed Lost quotes.",
@@ -56,8 +60,8 @@ export function DataTrust() {
       <p className="font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase">Can you trust these numbers?</p>
       <h1 className="mt-3 font-serif text-[40px] leading-[1.05] font-medium text-navy sm:text-[48px]">Data Trust &amp; Hygiene</h1>
       <p className="mt-3 max-w-[66ch] text-[16px] leading-7 text-ink-2">
-        A naive join fans the data out fourfold, and the export hides six more traps that would each change the answer. This page shows what
-        was found, what was done, and the models behind the controlled view, so an analyst can check the work.
+        A careless join copies every quote line about four times, and the export hides six more problems, several of which would change the answer on
+        their own. This page shows what was found, what was done, and the models behind the like-for-like comparison, so an analyst can check the work.
       </p>
 
       <Card className="mt-8 p-5">
@@ -70,7 +74,7 @@ export function DataTrust() {
       </Card>
 
       <section className="mt-12 border-t-2 border-navy pt-5">
-        <h2 className="font-serif text-[27px] font-medium text-navy">The join fan-out and six data traps</h2>
+        <h2 className="font-serif text-[27px] font-medium text-navy">What counts as a win, the join fan-out, and five more problems</h2>
         <div className="mt-5 grid gap-4 lg:grid-cols-2" data-testid="data-traps">
           {F.data_traps.map((t, i) => (
             <Card key={t.id} className="p-5">
@@ -114,10 +118,11 @@ export function DataTrust() {
       </section>
 
       <section className="mt-12 border-t-2 border-navy pt-5">
-        <h2 className="font-serif text-[27px] font-medium text-navy">The model behind “controlled”</h2>
+        <h2 className="font-serif text-[27px] font-medium text-navy">The model behind the like-for-like comparison</h2>
         <p className="mt-2 max-w-[70ch] text-[14px] leading-6 text-ink-2">
-          Logistic regression on {num(main.n)} decided quotes (pseudo-R² {main.pseudo_r2.toFixed(3)}). An odds ratio below 1 means lower odds of
-          winning; 10-point price premium and doubling of lines or value are the units.
+          Logistic regression on {num(main.n)} decided quotes (pseudo-R² {main.pseudo_r2.toFixed(3)}). How to read the odds ratio: 1.00 means no effect,
+          0.80 means the odds of winning are 20% lower for each step, 1.20 means 20% higher. The steps are 10% above the part's usual price, and each
+          doubling of lines or value. The cards translate these into win rates.
         </p>
         <Card className="mt-4 p-4">
           <Table>

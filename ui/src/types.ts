@@ -18,8 +18,10 @@ export interface Comparison {
   p_value?: number | null;
   p_value_model?: number | null;
   p_value_interaction?: number | null;
+  p_value_test?: number | null;
   odds_ratio_model?: number | null;
   adjusted?: boolean;
+  model_n?: number | null;
   method?: string;
   test?: string;
 }

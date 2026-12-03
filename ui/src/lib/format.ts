@@ -5,11 +5,19 @@ export function pct(x: number | null | undefined, digits = 1): string {
   return `${(x * 100).toFixed(digits)}%`;
 }
 
+/** A gap between two win rates, in plain words: "9.6 points" (direction is shown by the bars). */
 export function pp(x: number | null | undefined): string {
   if (x === null || x === undefined) return "—";
-  if (Math.abs(x) < 0.05) return "0.0 pp";
-  const sign = x > 0 ? "+" : "−";
-  return `${sign}${Math.abs(x).toFixed(1)} pp`;
+  const v = Math.abs(x);
+  return `${v < 0.05 ? "0.0" : v.toFixed(1)} points`;
+}
+
+/** Plain-language reading of a p-value for sales managers; the exact value stays in the tooltip. */
+export function patternLabel(p: number | null | undefined): string {
+  if (p === null || p === undefined) return "";
+  if (p < 0.01) return "Clear pattern";
+  if (p < 0.05) return "Weak pattern";
+  return "Could be chance";
 }
 
 export function num(x: number | null | undefined): string {

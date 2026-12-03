@@ -1,0 +1,4001 @@
+material_number,description,usual_price_eur,lines_quoted
+1000003,Directional valve kit,196.86,18
+1001359,Unloader valve DN50,3044.82,24
+1002314,Hydraulic pump kit,399.26,11
+1003670,Crankshaft bearing ,328.88,24
+1004625,Hydraulic pump kit,628.84,14
+1005981,Piston ring set kit,1574.95,33
+1006936,Hydraulic pump kit,359.84,12
+1008292,Unloader valve DN50,395.91,46
+1009247,Directional valve MK2,267.69,18
+1010603,Unloader valve DN50,1560.96,33
+1011558,Directional valve ,132.7,12
+1012914,Piston ring set ,185.3,40
+1013869,Hydraulic cylinder seal kit MK2,106.4,15
+1015225,Compressor overhaul kit ,6864.7,34
+1016180,Directional valve DN50,159.04,20
+1017536,Piston ring set kit,644.92,38
+1018491,Pressure relief valve type B,35.63,13
+1019847,Piston ring set complete,321.48,38
+1020802,Hydraulic hose assy DN50,159.36,10
+1022158,Crankshaft bearing MK2,956.36,33
+1023113,Pressure relief valve complete,191.94,9
+1024469,Unloader valve ,198.33,28
+1025424,Hydraulic hose assy ,361.56,6
+1026780,Valve plate MK2,838.17,35
+1027735,Hydraulic pump complete,124.08,17
+1029091,Valve plate type B,593.15,27
+1030046,Hydraulic pump type B,289.51,19
+1031402,Compressor overhaul kit type B,1284.25,30
+1032357,Directional valve ,58.56,22
+1033713,Compressor overhaul kit DN50,94.0,28
+1034668,Hydraulic hose assy ,83.65,17
+1036024,Compressor overhaul kit ,228.6,29
+1036979,Hydraulic hose assy MK2,78.72,14
+1038335,Unloader valve ,182.5,27
+1039290,Hydraulic hose assy type B,1021.43,17
+1040646,Valve plate ,596.3,27
+1041601,Hydraulic hose assy DN50,79.46,20
+1042957,Piston ring set MK2,498.73,29
+1043912,Directional valve ,226.44,17
+1045268,Valve plate kit,1167.42,26
+1046223,Hydraulic cylinder seal kit DN50,101.4,18
+1047579,Piston ring set DN50,1739.24,25
+1048534,Hydraulic hose assy kit,213.83,9
+1049890,Unloader valve complete,7361.4,30
+1050845,Directional valve kit,377.08,18
+1052201,Crankshaft bearing complete,537.57,25
+1053156,Hydraulic pump DN50,257.08,14
+1054512,Crankshaft bearing DN50,462.02,24
+1055467,Directional valve type B,493.79,18
+1056823,Compressor overhaul kit DN50,390.59,34
+1057778,Hydraulic cylinder seal kit kit,2825.21,8
+1059134,Crankshaft bearing kit,155.87,29
+1060089,Pressure relief valve kit,73.24,22
+1061445,Unloader valve kit,478.4,24
+1062400,Hydraulic pump kit,93.1,22
+1063756,Unloader valve DN50,83.54,30
+1064711,Directional valve DN50,252.46,14
+1066067,Crankshaft bearing ,95.84,26
+1067022,Directional valve complete,101.99,10
+1068378,Piston ring set ,928.54,42
+1069333,Hydraulic cylinder seal kit kit,102.64,21
+1070689,Unloader valve complete,93.3,24
+1071644,Hydraulic hose assy kit,934.32,10
+1073000,Valve plate type B,152.24,24
+1073955,Hydraulic cylinder seal kit type B,36.8,14
+1075311,Compressor overhaul kit complete,812.5,43
+1076266,Hydraulic cylinder seal kit kit,144.93,17
+1077622,Crankshaft bearing DN50,443.81,31
+1078577,Pressure relief valve kit,63.76,17
+1079933,Compressor overhaul kit DN50,969.21,40
+1080888,Hydraulic pump type B,92.34,14
+1082244,Compressor overhaul kit MK2,947.78,37
+1083199,Hydraulic hose assy type B,382.38,11
+1084555,Crankshaft bearing kit,392.73,29
+1085510,Hydraulic hose assy kit,55.24,14
+1086866,Valve plate ,1274.68,29
+1087821,Hydraulic cylinder seal kit MK2,82.09,15
+1089177,Unloader valve MK2,160.93,24
+1090132,Pressure relief valve DN50,1087.43,14
+1091488,Compressor overhaul kit DN50,200.58,44
+1092443,Directional valve complete,715.96,13
+1093799,Valve plate DN50,120.02,37
+1094754,Hydraulic cylinder seal kit MK2,45.19,14
+1096110,Piston ring set type B,365.98,34
+1097065,Pressure relief valve ,471.6,9
+1098421,Piston ring set kit,944.97,33
+1099376,Pressure relief valve MK2,174.48,16
+1100732,Crankshaft bearing kit,3800.97,35
+1101687,Hydraulic cylinder seal kit DN50,1145.17,19
+1103043,Valve plate ,1363.24,33
+1103998,Hydraulic hose assy complete,653.52,13
+1105354,Piston ring set kit,1543.94,27
+1106309,Hydraulic pump kit,93.0,12
+1107665,Valve plate ,405.82,33
+1108620,Hydraulic cylinder seal kit type B,70.12,14
+1109976,Crankshaft bearing complete,606.62,29
+1110931,Pressure relief valve DN50,34.42,16
+1112287,Crankshaft bearing complete,233.36,26
+1113242,Directional valve DN50,212.05,13
+1114598,Unloader valve type B,2922.37,36
+1115553,Hydraulic cylinder seal kit ,711.86,18
+1116909,Crankshaft bearing kit,162.49,38
+1117864,Hydraulic pump DN50,384.6,30
+1119220,Piston ring set MK2,258.74,28
+1120175,Hydraulic hose assy kit,49.2,12
+1121531,Crankshaft bearing complete,121.82,28
+1122486,Pressure relief valve complete,860.82,18
+1123842,Crankshaft bearing MK2,1337.87,27
+1124797,Directional valve DN50,748.06,13
+1126153,Valve plate type B,902.53,27
+1127108,Hydraulic hose assy complete,253.24,15
+1128464,Unloader valve DN50,366.55,38
+1129419,Hydraulic pump DN50,87.23,15
+1130775,Valve plate type B,182.31,33
+1131730,Hydraulic hose assy ,757.17,23
+1133086,Unloader valve type B,92.0,38
+1134041,Hydraulic cylinder seal kit complete,196.8,15
+1135397,Compressor overhaul kit DN50,453.21,31
+1136352,Hydraulic pump complete,640.2,13
+1137708,Unloader valve DN50,680.82,29
+1138663,Hydraulic pump ,215.33,25
+1140019,Compressor overhaul kit MK2,588.77,33
+1140974,Hydraulic pump DN50,161.54,12
+1142330,Compressor overhaul kit kit,1468.18,34
+1143285,Directional valve type B,868.4,16
+1144641,Crankshaft bearing type B,169.91,28
+1145596,Hydraulic hose assy complete,161.26,23
+1146952,Unloader valve MK2,232.34,28
+1147907,Pressure relief valve MK2,252.53,16
+1149263,Crankshaft bearing DN50,317.26,25
+1150218,Pressure relief valve MK2,1698.14,6
+1151574,Valve plate MK2,516.13,35
+1152529,Directional valve kit,302.48,13
+1153885,Compressor overhaul kit ,104.68,34
+1154840,Directional valve MK2,37.38,18
+1156196,Unloader valve ,1071.13,36
+1157151,Hydraulic pump MK2,1168.1,11
+1158507,Compressor overhaul kit complete,420.87,33
+1159462,Directional valve ,594.48,9
+1160818,Valve plate MK2,169.1,24
+1161773,Hydraulic pump ,232.33,11
+1163129,Piston ring set type B,680.38,24
+1164084,Directional valve MK2,562.76,7
+1165440,Piston ring set type B,756.04,22
+1166395,Directional valve MK2,424.2,13
+1167751,Valve plate MK2,267.91,27
+1168706,Hydraulic pump ,69.23,15
+1170062,Unloader valve ,1407.2,30
+1171017,Pressure relief valve complete,178.18,16
+1172373,Unloader valve type B,835.04,40
+1173328,Hydraulic cylinder seal kit kit,586.14,7
+1174684,Compressor overhaul kit ,274.78,33
+1175639,Hydraulic cylinder seal kit type B,347.02,16
+1176995,Compressor overhaul kit ,806.86,43
+1177950,Hydraulic cylinder seal kit DN50,3648.4,12
+1179306,Valve plate MK2,54.6,37
+1180261,Hydraulic pump ,57.29,15
+1181617,Compressor overhaul kit complete,314.66,37
+1182572,Directional valve type B,183.42,16
+1183928,Piston ring set kit,524.8,28
+1184883,Directional valve kit,369.46,19
+1186239,Compressor overhaul kit DN50,2602.16,29
+1187194,Hydraulic cylinder seal kit DN50,181.26,17
+1188550,Unloader valve kit,119.72,42
+1189505,Pressure relief valve MK2,1301.16,14
+1190861,Piston ring set complete,522.31,26
+1191816,Hydraulic hose assy ,155.74,14
+1193172,Crankshaft bearing complete,223.26,34
+1194127,Hydraulic hose assy ,2190.26,14
+1195483,Unloader valve ,5868.35,37
+1196438,Hydraulic cylinder seal kit ,475.92,14
+1197794,Unloader valve kit,466.89,24
+1198749,Directional valve ,16.67,14
+1200105,Compressor overhaul kit DN50,92.78,36
+1201060,Pressure relief valve ,93.72,16
+1202416,Valve plate MK2,1527.58,26
+1203371,Hydraulic pump type B,631.73,18
+1204727,Crankshaft bearing MK2,1003.6,31
+1205682,Directional valve MK2,290.53,17
+1207038,Crankshaft bearing complete,7800.06,31
+1207993,Hydraulic hose assy ,1305.59,14
+1209349,Valve plate ,120.27,37
+1210304,Pressure relief valve MK2,169.04,12
+1211660,Piston ring set ,512.78,24
+1212615,Hydraulic cylinder seal kit MK2,119.99,19
+1213971,Piston ring set kit,68.0,36
+1214926,Directional valve DN50,453.02,17
+1216282,Unloader valve type B,579.57,34
+1217237,Hydraulic cylinder seal kit ,957.3,19
+1218593,Crankshaft bearing ,1824.82,36
+1219548,Hydraulic hose assy MK2,571.63,19
+1220904,Valve plate complete,200.55,27
+1221859,Pressure relief valve DN50,216.66,16
+1223215,Piston ring set ,93.65,34
+1224170,Hydraulic pump kit,66.18,12
+1225526,Unloader valve DN50,386.93,37
+1226481,Hydraulic pump ,825.66,11
+1227837,Valve plate type B,2750.57,42
+1228792,Hydraulic cylinder seal kit complete,101.91,12
+1230148,Compressor overhaul kit kit,469.75,30
+1231103,Hydraulic cylinder seal kit kit,26.05,22
+1232459,Crankshaft bearing kit,696.34,32
+1233414,Directional valve kit,179.98,17
+1234770,Piston ring set MK2,1012.32,26
+1235725,Hydraulic hose assy ,534.3,9
+1237081,Crankshaft bearing kit,1163.43,25
+1238036,Pressure relief valve kit,146.47,17
+1239392,Crankshaft bearing complete,1486.24,19
+1240347,Directional valve type B,226.79,17
+1241703,Crankshaft bearing MK2,766.71,39
+1242658,Directional valve MK2,302.82,13
+1244969,Pressure relief valve kit,704.8,16
+1247280,Hydraulic hose assy kit,959.6,12
+1249591,Hydraulic pump ,402.35,13
+1251902,Directional valve complete,1233.85,17
+1254213,Directional valve DN50,928.87,13
+1256524,Hydraulic pump MK2,1372.76,19
+1258835,Hydraulic hose assy ,356.79,15
+1261146,Directional valve DN50,117.26,22
+1263457,Pressure relief valve kit,690.49,18
+1265768,Directional valve MK2,183.68,8
+1268079,Hydraulic cylinder seal kit complete,747.87,17
+1270390,Pressure relief valve complete,289.66,21
+1272701,Pressure relief valve complete,582.19,10
+1275012,Directional valve DN50,79.5,12
+1277323,Hydraulic hose assy DN50,87.02,8
+1279634,Hydraulic hose assy complete,115.36,10
+1281945,Hydraulic pump DN50,132.12,14
+1284256,Pressure relief valve MK2,831.86,14
+1286567,Directional valve type B,329.68,11
+1288878,Hydraulic pump complete,200.66,9
+1291189,Pressure relief valve kit,739.3,16
+1293500,Directional valve kit,125.68,8
+1295811,Hydraulic cylinder seal kit kit,601.48,17
+1298122,Hydraulic cylinder seal kit MK2,276.98,21
+1300433,Hydraulic hose assy MK2,1157.26,20
+1302744,Hydraulic hose assy complete,131.25,13
+1305055,Hydraulic cylinder seal kit DN50,1498.79,18
+1307366,Hydraulic hose assy ,73.56,18
+1309677,Directional valve type B,309.46,17
+1311988,Pressure relief valve type B,1265.55,18
+1314299,Hydraulic pump kit,344.83,13
+1316610,Hydraulic cylinder seal kit complete,532.18,16
+1318921,Directional valve complete,493.71,10
+1321232,Pressure relief valve DN50,1036.78,20
+1323543,Hydraulic hose assy complete,258.45,14
+1325854,Directional valve ,66.7,14
+1328165,Hydraulic hose assy complete,179.21,15
+1330476,Hydraulic pump type B,253.3,19
+1332787,Directional valve complete,419.28,10
+1335098,Directional valve DN50,13.64,18
+1337409,Hydraulic hose assy DN50,567.64,18
+1339720,Directional valve complete,531.51,21
+1342031,Directional valve MK2,499.96,14
+1344342,Directional valve ,688.11,13
+1346653,Directional valve ,414.22,12
+1348964,Pressure relief valve type B,265.31,19
+1351275,Hydraulic pump kit,1065.44,13
+1353586,Hydraulic hose assy DN50,197.75,18
+1355897,Hydraulic hose assy DN50,1239.19,18
+1358208,Hydraulic hose assy ,371.92,13
+1360519,Pressure relief valve MK2,205.84,12
+1362830,Hydraulic cylinder seal kit complete,150.99,15
+1365141,Hydraulic cylinder seal kit DN50,452.14,19
+1367452,Hydraulic pump complete,205.26,8
+1369763,Hydraulic cylinder seal kit MK2,114.76,24
+1372074,Pressure relief valve DN50,128.66,17
+1374385,Hydraulic hose assy type B,2255.54,16
+1376696,Hydraulic pump ,262.43,25
+1379007,Hydraulic cylinder seal kit ,173.24,22
+1381318,Hydraulic cylinder seal kit MK2,454.21,22
+1383629,Hydraulic hose assy DN50,344.47,17
+1385940,Hydraulic cylinder seal kit type B,458.02,12
+1388251,Hydraulic hose assy DN50,133.93,14
+1390562,Pressure relief valve DN50,350.58,14
+1392873,Pressure relief valve complete,73.79,8
+1395184,Directional valve kit,187.0,17
+1397495,Hydraulic pump type B,97.01,19
+1399806,Hydraulic hose assy type B,708.63,14
+1402117,Hydraulic pump complete,178.81,16
+1404428,Pressure relief valve type B,1218.44,15
+1406739,Directional valve MK2,634.65,18
+1409050,Hydraulic cylinder seal kit kit,240.64,23
+1411361,Hydraulic pump kit,717.4,22
+1413672,Directional valve ,1313.95,9
+1415983,Hydraulic cylinder seal kit MK2,236.29,16
+1418294,Hydraulic cylinder seal kit kit,80.55,15
+1420605,Directional valve complete,1070.59,18
+1422916,Directional valve complete,527.24,15
+1425227,Pressure relief valve ,173.96,13
+1427538,Hydraulic cylinder seal kit kit,675.11,17
+1429849,Hydraulic hose assy type B,598.58,12
+1432160,Hydraulic cylinder seal kit MK2,180.24,17
+1434471,Hydraulic pump type B,328.1,13
+1436782,Hydraulic hose assy ,56.2,16
+1439093,Pressure relief valve type B,378.92,22
+1441404,Hydraulic cylinder seal kit complete,997.7,20
+1443715,Directional valve ,380.88,16
+1446026,Hydraulic hose assy ,308.33,15
+1448337,Hydraulic cylinder seal kit DN50,299.79,15
+1450648,Hydraulic cylinder seal kit ,298.94,15
+1452959,Hydraulic hose assy kit,206.2,14
+1455270,Hydraulic pump DN50,91.5,18
+1457581,Pressure relief valve kit,321.07,13
+1459892,Pressure relief valve ,888.55,12
+1462203,Hydraulic pump complete,269.85,19
+1464514,Hydraulic cylinder seal kit kit,815.34,13
+1466825,Directional valve MK2,267.84,11
+1469136,Hydraulic pump type B,226.03,13
+1471447,Directional valve complete,170.56,24
+1473758,Hydraulic cylinder seal kit complete,115.18,17
+1476069,Hydraulic hose assy complete,59.52,14
+1478380,Hydraulic hose assy MK2,514.49,13
+1480691,Hydraulic pump complete,1104.68,15
+1483002,Hydraulic pump DN50,28.79,13
+1485313,Hydraulic hose assy MK2,653.09,12
+1487624,Hydraulic pump kit,401.54,18
+1489935,Hydraulic hose assy kit,253.01,17
+1492246,Hydraulic hose assy type B,97.69,8
+1494557,Hydraulic hose assy type B,1540.33,12
+1496868,Hydraulic hose assy kit,408.04,11
+1499179,Directional valve ,247.14,14
+1501490,Directional valve kit,1318.1,21
+1503801,Hydraulic cylinder seal kit MK2,758.75,13
+1506112,Hydraulic pump complete,27.53,11
+1508423,Hydraulic cylinder seal kit DN50,141.84,14
+1510734,Pressure relief valve type B,361.72,18
+1513045,Hydraulic pump ,888.46,21
+1515356,Hydraulic pump kit,468.4,15
+1517667,Hydraulic hose assy type B,67.26,9
+1519978,Hydraulic cylinder seal kit complete,340.37,8
+1522289,Pressure relief valve DN50,570.36,16
+1524600,Pressure relief valve kit,1082.08,8
+1526911,Directional valve ,566.72,14
+1529222,Directional valve kit,33.55,17
+1531533,Pressure relief valve complete,158.7,14
+1533844,Directional valve type B,628.34,16
+1536155,Hydraulic cylinder seal kit MK2,427.86,12
+1538466,Pressure relief valve type B,498.73,12
+1540777,Hydraulic cylinder seal kit kit,265.62,11
+1543088,Hydraulic cylinder seal kit DN50,179.08,19
+1545399,Hydraulic hose assy type B,243.53,12
+1547710,Hydraulic hose assy ,191.29,9
+1550021,Pressure relief valve DN50,953.9,13
+1552332,Pressure relief valve kit,829.39,10
+1554643,Hydraulic hose assy DN50,116.58,17
+1556954,Hydraulic cylinder seal kit complete,99.67,20
+1559265,Directional valve complete,261.62,15
+1561576,Directional valve DN50,112.92,13
+1563887,Hydraulic cylinder seal kit MK2,153.14,19
+1566198,Hydraulic cylinder seal kit kit,471.9,14
+1568509,Hydraulic hose assy type B,184.67,18
+1570820,Pressure relief valve MK2,972.53,13
+1573131,Directional valve ,91.52,12
+1575442,Hydraulic hose assy kit,88.74,14
+1577753,Pressure relief valve DN50,23.0,18
+1580064,Pressure relief valve DN50,150.08,14
+1582375,Pressure relief valve ,62.93,13
+1584686,Directional valve ,2018.72,16
+1586997,Directional valve MK2,311.64,20
+1589308,Hydraulic cylinder seal kit MK2,144.11,14
+1591619,Hydraulic cylinder seal kit type B,629.37,16
+1593930,Pressure relief valve complete,20.7,16
+1596241,Pressure relief valve kit,142.69,12
+1598552,Directional valve complete,294.17,13
+1600863,Pressure relief valve MK2,344.13,11
+1603174,Directional valve DN50,401.56,18
+1605485,Hydraulic cylinder seal kit type B,194.93,12
+1607796,Pressure relief valve MK2,34.93,17
+1610107,Hydraulic pump complete,295.86,16
+1612418,Directional valve kit,76.93,19
+1614729,Hydraulic cylinder seal kit MK2,249.26,13
+1617040,Pressure relief valve complete,612.3,18
+1619351,Hydraulic pump MK2,364.54,18
+1621662,Hydraulic cylinder seal kit kit,29.98,14
+1623973,Pressure relief valve type B,755.46,16
+1626284,Directional valve DN50,479.17,19
+1628595,Pressure relief valve ,80.23,20
+1630906,Directional valve MK2,1148.23,17
+1633217,Directional valve DN50,475.55,12
+1635528,Hydraulic hose assy DN50,336.1,23
+1637839,Pressure relief valve kit,24.61,12
+1640150,Directional valve DN50,15.48,15
+1642461,Hydraulic hose assy ,258.6,14
+1644772,Pressure relief valve MK2,319.76,15
+1647083,Pressure relief valve ,1795.95,13
+1649394,Hydraulic pump kit,323.74,12
+1651705,Hydraulic pump complete,49.66,14
+1654016,Hydraulic cylinder seal kit DN50,1244.01,20
+1656327,Directional valve MK2,271.42,20
+1658638,Pressure relief valve MK2,1474.76,15
+1660949,Hydraulic pump complete,60.42,13
+1663260,Hydraulic cylinder seal kit MK2,57.53,16
+1665571,Hydraulic pump type B,46.5,11
+1667882,Hydraulic pump type B,274.68,17
+1670193,Pressure relief valve ,1321.74,12
+1672504,Pressure relief valve complete,214.31,14
+1674815,Hydraulic pump type B,98.51,17
+1677126,Pressure relief valve MK2,1953.42,10
+1679437,Pressure relief valve complete,576.48,22
+1681748,Directional valve DN50,53.22,10
+1684059,Hydraulic hose assy kit,169.27,13
+1686370,Pressure relief valve ,156.42,18
+1688681,Hydraulic pump type B,149.07,18
+1690992,Directional valve complete,151.95,15
+1693303,Hydraulic pump DN50,64.24,14
+1695614,Hydraulic hose assy kit,120.79,13
+1697925,Directional valve ,405.63,15
+1700236,Pressure relief valve DN50,213.77,23
+1702547,Pressure relief valve DN50,188.74,13
+1704858,Hydraulic hose assy ,89.83,15
+1707169,Hydraulic hose assy MK2,257.84,14
+1709480,Hydraulic pump type B,60.7,10
+1711791,Hydraulic pump kit,1300.37,22
+1714102,Hydraulic hose assy MK2,607.16,10
+1716413,Directional valve DN50,301.5,18
+1718724,Pressure relief valve ,551.14,17
+1721035,Hydraulic cylinder seal kit ,57.3,12
+1723346,Hydraulic pump DN50,174.08,12
+1725657,Directional valve ,112.63,17
+1727968,Pressure relief valve complete,84.74,8
+1730279,Directional valve MK2,164.88,17
+1732590,Directional valve complete,658.54,15
+1734901,Hydraulic hose assy complete,2705.8,15
+1737212,Hydraulic cylinder seal kit DN50,130.18,12
+1739523,Directional valve kit,75.31,21
+1741834,Directional valve ,434.24,12
+1744145,Hydraulic pump DN50,249.13,13
+1746456,Hydraulic cylinder seal kit kit,725.28,15
+1748767,Hydraulic pump type B,392.02,11
+1751078,Hydraulic hose assy ,641.53,8
+1753389,Pressure relief valve kit,222.12,10
+1755700,Hydraulic pump ,208.14,18
+1758011,Directional valve DN50,1798.24,14
+1760322,Hydraulic hose assy ,622.19,16
+1762633,Directional valve type B,143.5,17
+1764944,Pressure relief valve kit,119.47,12
+1767255,Hydraulic cylinder seal kit DN50,45.09,15
+1769566,Pressure relief valve DN50,1315.04,13
+1771877,Hydraulic pump complete,862.58,17
+1774188,Pressure relief valve kit,154.23,12
+1776499,Directional valve kit,236.19,18
+1778810,Hydraulic hose assy DN50,52.32,19
+1781121,Hydraulic pump MK2,350.44,14
+1783432,Pressure relief valve type B,152.97,13
+1785743,Pressure relief valve kit,185.72,13
+1788054,Hydraulic cylinder seal kit ,878.71,14
+1790365,Hydraulic hose assy MK2,165.68,21
+1792676,Hydraulic hose assy ,190.98,16
+1794987,Hydraulic cylinder seal kit MK2,2109.74,14
+1797298,Directional valve kit,332.34,12
+1799609,Hydraulic pump kit,123.8,14
+1801920,Hydraulic hose assy kit,487.95,13
+1804231,Directional valve DN50,151.74,20
+1806542,Hydraulic cylinder seal kit ,584.19,15
+1808853,Hydraulic hose assy ,672.18,11
+1811164,Directional valve kit,106.33,14
+1813475,Pressure relief valve MK2,166.39,19
+1815786,Hydraulic hose assy type B,171.94,17
+1818097,Hydraulic hose assy kit,314.92,16
+1820408,Hydraulic cylinder seal kit MK2,192.79,25
+1822719,Pressure relief valve type B,1135.48,18
+1825030,Pressure relief valve type B,686.3,20
+1827341,Directional valve complete,97.16,16
+1829652,Hydraulic hose assy complete,35.36,16
+1831963,Directional valve ,288.73,18
+1834274,Hydraulic cylinder seal kit MK2,173.95,14
+1836585,Hydraulic cylinder seal kit DN50,388.29,15
+1838896,Hydraulic hose assy type B,248.82,13
+1841207,Hydraulic pump DN50,408.02,18
+1843518,Pressure relief valve DN50,905.14,11
+1845829,Hydraulic cylinder seal kit ,70.72,11
+1848140,Hydraulic hose assy MK2,424.02,8
+1850451,Pressure relief valve type B,536.0,7
+1852762,Hydraulic hose assy DN50,278.1,11
+1855073,Directional valve ,112.93,16
+1857384,Pressure relief valve kit,278.91,15
+1859695,Directional valve type B,952.86,15
+1862006,Pressure relief valve complete,154.4,24
+1864317,Hydraulic cylinder seal kit kit,158.06,14
+1866628,Hydraulic pump complete,357.58,15
+1868939,Hydraulic hose assy MK2,615.12,15
+1871250,Hydraulic cylinder seal kit complete,1231.14,26
+1873561,Directional valve DN50,204.88,8
+1875872,Hydraulic pump complete,787.64,8
+1878183,Hydraulic cylinder seal kit kit,59.85,16
+1880494,Hydraulic hose assy MK2,41.99,15
+1882805,Pressure relief valve complete,116.14,16
+1885116,Directional valve complete,82.79,15
+1887427,Hydraulic hose assy type B,155.51,18
+1889738,Hydraulic pump DN50,332.94,19
+1892049,Hydraulic pump kit,158.1,15
+1894360,Hydraulic pump complete,2457.3,11
+1896671,Hydraulic pump complete,1657.01,16
+1898982,Hydraulic pump kit,145.49,14
+1901293,Hydraulic cylinder seal kit kit,384.3,7
+1903604,Hydraulic pump MK2,1062.45,22
+1905915,Hydraulic cylinder seal kit ,69.17,8
+1908226,Directional valve type B,50.05,11
+1910537,Hydraulic hose assy ,370.75,19
+1912848,Hydraulic cylinder seal kit ,62.93,12
+1915159,Hydraulic cylinder seal kit complete,373.73,15
+1917470,Hydraulic pump MK2,2295.4,17
+1919781,Pressure relief valve ,568.07,18
+1922092,Directional valve ,66.6,13
+1924403,Hydraulic hose assy kit,103.96,14
+1926714,Pressure relief valve type B,359.09,15
+1929025,Hydraulic cylinder seal kit type B,719.26,10
+1931336,Hydraulic hose assy complete,677.58,9
+1933647,Directional valve MK2,623.65,17
+1935958,Pressure relief valve MK2,100.43,11
+1938269,Hydraulic pump complete,716.59,14
+1940580,Hydraulic pump MK2,288.03,16
+1942891,Hydraulic pump MK2,73.77,15
+1945202,Hydraulic hose assy DN50,43.81,13
+1947513,Pressure relief valve ,264.32,12
+1949824,Hydraulic cylinder seal kit DN50,157.26,16
+1952135,Hydraulic pump MK2,1351.26,16
+1954446,Hydraulic cylinder seal kit type B,1043.38,17
+1956757,Pressure relief valve DN50,121.34,18
+1959068,Hydraulic hose assy MK2,236.78,17
+1961379,Pressure relief valve complete,515.58,14
+1963690,Pressure relief valve ,1602.37,23
+1966001,Hydraulic cylinder seal kit kit,128.43,18
+1968312,Directional valve ,1676.6,18
+1970623,Directional valve kit,21.56,14
+1972934,Hydraulic cylinder seal kit kit,198.54,20
+1975245,Hydraulic hose assy MK2,1285.76,10
+1977556,Directional valve ,245.67,16
+1979867,Directional valve ,204.13,17
+1982178,Hydraulic hose assy type B,119.38,12
+1984489,Directional valve DN50,283.25,17
+1986800,Hydraulic cylinder seal kit MK2,326.99,12
+1989111,Pressure relief valve type B,602.28,15
+1991422,Pressure relief valve kit,149.14,15
+1993733,Pressure relief valve type B,422.7,14
+1996044,Hydraulic cylinder seal kit MK2,861.08,18
+1998355,Directional valve type B,558.42,16
+2000666,Hydraulic pump kit,108.25,22
+2002977,Pressure relief valve kit,1494.86,13
+2005288,Directional valve MK2,731.86,13
+2007599,Hydraulic pump complete,59.49,14
+2009910,Directional valve kit,222.12,20
+2012221,Hydraulic pump DN50,127.27,13
+2014532,Hydraulic cylinder seal kit ,218.28,21
+2016843,Directional valve MK2,70.81,17
+2019154,Hydraulic pump kit,191.44,7
+2021465,Hydraulic hose assy kit,675.2,15
+2023776,Hydraulic pump MK2,1254.49,12
+2026087,Hydraulic hose assy type B,934.86,13
+2028398,Hydraulic pump DN50,1723.89,10
+2030709,Hydraulic pump DN50,493.6,12
+2033020,Directional valve MK2,132.09,13
+2035331,Directional valve DN50,1014.5,15
+2037642,Directional valve complete,1656.33,19
+2039953,Hydraulic hose assy DN50,62.16,13
+2042264,Pressure relief valve ,338.35,14
+2044575,Hydraulic hose assy complete,305.68,16
+2046886,Hydraulic cylinder seal kit complete,130.0,19
+2049197,Hydraulic cylinder seal kit kit,293.23,15
+2051508,Hydraulic pump complete,855.58,14
+2053819,Hydraulic cylinder seal kit MK2,228.77,13
+2056130,Directional valve complete,41.44,16
+2058441,Pressure relief valve kit,73.82,16
+2060752,Hydraulic cylinder seal kit DN50,1590.02,10
+2063063,Hydraulic pump MK2,190.03,19
+2065374,Directional valve MK2,216.4,18
+2067685,Pressure relief valve DN50,56.6,13
+2069996,Hydraulic cylinder seal kit complete,283.17,17
+2072307,Directional valve MK2,120.4,13
+2074618,Hydraulic cylinder seal kit type B,371.0,22
+2076929,Hydraulic cylinder seal kit complete,66.21,10
+2079240,Hydraulic pump complete,995.89,15
+2081551,Hydraulic hose assy complete,429.79,16
+2083862,Directional valve complete,625.38,16
+2086173,Hydraulic hose assy type B,735.6,16
+2088484,Hydraulic pump ,87.16,20
+2090795,Directional valve ,88.23,17
+2093106,Hydraulic pump MK2,1281.64,22
+2095417,Directional valve ,31.11,13
+2097728,Hydraulic cylinder seal kit ,135.64,7
+2100039,Hydraulic hose assy DN50,159.86,23
+2102350,Hydraulic hose assy complete,168.87,17
+2104661,Pressure relief valve kit,1731.98,20
+2106972,Hydraulic hose assy complete,331.75,22
+2109283,Hydraulic pump complete,666.99,16
+2111594,Hydraulic hose assy ,130.26,16
+2113905,Hydraulic cylinder seal kit kit,722.2,14
+2116216,Pressure relief valve MK2,1821.21,21
+2118527,Hydraulic hose assy complete,116.87,13
+2120838,Pressure relief valve kit,144.07,14
+2123149,Directional valve MK2,356.54,17
+2125460,Hydraulic hose assy complete,91.52,16
+2127771,Pressure relief valve MK2,231.34,11
+2130082,Hydraulic hose assy complete,208.46,18
+2132393,Directional valve type B,345.58,13
+2134704,Hydraulic pump complete,213.0,23
+2137015,Pressure relief valve complete,560.62,21
+2139326,Directional valve DN50,639.09,15
+2141637,Hydraulic hose assy kit,280.99,10
+2143948,Hydraulic cylinder seal kit type B,78.04,10
+2146259,Directional valve kit,1184.94,10
+2148570,Hydraulic cylinder seal kit DN50,306.58,12
+2150881,Hydraulic hose assy ,260.97,18
+2153192,Hydraulic hose assy MK2,326.03,22
+2155503,Hydraulic cylinder seal kit type B,1309.68,14
+2157814,Pressure relief valve ,302.16,13
+2160125,Hydraulic hose assy ,156.87,15
+2162436,Pressure relief valve complete,71.36,22
+2164747,Hydraulic cylinder seal kit ,960.25,9
+2167058,Directional valve MK2,339.88,11
+2169369,Hydraulic cylinder seal kit kit,132.51,19
+2171680,Hydraulic cylinder seal kit DN50,352.06,7
+2173991,Pressure relief valve MK2,31.96,13
+2176302,Hydraulic cylinder seal kit complete,413.48,17
+2178613,Hydraulic hose assy MK2,376.68,13
+2180924,Directional valve DN50,238.12,15
+2183235,Hydraulic hose assy DN50,54.5,16
+2185546,Hydraulic pump MK2,213.89,11
+2187857,Pressure relief valve MK2,262.37,21
+2190168,Pressure relief valve type B,1317.2,16
+2192479,Hydraulic cylinder seal kit complete,1500.09,19
+2194790,Hydraulic pump ,110.34,11
+2197101,Hydraulic pump ,362.78,17
+2199412,Hydraulic pump DN50,896.6,16
+2201723,Pressure relief valve complete,1073.49,15
+2204034,Hydraulic cylinder seal kit complete,210.38,18
+2206345,Directional valve kit,85.12,16
+2208656,Hydraulic cylinder seal kit ,516.43,14
+2210967,Hydraulic hose assy MK2,120.63,18
+2213278,Hydraulic pump complete,68.48,9
+2215589,Hydraulic pump type B,511.84,12
+2217900,Hydraulic pump complete,356.36,16
+2220211,Pressure relief valve MK2,155.65,13
+2222522,Directional valve complete,217.86,22
+2224833,Hydraulic pump kit,296.21,9
+2227144,Hydraulic cylinder seal kit ,188.66,15
+2229455,Hydraulic pump MK2,453.33,24
+2231766,Pressure relief valve MK2,129.73,14
+2234077,Pressure relief valve complete,332.93,16
+2236388,Hydraulic hose assy ,260.22,12
+2238699,Pressure relief valve ,479.04,16
+2241010,Hydraulic hose assy complete,461.2,20
+2243321,Hydraulic hose assy kit,125.87,13
+2245632,Pressure relief valve MK2,212.54,12
+2247943,Hydraulic pump kit,34.91,12
+2250254,Pressure relief valve DN50,119.13,18
+2252565,Hydraulic cylinder seal kit MK2,132.49,15
+2254876,Directional valve complete,346.57,19
+2257187,Hydraulic cylinder seal kit MK2,2077.75,9
+2259498,Directional valve kit,268.27,21
+2261809,Directional valve complete,233.53,17
+2264120,Pressure relief valve type B,59.66,13
+2266431,Hydraulic pump ,305.83,15
+2268742,Hydraulic pump DN50,255.34,17
+2271053,Pressure relief valve ,376.26,17
+2273364,Hydraulic hose assy ,63.54,10
+2275675,Hydraulic hose assy MK2,299.04,15
+2277986,Hydraulic cylinder seal kit MK2,248.68,10
+2280297,Hydraulic hose assy MK2,96.17,8
+2282608,Pressure relief valve ,597.96,8
+2284919,Hydraulic cylinder seal kit complete,213.9,17
+2287230,Pressure relief valve MK2,627.1,12
+2289541,Pressure relief valve MK2,280.24,16
+2291852,Hydraulic pump complete,736.78,14
+2294163,Hydraulic pump complete,1825.5,12
+2296474,Hydraulic cylinder seal kit MK2,540.58,16
+2298785,Hydraulic pump MK2,241.11,18
+2301096,Hydraulic hose assy ,437.51,21
+2303407,Directional valve type B,149.36,18
+2305718,Directional valve type B,164.03,7
+2308029,Hydraulic hose assy DN50,331.08,16
+2310340,Hydraulic cylinder seal kit kit,306.53,13
+2312651,Hydraulic pump kit,1153.69,13
+2314962,Hydraulic cylinder seal kit MK2,120.12,18
+2317273,Hydraulic cylinder seal kit MK2,126.38,14
+2319584,Pressure relief valve MK2,330.49,21
+2321895,Hydraulic pump ,233.82,16
+2324206,Hydraulic pump type B,236.1,15
+2326517,Directional valve MK2,948.01,19
+2328828,Pressure relief valve ,1214.22,15
+2331139,Directional valve ,935.28,13
+2333450,Pressure relief valve type B,88.06,12
+2335761,Pressure relief valve MK2,1037.66,18
+2338072,Directional valve MK2,97.01,17
+2340383,Hydraulic hose assy ,1658.19,13
+2342694,Hydraulic pump kit,79.34,16
+2345005,Hydraulic cylinder seal kit DN50,104.33,14
+2347316,Hydraulic hose assy type B,174.54,16
+2349627,Hydraulic pump type B,127.24,16
+2351938,Hydraulic hose assy complete,1892.04,16
+2354249,Directional valve MK2,3750.4,20
+2356560,Hydraulic cylinder seal kit complete,2452.84,19
+2358871,Hydraulic cylinder seal kit type B,183.41,26
+2361182,Hydraulic pump type B,515.5,14
+2363493,Hydraulic cylinder seal kit type B,1078.32,14
+2365804,Hydraulic pump kit,74.06,12
+2368115,Hydraulic pump MK2,148.74,19
+2370426,Hydraulic hose assy complete,66.0,14
+2372737,Pressure relief valve DN50,103.39,22
+2375048,Directional valve complete,40.16,15
+2377359,Hydraulic hose assy ,132.62,13
+2379670,Hydraulic pump MK2,239.68,10
+2381981,Directional valve type B,423.6,16
+2384292,Hydraulic cylinder seal kit complete,389.7,13
+2386603,Directional valve kit,1420.17,11
+2388914,Hydraulic pump complete,926.92,18
+2391225,Directional valve complete,70.87,17
+2393536,Hydraulic pump complete,245.84,14
+2395847,Hydraulic cylinder seal kit MK2,749.94,14
+2398158,Hydraulic hose assy MK2,466.82,18
+2400469,Directional valve DN50,111.61,16
+2402780,Pressure relief valve complete,188.34,21
+2405091,Hydraulic pump kit,145.42,15
+2407402,Hydraulic cylinder seal kit type B,4336.04,11
+2409713,Directional valve complete,687.96,10
+2412024,Directional valve ,1685.44,15
+2414335,Hydraulic pump kit,455.9,15
+2416646,Directional valve ,594.12,16
+2418957,Hydraulic hose assy complete,1976.62,13
+2421268,Hydraulic hose assy kit,1075.08,15
+2423579,Pressure relief valve complete,236.69,11
+2425890,Hydraulic pump complete,1885.06,12
+2428201,Hydraulic hose assy complete,531.97,16
+2430512,Hydraulic pump ,125.71,10
+2432823,Directional valve kit,41.02,20
+2435134,Hydraulic hose assy type B,39.98,17
+2437445,Hydraulic cylinder seal kit complete,102.69,17
+2439756,Hydraulic cylinder seal kit ,63.95,22
+2442067,Pressure relief valve ,236.67,15
+2444378,Hydraulic pump kit,205.44,14
+2446689,Hydraulic cylinder seal kit DN50,185.05,17
+2449000,Directional valve DN50,153.8,14
+2451311,Hydraulic hose assy complete,5604.55,11
+2453622,Hydraulic hose assy MK2,161.41,9
+2455933,Hydraulic cylinder seal kit MK2,62.2,16
+2458244,Hydraulic pump complete,329.62,14
+2460555,Pressure relief valve DN50,2166.45,15
+2462866,Hydraulic cylinder seal kit type B,1105.42,14
+2465177,Directional valve complete,2069.76,21
+2467488,Pressure relief valve MK2,274.68,12
+2469799,Hydraulic hose assy type B,113.84,11
+2472110,Hydraulic cylinder seal kit type B,224.46,20
+2474421,Hydraulic hose assy type B,153.48,16
+2476732,Directional valve type B,919.55,16
+2479043,Directional valve kit,1298.49,20
+2481354,Hydraulic hose assy complete,201.63,18
+2483665,Pressure relief valve type B,218.8,22
+2485976,Pressure relief valve DN50,24.98,22
+2488287,Hydraulic cylinder seal kit type B,150.13,18
+2490598,Directional valve DN50,175.52,20
+2492909,Hydraulic hose assy kit,229.04,14
+2495220,Hydraulic hose assy kit,126.24,14
+2497531,Hydraulic hose assy ,634.38,14
+2499842,Hydraulic pump ,3129.66,16
+2502153,Directional valve type B,35.1,8
+2504464,Hydraulic hose assy DN50,215.84,14
+2506775,Pressure relief valve ,114.4,11
+2509086,Hydraulic hose assy type B,478.8,12
+2511397,Hydraulic pump DN50,812.3,16
+2513708,Hydraulic hose assy type B,464.8,14
+2516019,Hydraulic pump MK2,672.54,19
+2518330,Hydraulic cylinder seal kit ,136.64,14
+2520641,Hydraulic hose assy MK2,1103.67,14
+2522952,Pressure relief valve complete,71.27,13
+2525263,Hydraulic pump DN50,398.72,11
+2527574,Hydraulic cylinder seal kit DN50,119.88,12
+2529885,Hydraulic pump MK2,1506.31,16
+2532196,Hydraulic hose assy complete,278.45,18
+2534507,Hydraulic cylinder seal kit ,662.75,18
+2536818,Hydraulic pump complete,112.55,16
+2539129,Directional valve MK2,618.91,11
+2541440,Hydraulic hose assy kit,468.68,12
+2543751,Hydraulic pump type B,372.68,18
+2546062,Directional valve kit,81.76,23
+2548373,Hydraulic hose assy DN50,337.82,13
+2550684,Hydraulic pump ,919.57,15
+2552995,Hydraulic hose assy ,134.66,15
+2555306,Hydraulic pump ,110.74,18
+2557617,Pressure relief valve type B,1765.17,15
+2559928,Pressure relief valve kit,75.35,19
+2562239,Pressure relief valve DN50,71.93,13
+2564550,Hydraulic pump ,350.13,13
+2566861,Directional valve DN50,102.02,17
+2569172,Pressure relief valve DN50,20.4,20
+2571483,Directional valve ,32.96,17
+2573794,Pressure relief valve type B,177.99,17
+2576105,Directional valve MK2,298.39,17
+2578416,Directional valve ,354.07,18
+2580727,Pressure relief valve complete,1260.62,19
+2583038,Directional valve kit,495.72,21
+2585349,Hydraulic pump kit,886.56,11
+2587660,Hydraulic hose assy complete,135.05,20
+2589971,Hydraulic cylinder seal kit complete,112.35,15
+2592282,Directional valve ,221.11,12
+2594593,Hydraulic pump ,999.22,20
+2596904,Hydraulic pump kit,216.05,20
+2599215,Hydraulic pump complete,335.34,16
+2601526,Pressure relief valve kit,458.94,12
+2603837,Hydraulic hose assy complete,1399.8,12
+2606148,Hydraulic cylinder seal kit MK2,302.39,17
+2608459,Pressure relief valve kit,1263.07,14
+2610770,Pressure relief valve ,121.29,10
+2613081,Directional valve type B,85.87,13
+2615392,Hydraulic cylinder seal kit kit,75.73,19
+2617703,Limit switch DN50,398.37,13
+2620014,Joystick module MK2,100.18,10
+2622325,Slip ring unit ,151.18,16
+2624636,Control card complete,58.89,19
+2626947,Control card type B,565.4,10
+2629258,Control card DN50,442.04,20
+2631569,Control card ,260.26,20
+2633880,Control card complete,208.84,18
+2636191,Joystick module kit,657.32,8
+2638502,Motor contactor kit,133.38,14
+2640813,Control card complete,150.82,11
+2643124,Slip ring unit kit,1015.13,9
+2645435,Limit switch kit,705.23,13
+2647746,Slip ring unit ,443.66,9
+2650057,Limit switch ,627.7,21
+2652368,Slip ring unit ,305.11,13
+2654679,Control card kit,1602.55,11
+2656990,Slip ring unit DN50,137.08,13
+2659301,Slip ring unit ,269.14,19
+2661612,Slip ring unit MK2,604.11,14
+2663923,Joystick module ,116.52,18
+2666234,Motor contactor complete,758.72,11
+2668545,Limit switch MK2,261.17,10
+2670856,Limit switch ,255.96,17
+2673167,Control card ,100.78,14
+2675478,Limit switch ,492.05,15
+2677789,Limit switch ,407.44,20
+2680100,Limit switch complete,132.84,12
+2682411,Limit switch kit,103.14,15
+2684722,Motor contactor type B,228.04,11
+2687033,Limit switch kit,1997.47,18
+2689344,Control card type B,238.5,13
+2691655,Motor contactor kit,53.44,8
+2693966,Limit switch type B,289.92,17
+2696277,Control card ,553.24,15
+2698588,Slip ring unit kit,1072.29,17
+2700899,Joystick module DN50,139.12,17
+2703210,Control card DN50,55.39,14
+2705521,Joystick module complete,603.2,21
+2707832,Control card DN50,491.21,14
+2710143,Slip ring unit MK2,421.65,16
+2712454,Joystick module complete,4322.99,13
+2714765,Control card ,301.7,17
+2717076,Control card ,2011.33,13
+2719387,Motor contactor MK2,63.6,20
+2721698,Slip ring unit complete,161.99,21
+2724009,Slip ring unit MK2,475.5,14
+2726320,Joystick module type B,97.66,19
+2728631,Slip ring unit type B,252.11,11
+2730942,Control card DN50,88.89,15
+2733253,Motor contactor type B,66.91,12
+2735564,Motor contactor complete,579.34,16
+2737875,Slip ring unit ,2073.39,18
+2740186,Joystick module ,275.24,12
+2742497,Slip ring unit DN50,567.85,21
+2744808,Joystick module MK2,173.18,18
+2747119,Slip ring unit MK2,331.76,14
+2749430,Joystick module MK2,327.35,8
+2751741,Control card ,156.08,13
+2754052,Motor contactor kit,14.57,22
+2756363,Control card MK2,268.79,11
+2758674,Control card MK2,689.49,13
+2760985,Slip ring unit kit,90.16,14
+2763296,Slip ring unit MK2,324.75,28
+2765607,Limit switch complete,341.67,14
+2767918,Limit switch type B,32.95,8
+2770229,Slip ring unit ,474.94,19
+2772540,Control card complete,731.67,15
+2774851,Motor contactor MK2,159.86,17
+2777162,Joystick module MK2,561.7,13
+2779473,Joystick module MK2,1103.75,16
+2781784,Joystick module MK2,195.55,17
+2784095,Limit switch type B,429.86,16
+2786406,Motor contactor ,232.78,21
+2788717,Joystick module type B,646.79,19
+2791028,Limit switch ,138.2,14
+2793339,Joystick module type B,43.22,13
+2795650,Control card ,995.14,20
+2797961,Slip ring unit type B,280.2,21
+2800272,Control card MK2,705.17,11
+2802583,Joystick module type B,188.2,8
+2804894,Limit switch complete,316.2,14
+2807205,Motor contactor type B,91.1,14
+2809516,Slip ring unit MK2,226.68,14
+2811827,Slip ring unit kit,69.37,19
+2814138,Slip ring unit DN50,992.68,14
+2816449,Slip ring unit type B,230.8,16
+2818760,Control card DN50,81.99,13
+2821071,Control card type B,126.99,19
+2823382,Joystick module kit,330.44,13
+2825693,Control card kit,114.93,14
+2828004,Control card kit,308.04,15
+2830315,Slip ring unit DN50,250.85,12
+2832626,Motor contactor MK2,783.6,12
+2834937,Slip ring unit complete,1389.52,7
+2837248,Joystick module MK2,139.67,14
+2839559,Control card MK2,297.26,12
+2841870,Control card type B,209.68,12
+2844181,Limit switch type B,143.59,19
+2846492,Control card complete,1145.55,7
+2848803,Limit switch ,624.35,12
+2851114,Motor contactor complete,463.06,11
+2853425,Slip ring unit kit,55.78,12
+2855736,Motor contactor kit,342.24,15
+2858047,Motor contactor complete,312.83,19
+2860358,Limit switch ,281.2,5
+2862669,Control card MK2,42.22,11
+2864980,Control card MK2,16.42,14
+2867291,Slip ring unit MK2,18.84,10
+2869602,Control card complete,235.81,13
+2871913,Slip ring unit MK2,979.92,19
+2874224,Joystick module complete,80.38,7
+2876535,Motor contactor kit,299.8,15
+2878846,Motor contactor ,365.19,22
+2881157,Joystick module complete,248.69,17
+2883468,Joystick module ,50.78,18
+2885779,Limit switch DN50,351.12,10
+2888090,Control card ,29.7,12
+2890401,Slip ring unit type B,465.12,12
+2892712,Joystick module MK2,1638.31,11
+2895023,Control card kit,223.21,11
+2897334,Limit switch MK2,2759.75,13
+2899645,Limit switch complete,140.42,13
+2901956,Slip ring unit ,743.56,19
+2904267,Motor contactor ,549.73,15
+2906578,Control card MK2,50.05,17
+2908889,Motor contactor complete,151.02,7
+2911200,Joystick module complete,100.62,12
+2913511,Motor contactor MK2,288.4,18
+2915822,Slip ring unit type B,1162.02,12
+2918133,Joystick module MK2,508.31,12
+2920444,Control card kit,142.79,11
+2922755,Joystick module complete,425.82,18
+2925066,Control card MK2,412.4,11
+2927377,Motor contactor DN50,1672.97,19
+2929688,Joystick module complete,2050.82,12
+2931999,Control card ,411.55,11
+2934310,Motor contactor ,2176.68,17
+2936621,Control card ,156.74,13
+2938932,Slip ring unit MK2,210.26,17
+2941243,Joystick module kit,431.77,25
+2943554,Limit switch MK2,73.76,19
+2945865,Control card kit,90.93,17
+2948176,Limit switch complete,690.67,14
+2950487,Control card kit,72.01,19
+2952798,Limit switch ,402.29,16
+2955109,Motor contactor DN50,1008.22,12
+2957420,Slip ring unit kit,127.8,14
+2959731,Slip ring unit kit,179.46,14
+2962042,Control card type B,224.23,16
+2964353,Joystick module MK2,78.46,16
+2966664,Control card DN50,2208.56,9
+2968975,Limit switch complete,828.58,26
+2971286,Slip ring unit type B,559.6,22
+2973597,Motor contactor DN50,356.59,18
+2975908,Motor contactor MK2,1196.75,8
+2978219,Motor contactor MK2,674.12,14
+2980530,Slip ring unit ,250.78,15
+2982841,Slip ring unit kit,1488.74,10
+2985152,Control card MK2,124.11,15
+2987463,Slip ring unit kit,330.74,8
+2989774,Slip ring unit type B,297.18,17
+2992085,Motor contactor complete,306.62,14
+2994396,Motor contactor complete,86.32,15
+2996707,Limit switch DN50,238.94,12
+2999018,Control card ,86.49,17
+3001329,Control card MK2,132.57,13
+3003640,Control card ,292.16,16
+3005951,Motor contactor DN50,729.18,23
+3008262,Limit switch DN50,305.41,14
+3010573,Slip ring unit type B,230.29,17
+3012884,Limit switch type B,180.2,18
+3015195,Limit switch ,124.63,11
+3017506,Control card MK2,318.04,9
+3019817,Joystick module ,358.51,17
+3022128,Motor contactor complete,469.22,12
+3024439,Limit switch DN50,913.66,10
+3026750,Motor contactor DN50,775.03,12
+3029061,Motor contactor DN50,4551.25,11
+3031372,Joystick module kit,1264.38,10
+3033683,Limit switch MK2,21.24,13
+3035994,Control card MK2,183.74,17
+3038305,Joystick module kit,1407.22,16
+3040616,Joystick module DN50,357.26,17
+3042927,Joystick module kit,412.52,16
+3045238,Slip ring unit DN50,188.08,14
+3047549,Motor contactor type B,205.62,23
+3049860,Control card type B,1193.49,22
+3052171,Joystick module MK2,2257.57,14
+3054482,Limit switch kit,162.02,16
+3056793,Joystick module MK2,565.3,8
+3059104,Motor contactor DN50,417.04,25
+3061415,Joystick module type B,127.2,19
+3063726,Motor contactor type B,80.1,16
+3066037,Joystick module MK2,931.72,11
+3068348,Limit switch DN50,279.55,16
+3070659,Slip ring unit DN50,314.84,22
+3072970,Joystick module complete,495.74,14
+3075281,Slip ring unit MK2,122.4,13
+3077592,Control card DN50,1432.3,14
+3079903,Limit switch MK2,61.63,9
+3082214,Slip ring unit kit,90.12,16
+3084525,Motor contactor type B,1939.95,9
+3086836,Control card type B,1951.54,19
+3089147,Control card complete,344.3,12
+3091458,Limit switch DN50,102.22,12
+3093769,Limit switch type B,158.33,16
+3096080,Joystick module DN50,2230.51,12
+3098391,Slip ring unit MK2,264.68,10
+3100702,Slip ring unit type B,45.36,18
+3103013,Slip ring unit MK2,453.75,11
+3105324,Motor contactor kit,692.48,11
+3107635,Motor contactor ,229.72,20
+3109946,Limit switch kit,122.33,17
+3112257,Limit switch kit,1404.88,19
+3114568,Control card ,89.87,24
+3116879,Control card kit,152.67,13
+3119190,Motor contactor ,185.42,20
+3121501,Motor contactor DN50,282.36,16
+3123812,Control card complete,185.52,9
+3126123,Slip ring unit MK2,39.82,13
+3128434,Control card ,90.62,15
+3130745,Slip ring unit MK2,192.83,11
+3133056,Control card ,79.95,20
+3135367,Limit switch type B,29.86,20
+3137678,Joystick module kit,51.38,23
+3139989,Limit switch DN50,58.65,13
+3142300,Slip ring unit DN50,97.28,12
+3144611,Limit switch ,416.65,13
+3146922,Control card kit,1626.28,20
+3149233,Slip ring unit complete,275.58,12
+3151544,Joystick module MK2,589.74,14
+3153855,Limit switch ,426.66,20
+3156166,Slip ring unit MK2,88.12,8
+3158477,Motor contactor MK2,664.73,14
+3160788,Limit switch DN50,112.76,22
+3163099,Limit switch MK2,500.64,15
+3165410,Slip ring unit kit,89.07,11
+3167721,Control card type B,159.32,12
+3170032,Control card complete,414.19,10
+3172343,Limit switch kit,349.69,17
+3174654,Motor contactor ,609.81,13
+3176965,Control card DN50,409.01,18
+3179276,Limit switch MK2,516.24,18
+3181587,Joystick module complete,702.71,19
+3183898,Limit switch MK2,2940.01,19
+3186209,Limit switch MK2,870.01,10
+3188520,Joystick module complete,2254.26,16
+3190831,Control card kit,234.43,19
+3193142,Limit switch complete,1400.19,8
+3195453,Motor contactor DN50,528.81,19
+3197764,Control card complete,673.24,19
+3200075,Joystick module type B,121.98,18
+3202386,Motor contactor type B,163.57,24
+3204697,Limit switch kit,533.72,10
+3207008,Slip ring unit DN50,67.2,24
+3209319,Control card type B,82.5,15
+3211630,Control card kit,742.82,16
+3213941,Motor contactor type B,244.38,16
+3216252,Limit switch ,43.41,15
+3218563,Limit switch ,46.42,16
+3220874,Limit switch complete,3074.98,15
+3223185,Joystick module MK2,107.59,15
+3225496,Joystick module MK2,129.86,14
+3227807,Motor contactor MK2,769.04,24
+3230118,Limit switch complete,325.38,19
+3232429,Control card kit,2582.96,21
+3234740,Slip ring unit MK2,1077.04,13
+3237051,Joystick module ,59.16,10
+3239362,Motor contactor ,28.0,10
+3241673,Limit switch MK2,1009.75,11
+3243984,Motor contactor type B,1280.43,15
+3246295,Limit switch MK2,286.66,20
+3248606,Limit switch kit,245.53,14
+3250917,Control card MK2,279.49,21
+3253228,Joystick module type B,324.82,7
+3255539,Slip ring unit complete,159.74,22
+3257850,Limit switch kit,348.89,17
+3260161,Motor contactor type B,97.08,17
+3262472,Control card complete,407.18,8
+3264783,Control card type B,309.18,13
+3267094,Control card complete,140.48,16
+3269405,Control card DN50,801.05,16
+3271716,Slip ring unit type B,149.2,19
+3274027,Motor contactor kit,1083.17,21
+3276338,Control card DN50,510.32,14
+3278649,Limit switch MK2,4382.29,17
+3280960,Limit switch type B,216.53,23
+3283271,Slip ring unit type B,217.5,12
+3285582,Joystick module MK2,205.02,14
+3287893,Slip ring unit DN50,211.21,13
+3290204,Slip ring unit ,882.24,15
+3292515,Joystick module MK2,441.96,18
+3294826,Control card DN50,88.28,12
+3297137,Slip ring unit ,179.79,11
+3299448,Limit switch DN50,242.92,11
+3301759,Motor contactor kit,180.9,14
+3304070,Limit switch ,570.38,11
+3306381,Joystick module complete,252.5,6
+3308692,Motor contactor type B,79.06,12
+3311003,Slip ring unit ,311.62,16
+3313314,Limit switch kit,150.56,16
+3315625,Control card kit,491.36,12
+3317936,Joystick module kit,157.15,18
+3320247,Limit switch DN50,35.24,18
+3322558,Slip ring unit ,92.21,17
+3324869,Control card ,397.65,17
+3327180,Motor contactor MK2,88.99,25
+3329491,Motor contactor ,1167.3,17
+3331802,Control card kit,419.55,15
+3334113,Limit switch kit,764.08,20
+3336424,Control card DN50,108.48,12
+3338735,Control card ,43.45,17
+3341046,Control card MK2,27.58,18
+3343357,Joystick module ,429.92,18
+3345668,Motor contactor DN50,137.73,11
+3347979,Joystick module DN50,77.08,11
+3350290,Control card kit,499.66,9
+3352601,Control card kit,687.58,12
+3354912,Slip ring unit ,1358.34,14
+3357223,Control card type B,311.06,12
+3359534,Joystick module type B,286.88,11
+3361845,Motor contactor DN50,642.72,12
+3364156,Limit switch ,416.0,11
+3366467,Motor contactor type B,2930.32,20
+3368778,Joystick module kit,261.35,19
+3371089,Joystick module type B,263.88,21
+3373400,Limit switch complete,843.83,11
+3375711,Slip ring unit MK2,1864.2,16
+3378022,Slip ring unit MK2,139.11,23
+3380333,Slip ring unit MK2,144.3,24
+3382644,Control card DN50,1290.42,23
+3384955,Limit switch DN50,852.88,10
+3387266,Limit switch type B,1356.26,18
+3389577,Joystick module complete,444.93,18
+3391888,Motor contactor ,338.3,8
+3394199,Limit switch MK2,1266.46,20
+3396510,Limit switch type B,193.87,13
+3398821,Joystick module ,264.26,11
+3401132,Motor contactor complete,820.13,14
+3403443,Limit switch DN50,258.77,12
+3405754,Joystick module type B,279.88,16
+3408065,Limit switch MK2,2741.84,14
+3410376,Limit switch DN50,322.16,25
+3412687,Motor contactor MK2,832.69,16
+3414998,Joystick module DN50,177.96,19
+3417309,Slip ring unit type B,1017.61,14
+3419620,Slip ring unit ,525.55,14
+3421931,Control card complete,124.84,13
+3424242,Control card ,117.15,20
+3426553,Control card type B,93.31,11
+3428864,Control card MK2,1591.79,19
+3431175,Joystick module complete,399.74,12
+3433486,Slip ring unit MK2,145.46,14
+3435797,Joystick module type B,279.52,14
+3438108,Slip ring unit ,343.87,15
+3440419,Slip ring unit ,249.65,14
+3442730,Control card MK2,611.11,15
+3445041,Slip ring unit complete,677.98,24
+3447352,Joystick module type B,531.07,17
+3449663,Motor contactor type B,591.75,22
+3451974,Control card MK2,172.32,18
+3454285,Control card DN50,2459.86,18
+3456596,Motor contactor kit,684.67,12
+3458907,Joystick module ,235.64,19
+3461218,Limit switch complete,5433.68,17
+3463529,Joystick module ,401.41,17
+3465840,Control card kit,127.14,21
+3468151,Control card MK2,483.08,15
+3470462,Control card DN50,58.27,21
+3472773,Joystick module ,102.43,18
+3475084,Joystick module DN50,99.34,14
+3477395,Motor contactor ,528.3,16
+3479706,Slip ring unit complete,160.82,18
+3482017,Motor contactor ,479.22,12
+3484328,Joystick module kit,678.98,14
+3486639,Motor contactor ,366.44,12
+3488950,Control card type B,315.29,10
+3491261,Limit switch DN50,299.29,9
+3493572,Limit switch complete,324.25,14
+3495883,Slip ring unit ,144.89,14
+3498194,Motor contactor DN50,176.56,18
+3500505,Joystick module kit,50.86,13
+3502816,Limit switch DN50,85.87,16
+3505127,Motor contactor DN50,337.8,18
+3507438,Limit switch MK2,2447.06,23
+3509749,Motor contactor ,1090.21,16
+3512060,Control card MK2,1150.02,14
+3514371,Control card complete,1329.1,13
+3516682,Joystick module MK2,2900.34,13
+3518993,Slip ring unit DN50,514.81,13
+3521304,Slip ring unit type B,14.75,15
+3523615,Control card kit,184.14,15
+3525926,Control card MK2,217.78,13
+3528237,Limit switch MK2,270.83,16
+3530548,Limit switch ,289.52,9
+3532859,Control card DN50,68.22,16
+3535170,Joystick module kit,315.36,16
+3537481,Control card MK2,604.93,16
+3539792,Motor contactor complete,1392.94,13
+3542103,Slip ring unit complete,308.5,12
+3544414,Slip ring unit complete,310.65,20
+3546725,Limit switch DN50,55.57,11
+3549036,Control card DN50,9377.88,14
+3551347,Limit switch ,166.24,14
+3553658,Motor contactor MK2,126.27,16
+3555969,Joystick module DN50,95.43,17
+3558280,Slip ring unit DN50,1024.81,7
+3560591,Control card DN50,2654.84,19
+3562902,Slip ring unit kit,69.9,11
+3565213,Joystick module complete,932.58,14
+3567524,Motor contactor kit,258.77,13
+3569835,Slip ring unit MK2,125.29,10
+3572146,Control card type B,40.92,13
+3574457,Limit switch ,672.62,19
+3576768,Motor contactor kit,648.42,19
+3579079,Motor contactor kit,381.55,16
+3581390,Joystick module kit,360.76,16
+3583701,Limit switch kit,175.35,14
+3586012,Limit switch DN50,261.2,17
+3588323,Limit switch type B,434.49,17
+3590634,Joystick module ,57.69,19
+3592945,Limit switch DN50,78.51,13
+3595256,Control card MK2,304.59,10
+3597567,Motor contactor complete,516.45,15
+3599878,Control card MK2,70.12,14
+3602189,Control card ,525.92,17
+3604500,Slip ring unit MK2,892.07,21
+3606811,Joystick module ,373.14,8
+3609122,Limit switch ,393.59,17
+3611433,Limit switch MK2,2277.48,17
+3613744,Slip ring unit DN50,380.98,17
+3616055,Control card DN50,560.76,18
+3618366,Limit switch DN50,106.79,17
+3620677,Slip ring unit kit,78.94,11
+3622988,Motor contactor complete,649.85,18
+3625299,Joystick module type B,241.28,15
+3627610,Control card kit,99.1,18
+3629921,Joystick module type B,446.17,19
+3632232,Slip ring unit DN50,368.29,17
+3634543,Control card MK2,41.92,17
+3636854,Motor contactor MK2,1282.2,16
+3639165,Motor contactor type B,525.58,24
+3641476,Slip ring unit type B,695.04,16
+3643787,Joystick module ,173.06,12
+3646098,Motor contactor MK2,569.12,14
+3648409,Control card MK2,84.2,17
+3650720,Slip ring unit complete,461.88,11
+3653031,Slip ring unit MK2,423.45,17
+3655342,Joystick module DN50,119.86,19
+3657653,Joystick module complete,659.44,12
+3659964,Joystick module complete,1453.54,11
+3662275,Joystick module complete,101.09,11
+3664586,Control card DN50,406.97,15
+3666897,Slip ring unit kit,447.96,14
+3669208,Limit switch DN50,223.25,13
+3671519,Joystick module complete,162.56,12
+3673830,Motor contactor complete,435.02,14
+3676141,Motor contactor complete,668.44,17
+3678452,Control card DN50,60.81,14
+3680763,Joystick module type B,43.78,9
+3683074,Slip ring unit DN50,603.19,13
+3685385,Limit switch kit,262.88,16
+3687696,Control card kit,100.86,19
+3690007,Motor contactor MK2,668.62,19
+3692318,Motor contactor DN50,1139.27,11
+3694629,Control card DN50,3626.05,13
+3696940,Control card kit,1920.48,14
+3699251,Slip ring unit type B,240.32,20
+3701562,Slip ring unit ,267.6,16
+3703873,Control card ,132.37,16
+3706184,Joystick module type B,329.62,15
+3708495,Motor contactor ,291.28,12
+3710806,Motor contactor kit,104.72,15
+3713117,Limit switch DN50,275.61,11
+3715428,Joystick module DN50,2496.28,9
+3717739,Control card complete,29.56,15
+3720050,Slip ring unit type B,1077.99,20
+3722361,Limit switch MK2,458.68,17
+3724672,Motor contactor ,496.11,13
+3726983,Joystick module DN50,357.3,15
+3729294,Joystick module type B,95.13,13
+3731605,Slip ring unit type B,459.76,16
+3733916,Joystick module type B,342.68,13
+3736227,Slip ring unit type B,289.01,9
+3738538,Motor contactor kit,270.54,18
+3740849,Control card MK2,840.4,11
+3743160,Limit switch kit,275.17,16
+3745471,Control card MK2,325.14,18
+3747782,Control card MK2,116.06,12
+3750093,Control card DN50,251.06,14
+3752404,Slip ring unit DN50,1275.78,16
+3754715,Joystick module complete,361.67,18
+3757026,Slip ring unit DN50,71.28,14
+3759337,Motor contactor MK2,536.83,16
+3761648,Limit switch type B,143.13,15
+3763959,Motor contactor DN50,510.7,16
+3766270,Slip ring unit complete,1078.95,13
+3768581,Control card MK2,62.64,12
+3770892,Motor contactor kit,574.94,15
+3773203,Joystick module kit,276.33,18
+3775514,Control card MK2,1954.01,11
+3777825,Limit switch DN50,197.07,15
+3780136,Control card ,196.38,13
+3782447,Joystick module DN50,2014.14,16
+3784758,Slip ring unit kit,272.2,14
+3787069,Control card complete,102.73,19
+3789380,Limit switch kit,92.82,14
+3791691,Limit switch type B,314.03,15
+3794002,Joystick module complete,216.96,10
+3796313,Motor contactor kit,748.8,14
+3798624,Slip ring unit kit,61.14,17
+3800935,Slip ring unit MK2,139.32,18
+3803246,Limit switch type B,996.12,20
+3805557,Limit switch DN50,106.11,12
+3807868,Joystick module ,153.64,15
+3810179,Joystick module DN50,100.63,15
+3812490,Control card kit,530.3,14
+3814801,Joystick module ,1423.03,21
+3817112,Motor contactor ,240.98,15
+3819423,Joystick module complete,238.96,16
+3821734,Motor contactor MK2,329.44,12
+3824045,Joystick module MK2,470.93,16
+3826356,Slip ring unit complete,157.02,14
+3828667,Control card MK2,303.95,14
+3830978,Joystick module kit,22.17,21
+3833289,Control card kit,157.34,16
+3835600,Motor contactor DN50,37.85,17
+3837911,Control card type B,293.12,17
+3840222,Control card type B,549.52,11
+3842533,Slip ring unit ,107.12,13
+3844844,Limit switch kit,592.05,13
+3847155,Control card ,66.88,15
+3849466,Motor contactor type B,288.02,13
+3851777,Joystick module ,171.52,9
+3854088,Limit switch complete,177.13,22
+3856399,Control card MK2,121.84,17
+3858710,Motor contactor type B,545.9,22
+3861021,Joystick module ,90.57,15
+3863332,Motor contactor complete,52.39,20
+3865643,Motor contactor complete,356.68,19
+3867954,Limit switch DN50,1566.87,25
+3870265,Slip ring unit complete,336.87,24
+3872576,Limit switch type B,730.1,18
+3874887,Joystick module DN50,19.83,10
+3877198,Limit switch DN50,277.37,16
+3879509,Control card complete,107.78,6
+3881820,Control card MK2,271.88,15
+3884131,Joystick module DN50,972.38,11
+3886442,Control card kit,871.2,14
+3888753,Limit switch DN50,830.62,18
+3891064,Joystick module type B,124.96,14
+3893375,Control card type B,685.98,20
+3895686,Control card DN50,32.56,14
+3897997,Control card ,272.9,17
+3900308,Slip ring unit ,95.1,15
+3902619,Motor contactor type B,41.16,16
+3904930,Control card complete,366.92,16
+3907241,Joystick module DN50,317.57,16
+3909552,Slip ring unit MK2,363.86,16
+3911863,Slip ring unit kit,41.47,19
+3914174,Motor contactor DN50,53.66,6
+3916485,Joystick module complete,566.47,21
+3918796,Joystick module kit,168.82,16
+3921107,Joystick module MK2,764.4,7
+3923418,Motor contactor DN50,136.06,19
+3925729,Joystick module complete,173.2,20
+3928040,Control card complete,242.46,11
+3930351,Motor contactor DN50,489.78,9
+3932662,Slip ring unit complete,208.08,14
+3934973,Limit switch complete,75.06,23
+3937284,Limit switch kit,224.8,19
+3939595,Joystick module complete,1068.63,15
+3941906,Slip ring unit type B,214.99,14
+3944217,Limit switch MK2,90.3,16
+3946528,Slip ring unit complete,122.38,17
+3948839,Limit switch DN50,595.08,7
+3951150,Joystick module complete,822.94,14
+3953461,Control card type B,52.42,15
+3955772,Slip ring unit kit,91.22,14
+3958083,Control card ,147.02,12
+3960394,Joystick module DN50,573.06,12
+3962705,Limit switch ,277.23,15
+3965016,Control card kit,727.42,18
+3967327,Joystick module DN50,619.22,14
+3969638,Slip ring unit type B,128.85,11
+3971949,Motor contactor complete,373.2,10
+3974260,Control card type B,66.42,23
+3976571,Motor contactor MK2,15.06,18
+3978882,Slip ring unit DN50,18.33,19
+3981193,Control card kit,891.59,11
+3983504,Slip ring unit DN50,251.18,13
+3985815,Motor contactor kit,255.41,18
+3988126,Control card MK2,39.99,13
+3990437,Control card ,100.72,19
+3992748,Slip ring unit complete,312.0,14
+3995059,Limit switch DN50,341.38,17
+3997370,Joystick module kit,248.58,20
+3999681,Limit switch MK2,1046.53,18
+4001992,Control card DN50,67.28,17
+4004303,Joystick module ,873.02,15
+4006614,Limit switch MK2,184.22,9
+4008925,Motor contactor DN50,924.74,14
+4011236,Control card DN50,1238.38,12
+4013547,Slip ring unit MK2,135.44,11
+4015858,Joystick module complete,255.9,20
+4018169,Motor contactor complete,255.83,8
+4020480,Joystick module kit,212.51,19
+4022791,Control card kit,151.27,15
+4025102,Control card MK2,349.34,14
+4027413,Joystick module MK2,307.02,16
+4029724,Control card DN50,219.98,10
+4032035,Motor contactor type B,294.63,19
+4034346,Limit switch type B,46.29,18
+4036657,Motor contactor DN50,359.84,13
+4038968,Motor contactor kit,184.29,13
+4041279,Slip ring unit kit,150.17,14
+4043590,Slip ring unit DN50,440.46,10
+4045901,Slip ring unit DN50,246.19,12
+4048212,Motor contactor kit,272.08,11
+4050523,Control card ,836.98,13
+4052834,Slip ring unit type B,83.22,12
+4055145,Limit switch MK2,182.67,13
+4057456,Limit switch MK2,472.15,16
+4059767,Control card MK2,28.28,17
+4062078,Control card ,102.56,12
+4064389,Limit switch complete,35.37,15
+4066700,Control card type B,672.69,13
+4069011,Slip ring unit MK2,185.75,16
+4071322,Motor contactor kit,219.28,15
+4073633,Motor contactor ,943.36,14
+4075944,Limit switch complete,217.52,10
+4078255,Slip ring unit complete,985.81,16
+4080566,Joystick module type B,360.44,14
+4082877,Control card complete,776.38,14
+4085188,Joystick module kit,69.59,17
+4087499,Motor contactor DN50,319.0,18
+4089810,Limit switch complete,136.62,16
+4092121,Control card DN50,664.82,14
+4094432,Limit switch kit,1354.92,20
+4096743,Slip ring unit ,116.36,11
+4099054,Limit switch type B,159.29,17
+4101365,Slip ring unit type B,97.5,18
+4103676,Slip ring unit type B,730.53,14
+4105987,Joystick module kit,323.24,19
+4108298,Limit switch kit,303.39,19
+4110609,Motor contactor ,280.9,8
+4112920,Joystick module DN50,224.76,16
+4115231,Limit switch ,142.52,8
+4117542,Slip ring unit MK2,178.49,23
+4119853,Control card kit,220.75,23
+4122164,Limit switch ,357.8,10
+4124475,Slip ring unit complete,207.24,16
+4126786,Joystick module type B,1009.12,15
+4129097,Limit switch MK2,58.54,18
+4131408,Joystick module complete,278.56,13
+4133719,Joystick module ,794.43,21
+4136030,Motor contactor complete,1127.04,20
+4138341,Control card complete,637.34,20
+4140652,Motor contactor ,935.9,14
+4142963,Limit switch ,159.45,18
+4145274,Slip ring unit type B,142.22,14
+4147585,Control card DN50,431.53,19
+4149896,Control card ,278.64,15
+4152207,Slip ring unit MK2,30.67,9
+4154518,Limit switch complete,61.92,24
+4156829,Limit switch MK2,91.87,19
+4159140,Motor contactor type B,405.45,21
+4161451,Joystick module ,1803.38,20
+4163762,Joystick module type B,498.16,17
+4166073,Slip ring unit type B,201.8,19
+4168384,Motor contactor type B,33.0,18
+4170695,Control card kit,227.31,13
+4173006,Joystick module complete,107.22,16
+4175317,Motor contactor ,98.44,10
+4177628,Joystick module type B,202.82,17
+4179939,Motor contactor MK2,202.05,10
+4182250,Slip ring unit DN50,232.94,12
+4184561,Limit switch complete,375.46,19
+4186872,Motor contactor ,1225.72,10
+4189183,Joystick module kit,355.92,17
+4191494,Slip ring unit ,101.06,16
+4193805,Joystick module ,108.18,15
+4196116,Slip ring unit ,122.26,14
+4198427,Joystick module DN50,300.78,16
+4200738,Limit switch kit,3734.69,15
+4203049,Joystick module type B,293.0,19
+4205360,Joystick module kit,320.3,13
+4207671,Joystick module complete,47.75,11
+4209982,Slip ring unit MK2,169.24,18
+4212293,Joystick module complete,117.4,23
+4214604,Control card type B,380.03,12
+4216915,Joystick module type B,192.72,16
+4219226,Joystick module MK2,407.11,19
+4221537,Motor contactor ,343.25,22
+4223848,Motor contactor MK2,130.54,12
+4226159,Control card complete,50.46,16
+4228470,Slip ring unit type B,3272.11,15
+4230781,Joystick module complete,146.65,13
+4233092,Joystick module MK2,524.78,17
+4235403,Compression bar ,105.95,21
+4237714,O-ring set ,855.15,16
+4240025,O-ring set type B,201.16,12
+4242336,Compression bar complete,1146.04,13
+4244647,Hatch cover packing MK2,121.55,17
+4246958,Compression bar MK2,323.56,5
+4249269,Compression bar type B,1529.02,16
+4251580,Hatch cover packing ,112.84,22
+4253891,O-ring set complete,533.46,12
+4256202,Hatch cover packing ,4157.73,13
+4258513,O-ring set type B,239.48,14
+4260824,Rubber gasket MK2,143.76,19
+4263135,O-ring set DN50,94.22,16
+4265446,Compression bar kit,276.87,18
+4267757,Hatch cover packing complete,351.98,16
+4270068,Hatch cover packing kit,220.4,20
+4272379,O-ring set kit,1937.43,12
+4274690,Compression bar kit,5833.58,14
+4277001,Hatch cover packing ,309.5,13
+4279312,Compression bar type B,349.04,12
+4281623,Rubber gasket kit,328.96,14
+4283934,Compression bar complete,1083.75,11
+4286245,Hatch cover packing type B,1833.02,18
+4288556,Hatch cover packing type B,179.34,23
+4290867,O-ring set ,234.83,11
+4293178,O-ring set DN50,151.99,16
+4295489,Rubber gasket complete,211.31,11
+4297800,O-ring set type B,309.34,16
+4300111,Rubber gasket MK2,148.26,19
+4302422,O-ring set complete,251.01,13
+4304733,Compression bar DN50,240.84,20
+4307044,Rubber gasket DN50,262.23,12
+4309355,O-ring set complete,43.89,15
+4311666,Hatch cover packing type B,256.43,13
+4313977,O-ring set kit,704.35,13
+4316288,Hatch cover packing DN50,109.27,20
+4318599,Compression bar ,864.96,12
+4320910,Hatch cover packing ,565.56,12
+4323221,Compression bar type B,505.44,13
+4325532,Compression bar ,1032.07,10
+4327843,Rubber gasket MK2,658.38,18
+4330154,Compression bar complete,578.38,21
+4332465,Rubber gasket type B,358.78,15
+4334776,O-ring set type B,644.05,16
+4337087,O-ring set DN50,1287.76,13
+4339398,O-ring set complete,1107.33,13
+4341709,Rubber gasket DN50,15152.78,12
+4344020,Rubber gasket type B,119.18,12
+4346331,Rubber gasket type B,95.78,22
+4348642,Hatch cover packing MK2,2695.91,15
+4350953,O-ring set kit,3391.34,20
+4353264,Hatch cover packing type B,205.11,18
+4355575,Rubber gasket complete,103.65,17
+4357886,Rubber gasket DN50,61.17,17
+4360197,Hatch cover packing complete,302.89,6
+4362508,Compression bar complete,250.81,20
+4364819,Compression bar complete,1309.95,17
+4367130,O-ring set complete,622.5,14
+4369441,Compression bar MK2,165.78,11
+4371752,Hatch cover packing complete,810.17,16
+4374063,Compression bar MK2,348.68,20
+4376374,Compression bar ,170.56,16
+4378685,Compression bar type B,97.41,7
+4380996,Hatch cover packing DN50,1509.3,22
+4383307,Rubber gasket type B,422.28,12
+4385618,Rubber gasket DN50,153.22,13
+4387929,Hatch cover packing MK2,218.46,17
+4390240,Rubber gasket DN50,322.24,21
+4392551,Rubber gasket complete,84.0,18
+4394862,O-ring set type B,2562.07,25
+4397173,Rubber gasket MK2,809.96,17
+4399484,Rubber gasket type B,1035.94,20
+4401795,Compression bar kit,49.22,16
+4404106,Rubber gasket MK2,33.6,17
+4406417,O-ring set complete,72.5,16
+4408728,O-ring set DN50,167.2,15
+4411039,Compression bar MK2,226.5,22
+4413350,O-ring set ,32.2,18
+4415661,Compression bar MK2,821.54,14
+4417972,Compression bar DN50,172.17,17
+4420283,O-ring set ,572.2,16
+4422594,O-ring set DN50,243.77,21
+4424905,O-ring set kit,171.54,9
+4427216,O-ring set MK2,1162.99,20
+4429527,Compression bar MK2,250.75,14
+4431838,Hatch cover packing kit,401.62,13
+4434149,Rubber gasket ,268.76,18
+4436460,Compression bar kit,92.88,18
+4438771,Hatch cover packing DN50,205.28,18
+4441082,Hatch cover packing MK2,27.53,15
+4443393,O-ring set MK2,101.54,18
+4445704,Hatch cover packing ,1587.31,15
+4448015,O-ring set complete,472.66,10
+4450326,Rubber gasket MK2,136.43,10
+4452637,Hatch cover packing kit,87.26,11
+4454948,Rubber gasket DN50,157.18,11
+4457259,Rubber gasket complete,616.06,10
+4459570,Hatch cover packing kit,125.81,19
+4461881,Hatch cover packing ,1143.93,20
+4464192,Hatch cover packing kit,771.19,17
+4466503,Hatch cover packing DN50,324.14,11
+4468814,Compression bar MK2,2377.07,12
+4471125,Compression bar ,1976.68,16
+4473436,Hatch cover packing ,381.75,20
+4475747,Hatch cover packing kit,119.91,17
+4478058,O-ring set MK2,1115.21,16
+4480369,O-ring set DN50,218.8,19
+4482680,Rubber gasket ,711.69,18
+4484991,Hatch cover packing DN50,61.69,19
+4487302,O-ring set ,125.35,15
+4489613,O-ring set kit,54.28,19
+4491924,Hatch cover packing complete,105.48,11
+4494235,O-ring set ,248.28,14
+4496546,Compression bar DN50,2198.01,13
+4498857,Rubber gasket kit,17.78,15
+4501168,Hatch cover packing ,49.72,18
+4503479,Rubber gasket complete,169.38,12
+4505790,O-ring set MK2,192.14,10
+4508101,O-ring set kit,108.86,18
+4510412,O-ring set type B,497.67,13
+4512723,Rubber gasket MK2,164.46,13
+4515034,Rubber gasket kit,40.24,16
+4517345,Hatch cover packing MK2,97.25,17
+4519656,Rubber gasket DN50,1988.4,23
+4521967,O-ring set kit,1630.12,16
+4524278,Rubber gasket DN50,383.82,12
+4526589,O-ring set MK2,36.28,16
+4528900,Hatch cover packing MK2,892.74,18
+4531211,Rubber gasket DN50,377.64,14
+4533522,O-ring set DN50,234.24,12
+4535833,Rubber gasket ,50.15,14
+4538144,Rubber gasket kit,388.33,15
+4540455,Compression bar MK2,163.92,18
+4542766,Rubber gasket kit,1092.29,15
+4545077,Compression bar ,1411.12,14
+4547388,O-ring set kit,1557.65,19
+4549699,Compression bar complete,276.18,11
+4552010,Hatch cover packing type B,1163.72,16
+4554321,O-ring set kit,1114.7,19
+4556632,O-ring set ,887.89,15
+4558943,Hatch cover packing ,326.83,9
+4561254,Rubber gasket DN50,3715.08,9
+4563565,Rubber gasket complete,67.85,20
+4565876,Compression bar complete,389.23,17
+4568187,Hatch cover packing kit,320.48,21
+4570498,Hatch cover packing ,242.82,16
+4572809,O-ring set complete,41.7,13
+4575120,O-ring set DN50,366.94,20
+4577431,Hatch cover packing kit,104.81,17
+4579742,Rubber gasket ,96.44,16
+4582053,Rubber gasket type B,127.62,11
+4584364,Hatch cover packing type B,409.36,18
+4586675,Hatch cover packing DN50,400.69,12
+4588986,O-ring set DN50,735.39,12
+4591297,Rubber gasket DN50,402.29,17
+4593608,O-ring set ,589.14,20
+4595919,O-ring set complete,485.5,19
+4598230,Compression bar ,100.84,14
+4600541,Hatch cover packing type B,193.24,14
+4602852,Compression bar MK2,371.16,12
+4605163,Compression bar ,169.35,15
+4607474,Rubber gasket kit,1868.95,17
+4609785,Compression bar complete,128.94,11
+4612096,O-ring set kit,224.35,14
+4614407,O-ring set ,1342.08,15
+4616718,O-ring set MK2,1336.97,11
+4619029,Compression bar complete,492.97,15
+4621340,O-ring set DN50,176.93,12
+4623651,O-ring set type B,1961.84,10
+4625962,Compression bar type B,34.85,13
+4628273,O-ring set kit,435.76,5
+4630584,O-ring set DN50,141.97,17
+4632895,Rubber gasket kit,1239.57,11
+4635206,Hatch cover packing complete,351.42,16
+4637517,O-ring set DN50,100.49,21
+4639828,Hatch cover packing DN50,245.73,24
+4642139,Compression bar DN50,126.83,11
+4644450,O-ring set DN50,379.2,12
+4646761,Hatch cover packing MK2,1262.14,13
+4649072,O-ring set kit,320.04,12
+4651383,Compression bar DN50,323.58,16
+4653694,Hatch cover packing MK2,452.25,10
+4656005,Rubber gasket kit,189.39,14
+4658316,Hatch cover packing ,223.85,16
+4660627,O-ring set MK2,243.92,20
+4662938,Hatch cover packing MK2,112.98,18
+4665249,Compression bar ,2509.36,18
+4667560,Compression bar DN50,143.66,22
+4669871,Rubber gasket DN50,35.89,18
+4672182,O-ring set MK2,101.91,19
+4674493,Compression bar DN50,480.58,19
+4676804,O-ring set kit,66.31,16
+4679115,O-ring set ,738.51,14
+4681426,O-ring set MK2,469.76,13
+4683737,Hatch cover packing DN50,232.85,19
+4686048,Compression bar kit,1435.16,13
+4688359,Hatch cover packing MK2,55.6,20
+4690670,Hatch cover packing DN50,36.81,8
+4692981,O-ring set complete,526.22,17
+4695292,O-ring set type B,289.15,14
+4697603,Rubber gasket MK2,253.62,19
+4699914,Hatch cover packing type B,220.19,17
+4702225,Compression bar type B,127.29,15
+4704536,O-ring set DN50,257.16,16
+4706847,O-ring set DN50,353.71,13
+4709158,Rubber gasket type B,415.44,14
+4711469,O-ring set DN50,1320.5,24
+4713780,Hatch cover packing DN50,391.43,15
+4716091,Compression bar complete,81.49,15
+4718402,Hatch cover packing kit,93.06,15
+4720713,Compression bar DN50,233.74,17
+4723024,Compression bar DN50,877.75,15
+4725335,Hatch cover packing ,48.49,11
+4727646,Rubber gasket ,39.12,8
+4729957,Rubber gasket complete,623.54,13
+4732268,Compression bar ,410.78,14
+4734579,O-ring set kit,1890.26,15
+4736890,Rubber gasket MK2,752.7,18
+4739201,Compression bar ,252.67,14
+4741512,Hatch cover packing MK2,359.24,15
+4743823,Hatch cover packing ,492.7,23
+4746134,Hatch cover packing MK2,48.88,20
+4748445,Hatch cover packing complete,90.76,12
+4750756,O-ring set ,272.44,15
+4753067,Hatch cover packing DN50,157.11,23
+4755378,Compression bar MK2,501.46,17
+4757689,Compression bar MK2,434.71,20
+4760000,Hatch cover packing MK2,104.73,18
+4762311,Compression bar ,98.06,14
+4764622,Rubber gasket type B,2846.17,15
+4766933,Rubber gasket MK2,89.61,15
+4769244,Rubber gasket ,304.79,19
+4771555,O-ring set MK2,980.74,21
+4773866,O-ring set complete,66.13,13
+4776177,Rubber gasket complete,158.92,14
+4778488,Rubber gasket DN50,275.83,15
+4780799,O-ring set complete,95.87,13
+4783110,O-ring set MK2,74.44,17
+4785421,Compression bar DN50,326.72,15
+4787732,Hatch cover packing ,1046.99,7
+4790043,O-ring set ,376.91,14
+4792354,O-ring set complete,941.08,24
+4794665,O-ring set DN50,542.51,11
+4796976,O-ring set DN50,368.03,15
+4799287,Rubber gasket complete,1051.71,7
+4801598,Rubber gasket complete,559.26,16
+4803909,O-ring set complete,2503.3,15
+4806220,Hatch cover packing DN50,475.6,10
+4808531,Compression bar ,309.77,11
+4810842,Rubber gasket ,174.93,19
+4813153,O-ring set complete,75.19,21
+4815464,Compression bar DN50,285.29,19
+4817775,Rubber gasket MK2,595.22,18
+4820086,Hatch cover packing ,211.05,11
+4822397,Hatch cover packing complete,524.71,25
+4824708,Hatch cover packing complete,552.32,16
+4827019,Rubber gasket ,134.97,19
+4829330,Hatch cover packing ,524.08,15
+4831641,Hatch cover packing MK2,136.04,20
+4833952,Rubber gasket ,35.11,12
+4836263,O-ring set DN50,1769.52,16
+4838574,Hatch cover packing complete,217.47,13
+4840885,Hatch cover packing kit,1112.71,20
+4843196,Compression bar type B,93.74,9
+4845507,Hatch cover packing type B,3120.43,15
+4847818,Rubber gasket MK2,622.86,14
+4850129,O-ring set ,270.33,12
+4852440,Hatch cover packing complete,50.78,12
+4854751,Compression bar type B,397.74,16
+4857062,Compression bar ,545.14,15
+4859373,Rubber gasket type B,846.17,11
+4861684,Compression bar kit,549.98,11
+4863995,Hatch cover packing MK2,463.09,15
+4866306,Hatch cover packing MK2,839.72,15
+4868617,O-ring set kit,66.41,13
+4870928,Compression bar ,262.21,13
+4873239,Rubber gasket kit,147.94,19
+4875550,Rubber gasket kit,204.6,13
+4877861,Hatch cover packing complete,169.62,21
+4880172,O-ring set ,185.61,17
+4882483,Rubber gasket complete,469.63,8
+4884794,Hatch cover packing MK2,229.13,11
+4887105,Compression bar complete,454.01,16
+4889416,Hatch cover packing DN50,157.33,21
+4891727,Hatch cover packing ,512.74,24
+4894038,O-ring set DN50,324.56,24
+4896349,O-ring set type B,1182.26,13
+4898660,Compression bar kit,88.96,13
+4900971,O-ring set DN50,1040.67,20
+4903282,Compression bar MK2,536.76,17
+4905593,Compression bar MK2,420.89,12
+4907904,Rubber gasket DN50,107.68,18
+4910215,Hatch cover packing DN50,433.42,10
+4912526,Rubber gasket kit,1038.56,11
+4914837,Hatch cover packing DN50,101.49,19
+4917148,Compression bar complete,246.09,13
+4919459,Hatch cover packing kit,245.1,12
+4921770,Hatch cover packing MK2,36.66,16
+4924081,Compression bar type B,423.99,9
+4926392,Rubber gasket kit,706.96,14
+4928703,Compression bar ,1302.4,12
+4931014,Rubber gasket type B,47.82,10
+4933325,Compression bar ,265.72,10
+4935636,Compression bar DN50,209.04,14
+4937947,Hatch cover packing DN50,368.38,15
+4940258,Rubber gasket DN50,334.25,20
+4942569,Rubber gasket complete,535.46,15
+4944880,Rubber gasket complete,476.74,8
+4947191,O-ring set DN50,107.79,17
+4949502,Rubber gasket MK2,641.31,14
+4951813,Compression bar ,209.34,20
+4954124,Compression bar type B,163.81,16
+4956435,Compression bar ,56.0,12
+4958746,Compression bar kit,387.3,19
+4961057,Compression bar DN50,385.9,13
+4963368,Compression bar MK2,87.23,15
+4965679,O-ring set ,497.77,11
+4967990,Rubber gasket DN50,171.66,17
+4970301,O-ring set MK2,3457.11,14
+4972612,Compression bar DN50,48.63,18
+4974923,O-ring set kit,55.52,10
+4977234,Hatch cover packing complete,253.73,16
+4979545,Compression bar type B,35.78,18
+4981856,Hatch cover packing DN50,609.02,13
+4984167,O-ring set ,605.22,16
+4986478,Compression bar kit,605.01,13
+4988789,O-ring set DN50,549.98,15
+4991100,O-ring set kit,232.72,21
+4993411,Rubber gasket ,73.25,12
+4995722,O-ring set MK2,121.04,10
+4998033,Hatch cover packing type B,213.53,11
+5000344,O-ring set kit,114.94,24
+5002655,Rubber gasket complete,79.13,13
+5004966,Hatch cover packing complete,617.17,10
+5007277,Rubber gasket type B,1064.08,13
+5009588,Compression bar type B,62.64,11
+5011899,Rubber gasket complete,86.46,13
+5014210,Compression bar ,516.2,22
+5016521,Hatch cover packing DN50,99.73,13
+5018832,Compression bar ,28.28,11
+5021143,Compression bar MK2,361.29,11
+5023454,Hatch cover packing ,66.11,13
+5025765,Hatch cover packing type B,128.1,17
+5028076,O-ring set kit,1455.14,14
+5030387,O-ring set MK2,478.86,16
+5032698,Compression bar kit,135.62,14
+5035009,Hatch cover packing DN50,2145.86,17
+5037320,Rubber gasket complete,459.71,15
+5039631,Compression bar type B,424.1,13
+5041942,O-ring set type B,301.25,17
+5044253,Compression bar kit,484.55,12
+5046564,Compression bar complete,1194.94,24
+5048875,O-ring set DN50,89.19,17
+5051186,Compression bar kit,1228.6,13
+5053497,Hatch cover packing ,492.28,8
+5055808,Rubber gasket kit,38.75,15
+5058119,O-ring set type B,3098.82,17
+5060430,Rubber gasket MK2,748.49,16
+5062741,Rubber gasket type B,820.82,18
+5065052,Hatch cover packing MK2,42.01,16
+5067363,Rubber gasket MK2,331.52,13
+5069674,O-ring set complete,319.92,13
+5071985,Rubber gasket complete,604.46,12
+5074296,O-ring set DN50,425.73,15
+5076607,O-ring set ,480.9,10
+5078918,O-ring set type B,72.26,17
+5081229,Hatch cover packing MK2,602.31,15
+5083540,Hatch cover packing ,232.69,15
+5085851,O-ring set complete,1211.55,16
+5088162,O-ring set DN50,525.48,15
+5090473,Hatch cover packing type B,59.81,16
+5092784,O-ring set MK2,352.59,9
+5095095,O-ring set kit,147.69,17
+5097406,Compression bar complete,260.06,15
+5099717,Hatch cover packing type B,205.14,16
+5102028,Rubber gasket DN50,162.8,15
+5104339,Hatch cover packing complete,807.22,14
+5106650,Compression bar complete,433.95,13
+5108961,O-ring set complete,659.72,8
+5111272,Compression bar MK2,390.15,13
+5113583,Compression bar kit,977.98,14
+5115894,O-ring set kit,592.36,16
+5118205,O-ring set MK2,35.36,12
+5120516,Compression bar complete,2148.77,14
+5122827,Hatch cover packing kit,515.54,16
+5125138,Compression bar kit,671.72,12
+5127449,Compression bar type B,497.83,17
+5129760,O-ring set ,2056.73,17
+5132071,Hatch cover packing ,854.96,14
+5134382,Hatch cover packing type B,85.16,13
+5136693,Rubber gasket MK2,402.04,18
+5139004,O-ring set MK2,2542.4,16
+5141315,Compression bar DN50,423.54,22
+5143626,Rubber gasket ,60.22,17
+5145937,O-ring set MK2,4952.75,18
+5148248,Rubber gasket complete,54.79,16
+5150559,Rubber gasket type B,345.9,18
+5152870,Compression bar ,1449.17,15
+5155181,Hatch cover packing type B,94.93,14
+5157492,Rubber gasket type B,402.92,7
+5159803,Rubber gasket kit,922.54,12
+5162114,Rubber gasket complete,431.93,16
+5164425,O-ring set kit,2329.03,14
+5166736,Hatch cover packing MK2,64.94,20
+5169047,Compression bar complete,752.3,18
+5171358,Rubber gasket MK2,4166.78,17
+5173669,Rubber gasket kit,55.21,13
+5175980,O-ring set ,2755.07,23
+5178291,Rubber gasket kit,62.0,21
+5180602,Compression bar MK2,1080.12,17
+5182913,Compression bar ,1907.11,13
+5185224,O-ring set complete,114.0,16
+5187535,Compression bar kit,235.92,22
+5189846,O-ring set complete,867.43,17
+5192157,Rubber gasket kit,134.7,19
+5194468,Compression bar MK2,935.21,13
+5196779,O-ring set MK2,325.86,20
+5199090,Compression bar type B,50.86,20
+5201401,Hatch cover packing ,127.72,13
+5203712,Rubber gasket MK2,404.71,15
+5206023,O-ring set complete,395.38,14
+5208334,O-ring set complete,216.0,19
+5210645,Rubber gasket complete,76.08,12
+5212956,O-ring set kit,120.96,14
+5215267,Compression bar kit,115.98,14
+5217578,Rubber gasket type B,367.24,8
+5219889,Rubber gasket complete,115.06,13
+5222200,Rubber gasket ,202.54,18
+5224511,Compression bar type B,335.51,10
+5226822,Compression bar complete,663.86,14
+5229133,O-ring set MK2,60.12,14
+5231444,O-ring set MK2,2184.42,15
+5233755,O-ring set MK2,47.91,11
+5236066,Hatch cover packing ,154.87,11
+5238377,Compression bar complete,649.77,13
+5240688,Compression bar type B,266.86,12
+5242999,Compression bar complete,340.61,15
+5245310,Hatch cover packing ,703.93,18
+5247621,Hatch cover packing kit,493.93,21
+5249932,Rubber gasket ,755.52,17
+5252243,Compression bar type B,803.28,17
+5254554,Hatch cover packing kit,171.0,16
+5256865,O-ring set DN50,576.92,16
+5259176,Rubber gasket complete,487.16,18
+5261487,O-ring set type B,479.0,17
+5263798,Hatch cover packing kit,52.06,16
+5266109,Hatch cover packing kit,484.42,12
+5268420,Hatch cover packing ,9118.6,20
+5270731,Compression bar ,86.87,23
+5273042,Rubber gasket type B,433.35,13
+5275353,Rubber gasket kit,62.02,14
+5277664,Rubber gasket type B,213.43,16
+5279975,Rubber gasket complete,786.28,14
+5282286,O-ring set MK2,691.71,11
+5284597,O-ring set complete,1009.84,12
+5286908,Compression bar type B,724.44,16
+5289219,Rubber gasket ,336.37,13
+5291530,Rubber gasket complete,276.62,22
+5293841,Rubber gasket kit,37.56,12
+5296152,Compression bar kit,10.02,13
+5298463,Compression bar kit,1001.19,9
+5300774,Hatch cover packing type B,490.3,17
+5303085,O-ring set ,232.66,12
+5305396,Rubber gasket kit,58.66,16
+5307707,Hatch cover packing ,332.5,16
+5310018,Hatch cover packing DN50,1359.76,17
+5312329,Compression bar complete,360.55,13
+5314640,Rubber gasket complete,410.04,24
+5316951,Rubber gasket ,84.02,13
+5319262,Hatch cover packing kit,624.08,18
+5321573,Hatch cover packing complete,347.7,15
+5323884,O-ring set MK2,149.52,13
+5326195,Hatch cover packing complete,973.86,16
+5328506,Compression bar type B,357.41,12
+5330817,Rubber gasket DN50,302.4,12
+5333128,Rubber gasket kit,1159.63,11
+5335439,Compression bar DN50,616.0,16
+5337750,Hatch cover packing MK2,249.82,11
+5340061,O-ring set complete,114.14,16
+5342372,Hatch cover packing kit,172.98,15
+5344683,Hatch cover packing ,244.6,8
+5346994,Compression bar DN50,84.0,14
+5349305,Compression bar MK2,195.5,22
+5351616,Compression bar type B,1361.66,17
+5353927,Rubber gasket MK2,46.08,17
+5356238,O-ring set type B,342.09,5
+5358549,Rubber gasket kit,233.72,23
+5360860,O-ring set ,100.47,21
+5363171,Hatch cover packing type B,135.75,12
+5365482,Rubber gasket MK2,65.27,10
+5367793,O-ring set ,112.78,16
+5370104,Compression bar kit,447.79,11
+5372415,Hatch cover packing ,34.54,16
+5374726,O-ring set ,27.08,20
+5377037,Hatch cover packing complete,591.93,17
+5379348,Rubber gasket kit,31.06,19
+5381659,Compression bar complete,696.19,14
+5383970,Rubber gasket type B,333.38,18
+5386281,Rubber gasket ,513.3,15
+5388592,O-ring set DN50,47.82,21
+5390903,Rubber gasket ,568.36,19
+5393214,Hatch cover packing ,149.64,17
+5395525,Compression bar complete,90.05,13
+5397836,O-ring set ,463.12,15
+5400147,Hatch cover packing MK2,282.68,18
+5402458,Hatch cover packing complete,193.22,17
+5404769,O-ring set complete,132.03,20
+5407080,Compression bar DN50,654.28,10
+5409391,O-ring set complete,74.67,19
+5411702,O-ring set kit,28.66,13
+5414013,O-ring set complete,380.42,4
+5416324,Compression bar MK2,812.83,14
+5418635,Compression bar kit,125.18,11
+5420946,Rubber gasket kit,493.81,15
+5423257,O-ring set type B,624.59,9
+5425568,Hatch cover packing MK2,111.13,18
+5427879,Rubber gasket ,438.85,14
+5430190,Compression bar ,1405.17,17
+5432501,Rubber gasket DN50,172.1,18
+5434812,Compression bar type B,157.67,11
+5437123,Rubber gasket MK2,1818.3,11
+5439434,Hatch cover packing DN50,162.1,12
+5441745,Hatch cover packing ,1013.88,14
+5444056,Compression bar ,1471.86,18
+5446367,Compression bar DN50,203.44,9
+5448678,Compression bar MK2,178.02,8
+5450989,O-ring set complete,220.91,17
+5453300,Rubber gasket kit,149.75,10
+5455611,O-ring set DN50,739.3,11
+5457922,Rubber gasket MK2,248.29,8
+5460233,O-ring set MK2,240.02,13
+5462544,Rubber gasket kit,407.04,16
+5464855,Compression bar ,1024.74,13
+5467166,Compression bar complete,1063.29,17
+5469477,O-ring set DN50,1259.33,17
+5471788,Compression bar DN50,39.86,22
+5474099,O-ring set ,376.74,15
+5476410,Rubber gasket complete,93.9,15
+5478721,Rubber gasket ,681.24,18
+5481032,Compression bar ,46.36,17
+5483343,Hatch cover packing kit,97.94,19
+5485654,Compression bar kit,93.77,23
+5487965,Rubber gasket complete,82.54,15
+5490276,Compression bar kit,362.08,18
+5492587,Rubber gasket DN50,638.15,17
+5494898,O-ring set MK2,993.94,12
+5497209,O-ring set DN50,1132.48,18
+5499520,Hatch cover packing MK2,92.63,21
+5501831,Rubber gasket ,88.69,19
+5504142,Hatch cover packing complete,405.45,19
+5506453,O-ring set kit,290.86,19
+5508764,Compression bar ,40.54,14
+5511075,O-ring set MK2,260.47,12
+5513386,Compression bar complete,76.27,9
+5515697,O-ring set type B,965.18,16
+5518008,Rubber gasket DN50,278.65,17
+5520319,Rubber gasket ,133.61,11
+5522630,Hatch cover packing type B,282.5,22
+5524941,Compression bar MK2,764.45,15
+5527252,O-ring set kit,645.79,17
+5529563,Hatch cover packing type B,106.77,7
+5531874,O-ring set ,88.8,16
+5534185,O-ring set complete,32.0,17
+5536496,Compression bar type B,596.2,17
+5538807,Rubber gasket complete,157.6,26
+5541118,O-ring set kit,132.63,9
+5543429,Rubber gasket ,179.58,15
+5545740,Hatch cover packing type B,9.45,12
+5548051,Rubber gasket MK2,78.21,15
+5550362,Rubber gasket ,62.75,22
+5552673,Compression bar DN50,51.06,11
+5554984,O-ring set ,399.57,20
+5557295,O-ring set MK2,284.38,16
+5559606,Hatch cover packing complete,383.47,19
+5561917,Compression bar kit,353.54,8
+5564228,O-ring set complete,203.9,20
+5566539,Compression bar kit,194.5,15
+5568850,O-ring set ,302.75,8
+5571161,Hatch cover packing MK2,1060.65,19
+5573472,Compression bar complete,16.35,10
+5575783,Hatch cover packing ,200.55,13
+5578094,O-ring set MK2,211.4,12
+5580405,O-ring set complete,37.64,8
+5582716,Rubber gasket kit,226.94,11
+5585027,O-ring set ,353.37,17
+5587338,O-ring set DN50,1390.83,15
+5589649,Hatch cover packing DN50,384.83,17
+5591960,O-ring set type B,509.89,15
+5594271,O-ring set MK2,155.6,13
+5596582,Rubber gasket MK2,1341.42,18
+5598893,Compression bar complete,694.66,16
+5601204,Compression bar kit,135.24,18
+5603515,Compression bar ,43.41,19
+5605826,Hatch cover packing type B,1295.21,9
+5608137,Hatch cover packing DN50,1496.15,15
+5610448,O-ring set MK2,303.97,14
+5612759,Hatch cover packing type B,1224.72,17
+5615070,Rubber gasket type B,741.68,12
+5617381,Rubber gasket kit,837.91,14
+5619692,Compression bar MK2,1234.97,11
+5622003,Hatch cover packing complete,181.45,17
+5624314,O-ring set complete,655.2,16
+5626625,O-ring set MK2,492.37,9
+5628936,O-ring set type B,699.94,26
+5631247,Hatch cover packing complete,105.75,11
+5633558,Rubber gasket MK2,45.53,14
+5635869,Hatch cover packing complete,347.44,18
+5638180,Hatch cover packing ,44.82,24
+5640491,Rubber gasket ,276.82,22
+5642802,Hatch cover packing DN50,374.37,15
+5645113,Hatch cover packing complete,485.73,17
+5647424,Compression bar complete,272.03,18
+5649735,O-ring set DN50,234.83,13
+5652046,Hatch cover packing type B,316.79,20
+5654357,Rubber gasket type B,1769.78,11
+5656668,Hatch cover packing DN50,314.23,20
+5658979,Compression bar DN50,262.64,11
+5661290,Rubber gasket complete,335.97,17
+5663601,Rubber gasket type B,59.71,11
+5665912,Compression bar kit,213.64,12
+5668223,O-ring set kit,61.85,13
+5670534,Rubber gasket complete,619.44,18
+5672845,O-ring set ,143.67,10
+5675156,Hatch cover packing complete,757.88,12
+5677467,O-ring set ,370.94,19
+5679778,Rubber gasket complete,272.57,19
+5682089,Hatch cover packing kit,109.16,10
+5684400,Hatch cover packing MK2,1153.21,13
+5686711,Rubber gasket type B,528.38,8
+5689022,Hatch cover packing MK2,166.62,13
+5691333,Hatch cover packing complete,546.49,18
+5693644,Rubber gasket complete,625.55,11
+5695955,Hatch cover packing MK2,443.09,17
+5698266,O-ring set kit,661.15,16
+5700577,Compression bar kit,245.9,25
+5702888,Rubber gasket MK2,406.86,18
+5705199,Compression bar DN50,29.93,11
+5707510,Rubber gasket MK2,149.83,10
+5709821,Rubber gasket complete,1069.19,14
+5712132,Compression bar kit,389.25,13
+5714443,Rubber gasket type B,201.8,12
+5716754,O-ring set ,232.29,15
+5719065,O-ring set kit,133.38,12
+5721376,Hatch cover packing kit,739.32,10
+5723687,Hatch cover packing DN50,514.25,13
+5725998,Hatch cover packing kit,171.27,18
+5728309,Hatch cover packing complete,140.88,16
+5730620,Compression bar DN50,160.42,11
+5732931,Hatch cover packing MK2,603.05,12
+5735242,Rubber gasket complete,26.33,17
+5737553,Hatch cover packing complete,34.09,21
+5739864,Rubber gasket type B,749.76,10
+5742175,O-ring set kit,74.42,17
+5744486,Compression bar ,506.52,22
+5746797,O-ring set ,809.78,15
+5749108,Hatch cover packing complete,709.84,17
+5751419,O-ring set kit,127.32,14
+5753730,O-ring set kit,1257.44,18
+5756041,Hatch cover packing DN50,579.34,18
+5758352,Rubber gasket type B,226.04,11
+5760663,Compression bar ,198.88,12
+5762974,Compression bar kit,217.36,20
+5765285,Compression bar ,500.82,20
+5767596,O-ring set type B,182.68,14
+5769907,Hatch cover packing type B,2646.37,14
+5772218,Rubber gasket complete,392.78,16
+5774529,O-ring set ,2678.9,16
+5776840,Hatch cover packing kit,430.08,13
+5779151,Compression bar DN50,170.92,11
+5781462,Rubber gasket complete,229.53,17
+5783773,O-ring set type B,390.45,12
+5786084,Rubber gasket DN50,578.64,20
+5788395,O-ring set MK2,40.61,12
+5790706,O-ring set type B,281.96,14
+5793017,Rubber gasket type B,2699.63,15
+5795328,Rubber gasket complete,2259.46,19
+5797639,Compression bar MK2,416.08,12
+5799950,Hatch cover packing MK2,139.46,11
+5802261,Rubber gasket DN50,297.18,10
+5804572,Hatch cover packing complete,212.28,11
+5806883,O-ring set MK2,267.66,21
+5809194,O-ring set complete,504.16,12
+5811505,Hatch cover packing DN50,226.39,18
+5813816,O-ring set MK2,228.82,12
+5816127,Rubber gasket MK2,467.17,17
+5818438,Rubber gasket type B,561.32,16
+5820749,Hatch cover packing kit,525.5,20
+5823060,Hatch cover packing ,434.86,21
+5825371,Rubber gasket DN50,134.52,7
+5827682,Compression bar type B,185.12,12
+5829993,Compression bar DN50,60.03,17
+5832304,Rubber gasket complete,23.28,17
+5834615,Hatch cover packing ,78.57,25
+5836926,O-ring set ,3638.99,17
+5839237,Compression bar complete,174.56,23
+5841548,Rubber gasket kit,2179.65,16
+5843859,Rubber gasket MK2,477.76,16
+5846170,Rubber gasket ,690.7,19
+5848481,Rubber gasket MK2,496.46,14
+5850792,Compression bar kit,245.11,13
+5853103,Cleat assembly complete,864.97,20
+5855414,Bearing pad MK2,120.9,21
+5857725,Wheel assembly MK2,114.92,8
+5860036,Wire sheave MK2,131.72,19
+5862347,Wheel assembly type B,775.0,14
+5864658,Hinge pin complete,159.95,17
+5866969,Wire sheave kit,406.49,16
+5869280,Cleat assembly type B,1727.44,10
+5871591,Hinge pin MK2,1624.76,9
+5873902,Wire sheave kit,616.62,17
+5876213,Bearing pad MK2,211.38,18
+5878524,Wheel assembly DN50,254.65,17
+5880835,Hinge pin MK2,133.44,26
+5883146,Wire sheave ,123.6,19
+5885457,Hinge pin type B,250.38,17
+5887768,Wire sheave ,118.5,11
+5890079,Wheel assembly complete,393.56,17
+5892390,Cleat assembly type B,306.96,11
+5894701,Hinge pin complete,808.8,18
+5897012,Wheel assembly complete,1283.06,10
+5899323,Wire sheave ,276.43,16
+5901634,Bearing pad type B,172.24,12
+5903945,Wire sheave type B,136.74,14
+5906256,Hinge pin complete,298.94,21
+5908567,Hinge pin type B,379.25,17
+5910878,Wheel assembly kit,21.45,19
+5913189,Bearing pad type B,396.92,17
+5915500,Wheel assembly kit,120.02,17
+5917811,Bearing pad MK2,174.29,10
+5920122,Wheel assembly ,17.52,16
+5922433,Bearing pad MK2,212.52,12
+5924744,Wire sheave ,844.36,17
+5927055,Hinge pin ,819.04,10
+5929366,Hinge pin ,213.49,17
+5931677,Wire sheave type B,669.64,16
+5933988,Wire sheave complete,85.88,14
+5936299,Wire sheave type B,348.34,19
+5938610,Hinge pin type B,105.34,12
+5940921,Bearing pad type B,203.94,11
+5943232,Cleat assembly MK2,1304.38,13
+5945543,Hinge pin DN50,178.22,17
+5947854,Hinge pin ,60.92,13
+5950165,Cleat assembly ,225.36,17
+5952476,Hinge pin ,517.67,16
+5954787,Hinge pin type B,741.26,16
+5957098,Wire sheave complete,1622.46,8
+5959409,Wire sheave ,35.96,10
+5961720,Wire sheave DN50,23.16,15
+5964031,Bearing pad MK2,260.46,17
+5966342,Cleat assembly MK2,930.19,19
+5968653,Hinge pin complete,354.62,16
+5970964,Cleat assembly complete,441.77,9
+5973275,Bearing pad kit,63.76,18
+5975586,Hinge pin type B,1157.79,18
+5977897,Wire sheave ,82.27,17
+5980208,Cleat assembly MK2,323.5,12
+5982519,Cleat assembly ,89.36,18
+5984830,Cleat assembly type B,328.52,16
+5987141,Wire sheave complete,160.28,15
+5989452,Hinge pin ,361.21,18
+5991763,Wire sheave MK2,21.32,11
+5994074,Wheel assembly kit,454.9,9
+5996385,Bearing pad complete,556.23,21
+5998696,Wire sheave MK2,85.86,19
+6001007,Bearing pad kit,11477.96,16
+6003318,Wheel assembly kit,248.49,19
+6005629,Wire sheave ,195.27,17
+6007940,Hinge pin DN50,119.37,7
+6010251,Cleat assembly kit,115.22,8
+6012562,Bearing pad type B,111.88,18
+6014873,Bearing pad DN50,497.62,18
+6017184,Wire sheave complete,59.65,14
+6019495,Wire sheave kit,195.64,15
+6021806,Cleat assembly MK2,51.05,15
+6024117,Wire sheave type B,134.06,17
+6026428,Wheel assembly MK2,538.36,16
+6028739,Wheel assembly kit,351.28,10
+6031050,Wheel assembly complete,59.9,15
+6033361,Cleat assembly complete,755.76,13
+6035672,Hinge pin ,329.41,11
+6037983,Cleat assembly type B,3066.76,19
+6040294,Bearing pad complete,203.47,21
+6042605,Wheel assembly type B,202.48,17
+6044916,Wire sheave complete,165.52,10
+6047227,Cleat assembly type B,54.66,16
+6049538,Hinge pin DN50,133.67,11
+6051849,Wire sheave ,2379.58,27
+6054160,Bearing pad type B,692.61,13
+6056471,Wire sheave type B,1398.5,15
+6058782,Wheel assembly DN50,167.98,8
+6061093,Bearing pad DN50,118.12,10
+6063404,Cleat assembly DN50,210.55,17
+6065715,Hinge pin kit,710.04,17
+6068026,Hinge pin complete,294.18,15
+6070337,Wheel assembly ,768.98,20
+6072648,Wheel assembly kit,182.1,13
+6074959,Cleat assembly MK2,76.19,15
+6077270,Hinge pin ,484.65,15
+6079581,Bearing pad kit,158.18,24
+6081892,Hinge pin DN50,440.35,15
+6084203,Wire sheave MK2,339.65,7
+6086514,Wire sheave type B,1859.85,7
+6088825,Wire sheave type B,75.08,13
+6091136,Cleat assembly complete,91.64,14
+6093447,Cleat assembly MK2,627.48,10
+6095758,Wire sheave DN50,364.72,19
+6098069,Hinge pin type B,367.16,15
+6100380,Cleat assembly complete,1419.74,6
+6102691,Wheel assembly complete,125.24,20
+6105002,Cleat assembly ,176.58,11
+6107313,Cleat assembly DN50,151.54,16
+6109624,Wheel assembly kit,84.8,21
+6111935,Wire sheave ,261.06,18
+6114246,Hinge pin MK2,557.84,15
+6116557,Hinge pin type B,342.83,12
+6118868,Bearing pad MK2,96.55,19
+6121179,Hinge pin DN50,219.85,12
+6123490,Cleat assembly ,438.32,14
+6125801,Wire sheave complete,110.9,13
+6128112,Cleat assembly MK2,401.89,17
+6130423,Hinge pin ,488.98,14
+6132734,Wire sheave type B,373.75,11
+6135045,Hinge pin ,59.58,17
+6137356,Bearing pad MK2,103.38,15
+6139667,Hinge pin ,555.94,11
+6141978,Hinge pin complete,711.3,16
+6144289,Wire sheave ,451.48,14
+6146600,Cleat assembly type B,47.69,14
+6148911,Cleat assembly complete,313.0,14
+6151222,Wire sheave kit,297.62,18
+6153533,Cleat assembly ,1246.75,18
+6155844,Wheel assembly kit,123.33,15
+6158155,Bearing pad kit,348.64,12
+6160466,Bearing pad type B,55.74,24
+6162777,Hinge pin kit,186.8,15
+6165088,Wheel assembly ,143.49,13
+6167399,Cleat assembly complete,615.12,18
+6169710,Wire sheave type B,712.1,14
+6172021,Hinge pin DN50,65.88,7
+6174332,Hinge pin complete,208.16,18
+6176643,Hinge pin complete,1457.84,13
+6178954,Wheel assembly complete,197.52,18
+6181265,Cleat assembly complete,1037.42,20
+6183576,Wire sheave ,181.77,12
+6185887,Wheel assembly type B,55.07,15
+6188198,Bearing pad kit,926.16,13
+6190509,Cleat assembly DN50,1260.77,24
+6192820,Wheel assembly complete,77.11,17
+6195131,Hinge pin type B,436.83,13
+6197442,Bearing pad type B,190.73,23
+6199753,Wire sheave type B,101.06,12
+6202064,Bearing pad complete,386.96,13
+6204375,Bearing pad DN50,708.78,14
+6206686,Wheel assembly DN50,997.56,11
+6208997,Hinge pin DN50,97.47,17
+6211308,Hinge pin MK2,121.31,14
+6213619,Hinge pin DN50,1196.92,12
+6215930,Bearing pad complete,153.12,16
+6218241,Wheel assembly complete,237.2,8
+6220552,Wheel assembly DN50,1041.31,11
+6222863,Wheel assembly complete,252.33,13
+6225174,Hinge pin complete,69.12,24
+6227485,Hinge pin type B,292.96,11
+6229796,Cleat assembly DN50,1346.43,17
+6232107,Wire sheave type B,212.88,17
+6234418,Wire sheave complete,888.11,22
+6236729,Wire sheave ,946.1,19
+6239040,Cleat assembly ,366.7,14
+6241351,Wire sheave complete,238.7,11
+6243662,Wire sheave type B,179.94,17
+6245973,Hinge pin ,132.44,15
+6248284,Wire sheave MK2,1357.44,14
+6250595,Bearing pad MK2,965.02,13
+6252906,Wire sheave complete,645.13,12
+6255217,Wheel assembly DN50,782.03,15
+6257528,Wheel assembly ,412.24,17
+6259839,Wheel assembly ,297.84,18
+6262150,Wheel assembly DN50,1981.19,11
+6264461,Cleat assembly complete,374.86,19
+6266772,Wheel assembly complete,159.45,15
+6269083,Bearing pad type B,1220.4,18
+6271394,Bearing pad DN50,221.49,20
+6273705,Wheel assembly type B,224.94,16
+6276016,Wheel assembly MK2,762.26,13
+6278327,Wire sheave complete,298.37,17
+6280638,Bearing pad type B,1999.17,17
+6282949,Wheel assembly type B,941.71,18
+6285260,Bearing pad kit,323.18,11
+6287571,Bearing pad MK2,30.16,10
+6289882,Cleat assembly DN50,55.73,19
+6292193,Hinge pin DN50,70.66,13
+6294504,Wheel assembly DN50,664.65,18
+6296815,Wheel assembly kit,195.28,8
+6299126,Cleat assembly kit,1973.17,11
+6301437,Wheel assembly type B,68.46,17
+6303748,Cleat assembly ,171.65,18
+6306059,Hinge pin MK2,153.48,13
+6308370,Bearing pad MK2,90.74,9
+6310681,Hinge pin complete,208.44,15
+6312992,Bearing pad MK2,106.3,16
+6315303,Wheel assembly complete,589.04,17
+6317614,Wire sheave DN50,294.84,14
+6319925,Wire sheave complete,434.36,17
+6322236,Wire sheave ,597.42,15
+6324547,Hinge pin kit,423.0,15
+6326858,Wheel assembly type B,433.37,17
+6329169,Wheel assembly complete,65.02,16
+6331480,Hinge pin type B,3117.76,12
+6333791,Wire sheave ,151.68,12
+6336102,Bearing pad complete,367.86,18
+6338413,Hinge pin complete,81.53,16
+6340724,Cleat assembly ,50.72,18
+6343035,Wire sheave MK2,435.46,16
+6345346,Hinge pin type B,633.7,12
+6347657,Wheel assembly kit,445.48,13
+6349968,Wheel assembly complete,66.1,22
+6352279,Bearing pad complete,284.5,15
+6354590,Hinge pin DN50,762.56,16
+6356901,Bearing pad type B,235.54,13
+6359212,Wire sheave kit,160.22,14
+6361523,Wire sheave kit,463.58,19
+6363834,Wheel assembly kit,171.75,14
+6366145,Wire sheave type B,287.84,12
+6368456,Hinge pin complete,592.62,14
+6370767,Cleat assembly complete,63.12,16
+6373078,Hinge pin kit,219.89,19
+6375389,Hinge pin DN50,3162.99,11
+6377700,Wire sheave ,38.12,14
+6380011,Cleat assembly type B,412.34,16
+6382322,Wire sheave complete,832.44,16
+6384633,Wheel assembly MK2,119.44,22
+6386944,Wire sheave DN50,282.21,17
+6389255,Wire sheave ,159.1,16
+6391566,Wheel assembly ,277.87,16
+6393877,Bearing pad complete,1098.03,13
+6396188,Hinge pin kit,1136.23,17
+6398499,Wire sheave type B,549.08,18
+6400810,Wheel assembly kit,356.15,11
+6403121,Bearing pad DN50,3023.63,19
+6405432,Hinge pin MK2,448.65,12
+6407743,Wire sheave kit,143.25,14
+6410054,Cleat assembly kit,167.71,10
+6412365,Bearing pad DN50,705.84,17
+6414676,Bearing pad complete,90.34,12
+6416987,Bearing pad MK2,322.67,12
+6419298,Wheel assembly DN50,115.59,17
+6421609,Bearing pad type B,91.95,17
+6423920,Wire sheave MK2,2569.82,14
+6426231,Hinge pin complete,48.78,12
+6428542,Cleat assembly MK2,110.8,13
+6430853,Wire sheave complete,248.43,17
+6433164,Hinge pin complete,25.92,20
+6435475,Wheel assembly ,857.73,18
+6437786,Wheel assembly kit,226.03,15
+6440097,Bearing pad ,140.32,18
+6442408,Wire sheave ,1031.75,9
+6444719,Bearing pad kit,63.61,10
+6447030,Cleat assembly kit,518.12,13
+6449341,Wheel assembly type B,151.5,20
+6451652,Bearing pad kit,202.89,17
+6453963,Bearing pad complete,93.77,17
+6456274,Hinge pin MK2,266.24,13
+6458585,Wheel assembly complete,177.72,16
+6460896,Hinge pin type B,126.96,10
+6463207,Cleat assembly MK2,100.32,10
+6465518,Hinge pin MK2,577.09,21
+6467829,Wheel assembly DN50,156.03,13
+6470140,Wire sheave complete,1154.27,12
+6472451,Hinge pin MK2,100.11,27
+6474762,Hinge pin ,939.09,14
+6477073,Bearing pad type B,665.18,12
+6479384,Hinge pin kit,46.15,10
+6481695,Cleat assembly MK2,256.93,7
+6484006,Wire sheave type B,613.39,13
+6486317,Hinge pin complete,217.69,16
+6488628,Wheel assembly kit,941.4,14
+6490939,Hinge pin MK2,672.44,18
+6493250,Cleat assembly ,508.7,18
+6495561,Wheel assembly kit,422.64,12
+6497872,Bearing pad MK2,128.88,8
+6500183,Cleat assembly kit,290.88,15
+6502494,Hinge pin kit,61.47,14
+6504805,Wire sheave kit,392.08,12
+6507116,Cleat assembly MK2,125.76,14
+6509427,Hinge pin MK2,507.54,25
+6511738,Hinge pin kit,35.54,21
+6514049,Wire sheave DN50,958.76,17
+6516360,Cleat assembly kit,458.95,14
+6518671,Bearing pad complete,200.02,19
+6520982,Wheel assembly MK2,54.38,16
+6523293,Hinge pin type B,199.38,13
+6525604,Wheel assembly MK2,851.06,13
+6527915,Wire sheave kit,307.82,28
+6530226,Bearing pad complete,88.12,21
+6532537,Hinge pin kit,398.83,25
+6534848,Hinge pin kit,461.56,20
+6537159,Cleat assembly DN50,267.29,15
+6539470,Cleat assembly kit,72.78,15
+6541781,Hinge pin DN50,82.06,16
+6544092,Wheel assembly DN50,166.98,24
+6546403,Wheel assembly MK2,1018.92,14
+6548714,Bearing pad MK2,209.01,15
+6551025,Hinge pin MK2,421.34,19
+6553336,Wire sheave ,72.0,13
+6555647,Hinge pin type B,679.43,15
+6557958,Bearing pad type B,219.3,19
+6560269,Cleat assembly type B,280.24,11
+6562580,Cleat assembly DN50,86.25,19
+6564891,Hinge pin type B,13.46,12
+6567202,Bearing pad type B,429.07,18
+6569513,Cleat assembly kit,94.01,10
+6571824,Cleat assembly ,1794.62,12
+6574135,Hinge pin kit,129.96,15
+6576446,Wire sheave kit,602.85,15
+6578757,Wire sheave MK2,443.17,18
+6581068,Bearing pad DN50,1169.74,18
+6583379,Bearing pad kit,2253.86,23
+6585690,Cleat assembly complete,724.08,12
+6588001,Wheel assembly ,85.36,14
+6590312,Bearing pad MK2,89.17,13
+6592623,Wheel assembly ,213.69,23
+6594934,Wheel assembly kit,333.28,11
+6597245,Bearing pad MK2,56.45,18
+6599556,Cleat assembly type B,636.54,10
+6601867,Wire sheave ,888.77,13
+6604178,Bearing pad type B,86.98,18
+6606489,Hinge pin MK2,75.0,18
+6608800,Cleat assembly complete,387.22,17
+6611111,Hinge pin MK2,205.44,17
+6613422,Cleat assembly kit,138.17,20
+6615733,Wheel assembly type B,102.08,20
+6618044,Wire sheave MK2,207.61,21
+6620355,Cleat assembly type B,301.58,26
+6622666,Wire sheave type B,185.74,18
+6624977,Hinge pin type B,388.64,18
+6627288,Wheel assembly ,694.96,18
+6629599,Cleat assembly ,80.1,19
+6631910,Wheel assembly MK2,339.79,13
+6634221,Cleat assembly MK2,440.66,18
+6636532,Wheel assembly DN50,277.63,16
+6638843,Hinge pin DN50,214.12,17
+6641154,Wire sheave ,30.34,21
+6643465,Bearing pad DN50,877.78,14
+6645776,Hinge pin kit,54.2,15
+6648087,Hinge pin ,919.26,26
+6650398,Wheel assembly DN50,22.52,14
+6652709,Wheel assembly DN50,441.87,14
+6655020,Cleat assembly type B,398.06,13
+6657331,Cleat assembly ,425.24,13
+6659642,Wheel assembly MK2,563.73,17
+6661953,Bearing pad ,208.63,13
+6664264,Bearing pad complete,167.79,17
+6666575,Wire sheave type B,316.86,22
+6668886,Wire sheave ,316.52,11
+6671197,Bearing pad ,265.02,24
+6673508,Bearing pad type B,218.23,24
+6675819,Wire sheave ,158.67,11
+6678130,Wheel assembly MK2,222.48,10
+6680441,Wire sheave complete,1208.63,10
+6682752,Wheel assembly MK2,220.48,23
+6685063,Wire sheave ,33.81,13
+6687374,Hinge pin MK2,365.98,14
+6689685,Wheel assembly ,574.7,19
+6691996,Cleat assembly type B,179.13,14
+6694307,Wheel assembly ,172.3,20
+6696618,Bearing pad type B,170.9,16
+6698929,Wheel assembly complete,128.68,21
+6701240,Bearing pad ,1907.09,21
+6703551,Bearing pad MK2,319.68,16
+6705862,Wire sheave MK2,328.03,22
+6708173,Cleat assembly type B,2145.5,17
+6710484,Wheel assembly ,321.84,14
+6712795,Bearing pad type B,615.67,15
+6715106,Hinge pin complete,258.41,18
+6717417,Bearing pad complete,38.65,14
+6719728,Wheel assembly DN50,144.0,24
+6722039,Wire sheave ,297.81,16
+6724350,Hinge pin DN50,305.49,15
+6726661,Wheel assembly ,238.7,15
+6728972,Hinge pin MK2,1118.85,15
+6731283,Wire sheave ,1801.06,16
+6733594,Wire sheave MK2,103.67,17
+6735905,Cleat assembly complete,562.84,10
+6738216,Hinge pin MK2,207.11,14
+6740527,Wheel assembly complete,88.32,10
+6742838,Hinge pin ,532.64,17
+6745149,Hinge pin ,559.72,15
+6747460,Hinge pin DN50,310.48,20
+6749771,Wire sheave DN50,162.23,21
+6752082,Bearing pad kit,422.24,16
+6754393,Hinge pin MK2,692.28,15
+6756704,Hinge pin complete,187.26,15
+6759015,Bearing pad type B,107.18,10
+6761326,Bearing pad type B,191.66,18
+6763637,Bearing pad complete,1861.64,20
+6765948,Wheel assembly kit,3292.88,16
+6768259,Wire sheave ,413.59,17
+6770570,Wire sheave type B,79.02,20
+6772881,Wheel assembly DN50,401.84,15
+6775192,Hinge pin MK2,898.06,14
+6777503,Bearing pad complete,48.46,14
+6779814,Wire sheave MK2,660.27,25
+6782125,Wheel assembly kit,1047.14,15
+6784436,Wheel assembly MK2,374.83,17
+6786747,Cleat assembly ,192.13,21
+6789058,Cleat assembly type B,349.97,21
+6791369,Bearing pad kit,121.32,18
+6793680,Cleat assembly MK2,69.93,17
+6795991,Cleat assembly kit,50.94,14
+6798302,Wire sheave ,1155.86,13
+6800613,Cleat assembly MK2,236.94,10
+6802924,Wire sheave kit,326.91,20
+6805235,Wheel assembly complete,2034.27,19
+6807546,Hinge pin MK2,147.41,15
+6809857,Wheel assembly DN50,164.19,17
+6812168,Bearing pad complete,117.32,16
+6814479,Cleat assembly DN50,89.01,12
+6816790,Bearing pad complete,288.55,13
+6819101,Cleat assembly complete,927.67,20
+6821412,Cleat assembly type B,919.19,15
+6823723,Hinge pin kit,462.18,18
+6826034,Bearing pad complete,442.55,21
+6828345,Wheel assembly type B,473.11,9
+6830656,Wheel assembly DN50,1184.16,18
+6832967,Bearing pad complete,127.76,12
+6835278,Cleat assembly DN50,26.34,20
+6837589,Wire sheave kit,30.72,21
+6839900,Cleat assembly MK2,523.21,13
+6842211,Cleat assembly type B,444.16,16
+6844522,Bearing pad ,62.95,25
+6846833,Wire sheave type B,141.45,14
+6849144,Cleat assembly ,690.75,14
+6851455,Wire sheave DN50,363.58,16
+6853766,Hinge pin MK2,1325.07,11
+6856077,Bearing pad MK2,199.22,12
+6858388,Bearing pad DN50,245.98,6
+6860699,Bearing pad ,476.75,13
+6863010,Wire sheave ,106.76,10
+6865321,Cleat assembly ,88.57,16
+6867632,Bearing pad DN50,181.81,14
+6869943,Wire sheave MK2,603.48,16
+6872254,Cleat assembly kit,119.46,16
+6874565,Cleat assembly MK2,282.53,7
+6876876,Wheel assembly MK2,832.94,12
+6879187,Cleat assembly MK2,298.66,17
+6881498,Bearing pad complete,499.96,10
+6883809,Wire sheave MK2,248.05,19
+6886120,Hinge pin DN50,436.44,12
+6888431,Hinge pin kit,303.21,12
+6890742,Cleat assembly DN50,707.36,20
+6893053,Bearing pad MK2,150.05,14
+6895364,Wheel assembly ,59.8,12
+6897675,Cleat assembly DN50,922.7,24
+6899986,Bearing pad DN50,1904.54,17
+6902297,Cleat assembly type B,165.26,14
+6904608,Hinge pin ,358.05,20
+6906919,Wire sheave ,51.33,17
+6909230,Hinge pin MK2,208.7,12
+6911541,Hinge pin type B,930.4,17
+6913852,Bearing pad type B,994.53,14
+6916163,Bearing pad type B,253.71,22
+6918474,Cleat assembly DN50,196.14,19
+6920785,Bearing pad complete,1334.86,19
+6923096,Bearing pad MK2,188.36,14
+6925407,Wire sheave type B,278.3,19
+6927718,Wheel assembly DN50,323.06,13
+6930029,Wheel assembly DN50,475.15,13
+6932340,Wire sheave type B,43.04,13
+6934651,Cleat assembly kit,129.44,15
+6936962,Bearing pad DN50,82.85,13
+6939273,Wheel assembly kit,341.0,18
+6941584,Bearing pad complete,232.85,15
+6943895,Cleat assembly complete,297.76,14
+6946206,Cleat assembly complete,1285.42,20
+6948517,Cleat assembly DN50,330.94,10
+6950828,Hinge pin kit,481.0,15
+6953139,Wheel assembly type B,350.14,14
+6955450,Hinge pin type B,418.56,19
+6957761,Cleat assembly type B,583.72,18
+6960072,Wheel assembly complete,241.56,18
+6962383,Wheel assembly DN50,109.6,21
+6964694,Wire sheave type B,74.92,15
+6967005,Wire sheave MK2,1140.59,15
+6969316,Wheel assembly ,70.23,12
+6971627,Cleat assembly ,285.93,14
+6973938,Wheel assembly type B,416.17,11
+6976249,Hinge pin MK2,159.88,10
+6978560,Hinge pin DN50,58.62,12
+6980871,Bearing pad complete,960.02,14
+6983182,Wheel assembly ,51.37,11
+6985493,Cleat assembly MK2,370.87,18
+6987804,Wheel assembly kit,151.17,13
+6990115,Cleat assembly type B,109.41,12
+6992426,Cleat assembly ,268.52,12
+6994737,Wheel assembly MK2,308.46,14
+6997048,Wire sheave DN50,162.88,12
+6999359,Hinge pin MK2,240.89,11
+7001670,Wire sheave ,387.6,22
+7003981,Hinge pin DN50,267.12,17
+7006292,Hinge pin kit,546.77,12
+7008603,Bearing pad kit,240.7,12
+7010914,Cleat assembly DN50,737.18,18
+7013225,Wire sheave ,364.56,16
+7015536,Bearing pad ,1889.98,12
+7017847,Wheel assembly complete,585.38,20
+7020158,Wheel assembly DN50,94.88,10
+7022469,Wire sheave MK2,255.78,12
+7024780,Hinge pin MK2,1238.21,17
+7027091,Wire sheave MK2,112.23,15
+7029402,Wire sheave DN50,7.15,13
+7031713,Wire sheave ,1710.42,20
+7034024,Bearing pad MK2,847.32,21
+7036335,Bearing pad DN50,218.04,14
+7038646,Hinge pin DN50,500.82,16
+7040957,Cleat assembly MK2,161.44,22
+7043268,Wheel assembly type B,650.66,15
+7045579,Bearing pad ,18.9,19
+7047890,Wheel assembly kit,3761.54,16
+7050201,Cleat assembly DN50,220.5,21
+7052512,Wheel assembly MK2,222.58,12
+7054823,Wheel assembly complete,1008.88,16
+7057134,Wheel assembly type B,318.19,17
+7059445,Cleat assembly DN50,180.93,13
+7061756,Bearing pad ,1233.05,16
+7064067,Hinge pin MK2,299.35,14
+7066378,Bearing pad type B,343.0,13
+7068689,Cleat assembly MK2,214.74,26
+7071000,Cleat assembly MK2,4097.13,16
+7073311,Hinge pin ,303.6,20
+7075622,Wire sheave type B,144.99,17
+7077933,Hinge pin complete,866.46,17
+7080244,Wheel assembly complete,14.32,16
+7082555,Hinge pin complete,465.82,15
+7084866,Bearing pad ,193.53,19
+7087177,Wire sheave type B,402.97,23
+7089488,Cleat assembly DN50,1342.96,14
+7091799,Wheel assembly kit,1036.1,18
+7094110,Wire sheave type B,462.56,18
+7096421,Bearing pad ,116.84,16
+7098732,Hinge pin type B,167.16,16
+7101043,Cleat assembly DN50,269.53,26
+7103354,Bearing pad DN50,710.4,15
+7105665,Wheel assembly MK2,818.05,17
+7107976,Cleat assembly DN50,257.2,12
+7110287,Wheel assembly type B,1186.65,15
+7112598,Wire sheave kit,48.12,21
+7114909,Wheel assembly DN50,393.1,13
+7117220,Cleat assembly kit,168.82,16
+7119531,Cleat assembly DN50,228.84,13
+7121842,Bearing pad kit,907.97,22
+7124153,Cleat assembly complete,142.75,13
+7126464,Wire sheave MK2,130.08,14
+7128775,Wire sheave MK2,278.67,14
+7131086,Wheel assembly kit,44.75,15
+7133397,Wire sheave ,1647.52,12
+7135708,Cleat assembly DN50,28.69,16
+7138019,Hinge pin kit,57.96,9
+7140330,Bearing pad DN50,72.85,21
+7142641,Wire sheave complete,1407.56,18
+7144952,Bearing pad kit,1281.68,6
+7147263,Bearing pad kit,360.84,16
+7149574,Wire sheave DN50,293.2,11
+7151885,Wire sheave DN50,177.73,11
+7154196,Bearing pad complete,48.54,16
+7156507,Bearing pad complete,187.41,11
+7158818,Wheel assembly MK2,65.36,15
+7161129,Wheel assembly type B,780.03,14
+7163440,Hinge pin ,76.35,12
+7165751,Wheel assembly ,838.42,23
+7168062,Bearing pad DN50,480.88,16
+7170373,Wheel assembly complete,102.38,13
+7172684,Wheel assembly type B,57.01,11
+7174995,Cleat assembly ,460.96,16
+7177306,Bearing pad kit,3800.02,14
+7179617,Wire sheave ,1962.3,22
+7181928,Wire sheave ,315.41,12
+7184239,Hinge pin MK2,51.28,20
+7186550,Bearing pad ,74.16,14
+7188861,Cleat assembly complete,546.67,14
+7191172,Wire sheave DN50,596.75,20
+7193483,Hinge pin DN50,1333.98,13
+7195794,Hinge pin kit,478.34,17
+7198105,Hinge pin type B,877.53,22
+7200416,Wire sheave ,989.58,13
+7202727,Wheel assembly complete,193.25,15
+7205038,Bearing pad DN50,282.18,18
+7207349,Hinge pin kit,386.9,14
+7209660,Wire sheave ,488.41,17
+7211971,Bearing pad DN50,371.42,12
+7214282,Bearing pad DN50,212.46,17
+7216593,Bearing pad kit,157.54,13
+7218904,Wheel assembly type B,6.96,17
+7221215,Hinge pin MK2,226.98,15
+7223526,Hinge pin complete,102.67,18
+7225837,Wheel assembly complete,202.03,19
+7228148,Cleat assembly ,120.05,19
+7230459,Wheel assembly ,525.37,15
+7232770,Bearing pad ,397.16,16
+7235081,Wire sheave ,1637.38,28
+7237392,Cleat assembly type B,356.31,15
+7239703,Cleat assembly DN50,253.1,16
+7242014,Hinge pin ,90.37,21
+7244325,Wheel assembly ,399.35,21
+7246636,Wire sheave MK2,146.13,11
+7248947,Hinge pin DN50,1369.27,20
+7251258,Bearing pad DN50,74.35,16
+7253569,Hinge pin ,4919.93,16
+7255880,Wire sheave DN50,287.24,18
+7258191,Bearing pad complete,103.22,22
+7260502,Hinge pin MK2,574.4,16
+7262813,Hinge pin type B,477.84,9
+7265124,Bearing pad type B,1353.38,13
+7267435,Wire sheave type B,171.55,25
+7269746,Hinge pin type B,931.41,15
+7272057,Bearing pad DN50,542.27,11
+7274368,Bearing pad type B,147.56,16
+7276679,Wire sheave kit,2162.26,26
+7278990,Hinge pin MK2,235.82,16
+7281301,Cleat assembly MK2,163.05,21
+7283612,Wheel assembly DN50,318.7,16
+7285923,Wheel assembly MK2,734.08,20
+7288234,Wheel assembly type B,473.8,17
+7290545,Bearing pad type B,884.95,17
+7292856,Wheel assembly kit,53.32,18
+7295167,Wire sheave complete,145.56,10
+7297478,Cleat assembly complete,248.41,15
+7299789,Wheel assembly MK2,197.26,15
+7302100,Hinge pin DN50,457.22,17
+7304411,Wheel assembly ,1140.97,12
+7306722,Cleat assembly DN50,787.87,17
+7309033,Hinge pin MK2,3107.76,13
+7311344,Wire sheave type B,142.59,12
+7313655,Wheel assembly ,53.48,9
+7315966,Hinge pin type B,154.31,15
+7318277,Cleat assembly type B,230.7,20
+7320588,Bearing pad ,909.73,13
+7322899,Bearing pad type B,675.9,10
+7325210,Cleat assembly kit,19.84,11
+7327521,Cleat assembly type B,124.45,14
+7329832,Cleat assembly type B,539.22,17
+7332143,Bearing pad complete,356.47,21
+7334454,Wheel assembly type B,411.02,19
+7336765,Cleat assembly ,876.24,17
+7339076,Hinge pin DN50,61.15,22
+7341387,Bearing pad type B,174.34,16
+7343698,Cleat assembly ,248.61,9
+7346009,Cleat assembly kit,80.08,19
+7348320,Bearing pad complete,139.69,13
+7350631,Bearing pad kit,404.02,16
+7352942,Cleat assembly complete,29.2,18
+7355253,Bearing pad complete,120.73,14
+7357564,Bearing pad DN50,109.49,13
+7359875,Wheel assembly complete,1048.03,12
+7362186,Wire sheave MK2,73.21,15
+7364497,Wheel assembly ,857.46,14
+7366808,Wheel assembly MK2,165.24,14
+7369119,Bearing pad DN50,78.03,9
+7371430,Wheel assembly MK2,238.74,13
+7373741,Bearing pad MK2,179.52,18
+7376052,Wire sheave kit,137.14,15
+7378363,Wheel assembly complete,296.9,8
+7380674,Wheel assembly kit,498.34,16
+7382985,Hinge pin MK2,449.62,17
+7385296,Cleat assembly kit,414.92,16
+7387607,Hinge pin ,405.07,16
+7389918,Hinge pin MK2,390.57,16
+7392229,Cleat assembly MK2,32.91,24
+7394540,Hinge pin MK2,373.19,18
+7396851,Bearing pad kit,170.44,10
+7399162,Wire sheave MK2,90.94,15
+7401473,Wheel assembly MK2,117.65,22
+7403784,Cleat assembly ,361.68,12
+7406095,Cleat assembly MK2,1941.84,18
+7408406,Hinge pin kit,576.0,21
+7410717,Hinge pin DN50,268.6,18
+7413028,Wire sheave kit,302.52,14
+7415339,Hinge pin ,429.71,14
+7417650,Hinge pin ,228.45,17
+7419961,Bearing pad type B,973.04,6
+7422272,Bearing pad complete,98.06,11
+7424583,Wire sheave MK2,200.67,13
+7426894,Wheel assembly kit,143.12,14
+7429205,Cleat assembly kit,170.49,18
+7431516,Hinge pin type B,418.97,11
+7433827,Wire sheave ,26.64,18
+7436138,Hinge pin complete,73.99,15
+7438449,Cleat assembly MK2,419.86,18
+7440760,Cleat assembly MK2,1053.86,16
+7443071,Wheel assembly type B,263.94,15
+7445382,Cleat assembly MK2,8017.27,16
+7447693,Cleat assembly DN50,611.08,17
+7450004,Hinge pin MK2,260.3,13
+7452315,Bearing pad MK2,623.83,17
+7454626,Wire sheave ,495.73,15
+7456937,Bearing pad ,1256.73,12
+7459248,Wheel assembly ,116.76,15
+7461559,Hinge pin ,183.06,14
+7463870,Wire sheave type B,2519.94,12
+7466181,Wheel assembly DN50,70.75,20
+7468492,Wire sheave complete,744.84,22
+7470803,Roller ,158.73,9
+7473114,Roller complete,297.94,22
+7475425,Brake lining type B,194.1,15
+7477736,Roller DN50,889.18,14
+7480047,Filter element complete,504.96,26
+7482358,Bushing DN50,169.81,15
+7484669,Wire rope MK2,531.76,20
+7486980,Wire rope DN50,337.96,16
+7489291,Roller type B,552.04,19
+7491602,Wire rope complete,622.2,22
+7493913,Bushing kit,1085.65,13
+7496224,Roller DN50,33.95,14
+7498535,Wire rope ,427.55,14
+7500846,Wire rope MK2,194.13,18
+7503157,Brake lining kit,157.2,10
+7505468,Filter element kit,2364.69,21
+7507779,Filter element complete,452.67,21
+7510090,Filter element ,66.41,13
+7512401,Roller ,2773.96,12
+7514712,Roller DN50,411.71,14
+7517023,Brake lining complete,3152.33,16
+7519334,Roller ,459.95,11
+7521645,Brake lining MK2,238.9,11
+7523956,Brake lining complete,5154.87,17
+7526267,Bushing MK2,323.53,17
+7528578,Wire rope ,946.37,8
+7530889,Roller complete,445.49,15
+7533200,Roller complete,1169.1,17
+7535511,Roller complete,382.96,14
+7537822,Roller kit,438.17,19
+7540133,Brake lining ,314.74,18
+7542444,Roller complete,65.55,21
+7544755,Roller complete,4229.96,18
+7547066,Wire rope MK2,388.13,21
+7549377,Bushing MK2,174.74,16
+7551688,Roller complete,198.54,12
+7553999,Bushing type B,470.09,22
+7556310,Filter element ,163.78,16
+7558621,Wire rope DN50,387.67,22
+7560932,Wire rope type B,905.43,21
+7563243,Bushing complete,83.02,8
+7565554,Roller complete,509.75,16
+7567865,Roller ,734.23,13
+7570176,Roller DN50,28.07,23
+7572487,Roller MK2,660.98,15
+7574798,Wire rope complete,210.96,15
+7577109,Roller DN50,39.01,15
+7579420,Roller type B,499.13,18
+7581731,Roller DN50,409.31,15
+7584042,Roller MK2,90.1,20
+7586353,Bushing ,45.04,16
+7588664,Roller kit,2531.05,12
+7590975,Bushing DN50,90.86,11
+7593286,Bushing ,53.58,8
+7595597,Wire rope type B,50.62,12
+7597908,Roller complete,380.46,15
+7600219,Roller ,282.36,16
+7602530,Filter element ,265.84,16
+7604841,Brake lining type B,56.89,15
+7607152,Filter element complete,175.52,18
+7609463,Wire rope MK2,2141.02,12
+7611774,Bushing ,185.61,21
+7614085,Wire rope complete,904.36,13
+7616396,Roller type B,110.62,22
+7618707,Brake lining kit,655.0,19
+7621018,Filter element DN50,196.0,6
+7623329,Bushing complete,452.68,14
+7625640,Filter element type B,303.09,16
+7627951,Brake lining complete,195.63,13
+7630262,Brake lining kit,121.35,23
+7632573,Wire rope type B,43.02,15
+7634884,Filter element MK2,93.27,15
+7637195,Brake lining complete,234.01,11
+7639506,Filter element ,151.87,15
+7641817,Bushing complete,650.34,16
+7644128,Filter element MK2,94.21,7
+7646439,Filter element kit,1697.28,9
+7648750,Brake lining kit,182.95,15
+7651061,Roller ,131.67,10
+7653372,Brake lining DN50,299.03,22
+7655683,Roller DN50,147.42,16
+7657994,Wire rope MK2,1041.18,16
+7660305,Roller ,456.45,14
+7662616,Brake lining kit,112.82,10
+7664927,Roller MK2,103.78,12
+7667238,Wire rope ,338.98,20
+7669549,Wire rope complete,447.81,17
+7671860,Bushing complete,1600.89,13
+7674171,Roller complete,155.09,12
+7676482,Bushing type B,129.24,14
+7678793,Wire rope ,155.4,20
+7681104,Wire rope complete,1023.5,11
+7683415,Filter element DN50,845.16,18
+7685726,Brake lining MK2,119.98,13
+7688037,Wire rope complete,618.89,17
+7690348,Brake lining DN50,3134.4,16
+7692659,Filter element complete,97.36,11
+7694970,Wire rope ,588.57,16
+7697281,Bushing ,29.36,14
+7699592,Brake lining complete,618.68,22
+7701903,Brake lining ,329.0,15
+7704214,Wire rope type B,320.28,16
+7706525,Wire rope ,51.12,15
+7708836,Wire rope ,179.28,20
+7711147,Wire rope kit,161.51,19
+7713458,Bushing complete,169.88,13
+7715769,Bushing ,1038.51,12
+7718080,Filter element DN50,484.2,12
+7720391,Roller DN50,238.2,14
+7722702,Bushing kit,32.61,10
+7725013,Wire rope complete,357.88,10
+7727324,Wire rope complete,185.55,23
+7729635,Wire rope DN50,967.04,14
+7731946,Wire rope DN50,1160.1,10
+7734257,Bushing type B,196.15,15
+7736568,Wire rope MK2,116.41,14
+7738879,Filter element kit,631.0,10
+7741190,Bushing MK2,712.42,18
+7743501,Filter element ,4362.72,15
+7745812,Wire rope DN50,64.0,13
+7748123,Filter element kit,188.14,13
+7750434,Filter element complete,471.72,18
+7752745,Bushing DN50,1034.29,11
+7755056,Wire rope kit,204.09,15
+7757367,Bushing MK2,66.59,16
+7759678,Wire rope ,71.11,20
+7761989,Brake lining complete,273.34,20
+7764300,Filter element ,398.86,13
+7766611,Filter element ,17.02,9
+7768922,Bushing complete,193.92,16
+7771233,Filter element kit,1653.0,15
+7773544,Bushing kit,3002.87,16
+7775855,Bushing kit,138.45,28
+7778166,Bushing DN50,63.87,15
+7780477,Wire rope MK2,1039.07,16
+7782788,Wire rope type B,311.06,14
+7785099,Bushing complete,181.9,11
+7787410,Bushing type B,237.33,19
+7789721,Bushing complete,127.76,14
+7792032,Filter element complete,252.77,15
+7794343,Roller MK2,3469.26,23
+7796654,Roller ,222.3,11
+7798965,Wire rope DN50,274.06,9
+7801276,Filter element complete,439.28,9
+7803587,Brake lining kit,323.6,18
+7805898,Brake lining MK2,62.95,8
+7808209,Wire rope type B,231.64,16
+7810520,Wire rope MK2,1331.24,15
+7812831,Roller DN50,307.78,13
+7815142,Bushing ,358.92,17
+7817453,Roller kit,36.3,11
+7819764,Brake lining ,629.52,18
+7822075,Brake lining complete,34.76,24
+7824386,Wire rope ,165.81,15
+7826697,Wire rope complete,1561.04,18
+7829008,Roller complete,319.54,10
+7831319,Brake lining ,56.0,14
+7833630,Roller ,1550.64,8
+7835941,Roller MK2,49.45,11
+7838252,Brake lining complete,145.36,11
+7840563,Roller complete,1084.62,14
+7842874,Filter element type B,3530.22,10
+7845185,Filter element MK2,393.84,20
+7847496,Brake lining MK2,107.76,16
+7849807,Roller complete,179.7,12
+7852118,Wire rope type B,909.08,15
+7854429,Wire rope DN50,832.53,19
+7856740,Brake lining kit,964.71,21
+7859051,Brake lining ,54.23,16
+7861362,Wire rope kit,379.79,19
+7863673,Roller ,364.75,17
+7865984,Wire rope kit,1083.98,17
+7868295,Filter element type B,1013.23,13
+7870606,Roller MK2,39.92,17
+7872917,Roller ,358.9,18
+7875228,Bushing ,80.78,13
+7877539,Roller DN50,214.04,13
+7879850,Brake lining type B,439.69,11
+7882161,Brake lining type B,1025.86,17
+7884472,Brake lining complete,244.12,20
+7886783,Brake lining DN50,202.4,19
+7889094,Filter element MK2,468.97,15
+7891405,Wire rope DN50,326.92,13
+7893716,Filter element DN50,272.86,13
+7896027,Bushing MK2,259.48,12
+7898338,Filter element DN50,232.07,18
+7900649,Bushing kit,220.1,17
+7902960,Brake lining complete,767.22,12
+7905271,Wire rope type B,318.77,15
+7907582,Roller complete,247.06,12
+7909893,Bushing kit,122.93,12
+7912204,Filter element ,24.73,9
+7914515,Brake lining ,2861.09,17
+7916826,Wire rope kit,82.59,8
+7919137,Wire rope MK2,568.66,10
+7921448,Wire rope ,419.39,11
+7923759,Bushing ,134.42,17
+7926070,Roller type B,774.64,22
+7928381,Bushing ,257.12,10
+7930692,Brake lining complete,518.94,18
+7933003,Brake lining complete,155.61,13
+7935314,Brake lining kit,149.87,15
+7937625,Bushing MK2,190.64,19
+7939936,Filter element ,779.96,13
+7942247,Bushing kit,23.55,13
+7944558,Bushing complete,1289.28,18
+7946869,Wire rope ,329.73,18
+7949180,Bushing DN50,234.16,8
+7951491,Brake lining kit,21.86,18
+7953802,Filter element complete,57.61,14
+7956113,Wire rope complete,238.27,16
+7958424,Wire rope MK2,1378.76,9
+7960735,Filter element kit,641.19,12
+7963046,Roller kit,57.34,20
+7965357,Filter element DN50,179.3,8
+7967668,Brake lining kit,100.86,12
+7969979,Wire rope complete,57.75,9
+7972290,Brake lining MK2,1204.15,9
+7974601,Roller DN50,51.98,18
+7976912,Brake lining kit,3611.32,15
+7979223,Brake lining kit,232.18,15
+7981534,Filter element DN50,284.92,14
+7983845,Brake lining kit,236.14,12
+7986156,Wire rope ,260.16,8
+7988467,Brake lining MK2,315.81,15
+7990778,Filter element type B,93.4,12
+7993089,Bushing type B,911.02,21
+7995400,Roller ,381.04,12
+7997711,Bushing kit,234.38,9
+8000022,Wire rope DN50,1155.53,16
+8002333,Bushing MK2,632.12,13
+8004644,Roller type B,18.53,15
+8006955,Roller kit,262.9,16
+8009266,Filter element type B,106.13,11
+8011577,Brake lining kit,503.23,20
+8013888,Bushing kit,435.98,25
+8016199,Roller MK2,109.37,13
+8018510,Bushing ,146.45,21
+8020821,Bushing DN50,408.01,20
+8023132,Brake lining MK2,243.84,10
+8025443,Filter element ,124.82,20
+8027754,Roller kit,761.1,9
+8030065,Filter element complete,118.29,14
+8032376,Roller kit,219.62,18
+8034687,Roller type B,207.24,12
+8036998,Bushing type B,430.37,15
+8039309,Wire rope MK2,117.63,23
+8041620,Wire rope kit,291.16,13
+8043931,Roller MK2,252.72,12
+8046242,Brake lining ,308.33,18
+8048553,Bushing DN50,98.89,12
+8050864,Wire rope DN50,230.78,15
+8053175,Roller type B,312.58,19
+8055486,Roller kit,439.27,13
+8057797,Brake lining complete,299.7,16
+8060108,Filter element complete,121.31,17
+8062419,Filter element kit,854.12,12
+8064730,Wire rope kit,516.18,17
+8067041,Wire rope MK2,211.64,17
+8069352,Roller DN50,570.53,13
+8071663,Filter element complete,241.96,12
+8073974,Brake lining complete,1412.28,14
+8076285,Filter element kit,60.14,12
+8078596,Roller MK2,289.52,19
+8080907,Brake lining ,1177.35,9
+8083218,Bushing complete,919.09,15
+8085529,Roller DN50,164.71,18
+8087840,Brake lining DN50,98.42,17
+8090151,Roller kit,104.45,16
+8092462,Wire rope type B,79.95,18
+8094773,Filter element DN50,455.5,20
+8097084,Brake lining complete,138.01,24
+8099395,Wire rope complete,251.24,19
+8101706,Wire rope MK2,449.83,20
+8104017,Brake lining kit,70.88,17
+8106328,Brake lining DN50,826.05,9
+8108639,Filter element DN50,211.16,10
+8110950,Filter element kit,1394.98,7
+8113261,Wire rope ,337.71,17
+8115572,Bushing complete,545.13,15
+8117883,Wire rope DN50,201.84,11
+8120194,Brake lining MK2,1493.7,14
+8122505,Roller complete,91.05,13
+8124816,Filter element MK2,322.05,11
+8127127,Wire rope DN50,739.67,20
+8129438,Roller MK2,471.4,14
+8131749,Wire rope MK2,255.64,16
+8134060,Roller DN50,893.85,15
+8136371,Wire rope ,340.78,17
+8138682,Wire rope type B,821.38,21
+8140993,Filter element kit,1111.55,14
+8143304,Bushing kit,397.32,16
+8145615,Filter element type B,187.75,14
+8147926,Bushing type B,351.83,21
+8150237,Wire rope type B,183.74,16
+8152548,Filter element type B,64.94,10
+8154859,Wire rope type B,4785.86,18
+8157170,Brake lining DN50,850.59,19
+8159481,Roller type B,368.52,8
+8161792,Bushing complete,702.0,15
+8164103,Wire rope ,539.84,14
+8166414,Filter element complete,568.0,18
+8168725,Bushing MK2,500.49,23
+8171036,Bushing DN50,254.54,22
+8173347,Brake lining complete,449.46,13
+8175658,Bushing type B,1491.06,13
+8177969,Brake lining type B,566.11,25
+8180280,Wire rope ,250.3,9
+8182591,Wire rope ,104.08,11
+8184902,Wire rope complete,24.63,13
+8187213,Wire rope type B,69.53,11
+8189524,Bushing type B,1636.88,18
+8191835,Filter element DN50,515.9,17
+8194146,Wire rope complete,115.64,17
+8196457,Roller kit,130.39,13
+8198768,Wire rope MK2,891.94,17
+8201079,Bushing ,187.08,10
+8203390,Bushing MK2,119.47,22
+8205701,Filter element MK2,58.4,20
+8208012,Roller type B,820.92,21
+8210323,Wire rope DN50,272.56,13
+8212634,Bushing MK2,142.36,11
+8214945,Wire rope ,63.04,6
+8217256,Wire rope DN50,91.36,14
+8219567,Wire rope ,306.29,17
+8221878,Brake lining complete,1297.41,9
+8224189,Wire rope ,2902.69,21
+8226500,Wire rope complete,101.94,22
+8228811,Wire rope complete,76.66,16
+8231122,Roller complete,514.15,21
+8233433,Bushing DN50,194.48,6
+8235744,Roller kit,309.52,14
+8238055,Bushing DN50,201.71,14
+8240366,Bushing complete,58.95,15
+8242677,Bushing MK2,775.4,19
+8244988,Roller type B,318.54,15
+8247299,Brake lining kit,176.77,14
+8249610,Roller MK2,477.7,15
+8251921,Roller type B,218.43,11
+8254232,Filter element ,156.98,16
+8256543,Bushing MK2,47.18,20
+8258854,Brake lining type B,1938.42,18
+8261165,Brake lining ,659.0,9
+8263476,Filter element kit,876.65,15
+8265787,Filter element kit,49.58,18
+8268098,Roller MK2,182.63,6
+8270409,Bushing kit,781.18,15
+8272720,Roller ,226.99,14
+8275031,Roller complete,305.6,10
+8277342,Filter element DN50,1454.03,19
+8279653,Filter element complete,2365.61,16
+8281964,Filter element MK2,630.16,20
+8284275,Brake lining MK2,116.0,5
+8286586,Brake lining DN50,496.91,22
+8288897,Filter element type B,272.4,12
+8291208,Roller type B,494.32,14
+8293519,Brake lining type B,435.43,14
+8295830,Wire rope type B,1520.09,11
+8298141,Brake lining MK2,1620.12,17
+8300452,Roller complete,52.49,16
+8302763,Bushing DN50,85.5,13
+8305074,Wire rope complete,3248.27,12
+8307385,Wire rope MK2,377.18,14
+8309696,Roller DN50,763.8,11
+8312007,Wire rope MK2,538.56,7
+8314318,Brake lining complete,370.96,13
+8316629,Roller DN50,205.57,15
+8318940,Wire rope complete,234.7,17
+8321251,Roller type B,98.52,10
+8323562,Wire rope kit,178.62,11
+8325873,Brake lining ,3659.26,11
+8328184,Filter element ,1714.26,22
+8330495,Bushing DN50,1065.41,13
+8332806,Filter element ,116.75,12
+8335117,Bushing DN50,1260.81,14
+8337428,Filter element ,189.83,14
+8339739,Roller kit,113.52,12
+8342050,Brake lining MK2,228.3,19
+8344361,Brake lining DN50,690.7,14
+8346672,Bushing MK2,161.86,10
+8348983,Roller kit,844.43,19
+8351294,Roller kit,117.51,12
+8353605,Wire rope ,561.32,16
+8355916,Roller complete,319.06,16
+8358227,Roller type B,1753.38,12
+8360538,Brake lining complete,541.88,12
+8362849,Wire rope MK2,200.86,16
+8365160,Filter element DN50,85.05,18
+8367471,Wire rope complete,143.2,11
+8369782,Filter element kit,169.26,14
+8372093,Bushing ,2299.63,21
+8374404,Brake lining kit,304.05,13
+8376715,Wire rope kit,3117.59,15
+8379026,Wire rope type B,86.78,19
+8381337,Filter element MK2,511.94,17
+8383648,Filter element MK2,245.35,13
+8385959,Bushing MK2,626.99,16
+8388270,Wire rope kit,457.42,16
+8390581,Wire rope ,1268.14,19
+8392892,Bushing complete,316.26,15
+8395203,Roller complete,35.31,18
+8397514,Bushing type B,28.31,21
+8399825,Filter element kit,157.51,21
+8402136,Brake lining MK2,248.96,17
+8404447,Roller kit,265.98,12
+8406758,Wire rope type B,309.07,13
+8409069,Bushing MK2,946.03,14
+8411380,Brake lining complete,40.58,22
+8413691,Roller kit,436.23,11
+8416002,Bushing ,333.77,14
+8418313,Roller kit,501.4,9
+8420624,Roller type B,156.88,14
+8422935,Filter element type B,247.48,11
+8425246,Bushing complete,316.81,14
+8427557,Bushing type B,616.42,21
+8429868,Brake lining MK2,693.03,12
+8432179,Wire rope type B,732.46,15
+8434490,Roller DN50,385.86,17
+8436801,Filter element ,83.71,23
+8439112,Brake lining MK2,311.94,15
+8441423,Bushing complete,591.02,15
+8443734,Roller MK2,21.17,15
+8446045,Bushing kit,690.36,17
+8448356,Roller kit,850.57,15
+8450667,Filter element type B,129.09,15
+8452978,Filter element type B,455.61,14
+8455289,Bushing kit,57.21,16
+8457600,Brake lining DN50,128.16,13
+8459911,Brake lining DN50,532.31,17
+8462222,Roller DN50,395.13,6
+8464533,Brake lining DN50,281.04,26
+8466844,Roller complete,540.42,16
+8469155,Wire rope type B,40.46,18
+8471466,Filter element kit,64.09,14
+8473777,Filter element MK2,545.72,20
+8476088,Filter element MK2,129.64,16
+8478399,Wire rope kit,888.92,12
+8480710,Bushing type B,259.87,11
+8483021,Bushing kit,28.81,21
+8485332,Bushing kit,726.75,22
+8487643,Brake lining complete,313.96,17
+8489954,Roller complete,252.99,10
+8492265,Filter element kit,260.19,13
+8494576,Bushing DN50,158.53,25
+8496887,Roller type B,894.14,16
+8499198,Bushing MK2,665.43,13
+8501509,Brake lining ,83.35,15
+8503820,Brake lining complete,1719.95,15
+8506131,Filter element ,490.31,8
+8508442,Wire rope type B,37.75,12
+8510753,Bushing DN50,301.38,13
+8513064,Filter element kit,568.24,18
+8515375,Roller complete,146.22,11
+8517686,Roller complete,251.64,12
+8519997,Brake lining type B,1106.54,17
+8522308,Bushing kit,353.44,9
+8524619,Wire rope type B,102.48,19
+8526930,Brake lining MK2,350.2,16
+8529241,Roller complete,219.58,14
+8531552,Brake lining ,575.76,11
+8533863,Filter element MK2,238.62,14
+8536174,Roller ,232.44,13
+8538485,Brake lining complete,458.46,15
+8540796,Brake lining complete,50.33,18
+8543107,Wire rope ,159.05,24
+8545418,Filter element ,496.72,15
+8547729,Roller type B,68.75,16
+8550040,Wire rope ,306.24,23
+8552351,Bushing MK2,569.16,12
+8554662,Brake lining kit,771.89,12
+8556973,Bushing MK2,121.4,16
+8559284,Wire rope type B,122.4,14
+8561595,Filter element type B,263.91,17
+8563906,Wire rope MK2,99.73,21
+8566217,Wire rope kit,233.36,14
+8568528,Bushing ,260.65,14
+8570839,Roller DN50,583.7,20
+8573150,Wire rope ,1352.78,16
+8575461,Roller ,520.04,22
+8577772,Wire rope complete,1192.28,15
+8580083,Roller type B,230.02,16
+8582394,Wire rope ,1210.34,15
+8584705,Filter element MK2,31.94,15
+8587016,Wire rope MK2,411.15,8
+8589327,Filter element type B,611.73,12
+8591638,Brake lining type B,34.02,20
+8593949,Roller type B,119.26,9
+8596260,Filter element ,3447.11,19
+8598571,Filter element MK2,856.86,16
+8600882,Brake lining type B,74.69,11
+8603193,Filter element kit,378.62,12
+8605504,Brake lining MK2,139.66,18
+8607815,Bushing ,115.49,11
+8610126,Roller ,396.16,14
+8612437,Filter element ,273.51,15
+8614748,Wire rope kit,937.62,13
+8617059,Roller kit,448.0,24
+8619370,Bushing MK2,122.87,24
+8621681,Filter element ,348.92,18
+8623992,Wire rope type B,165.87,18
+8626303,Bushing kit,371.62,23
+8628614,Wire rope kit,70.98,20
+8630925,Filter element ,109.73,18
+8633236,Filter element kit,2848.92,4
+8635547,Wire rope MK2,350.38,16
+8637858,Filter element ,154.62,20
+8640169,Filter element kit,2232.84,8
+8642480,Brake lining kit,1686.47,14
+8644791,Roller DN50,507.17,9
+8647102,Roller type B,463.7,17
+8649413,Filter element DN50,442.12,18
+8651724,Brake lining MK2,687.43,18
+8654035,Brake lining ,366.68,21
+8656346,Roller complete,51.83,17
+8658657,Roller kit,1519.68,18
+8660968,Brake lining DN50,1315.82,19
+8663279,Wire rope complete,146.9,13
+8665590,Filter element type B,144.76,13
+8667901,Filter element DN50,282.31,14
+8670212,Bushing complete,221.01,16
+8672523,Bushing kit,129.95,24
+8674834,Brake lining complete,114.16,16
+8677145,Filter element type B,569.88,20
+8679456,Wire rope kit,318.73,11
+8681767,Filter element type B,223.94,17
+8684078,Bushing ,1327.3,23
+8686389,Wire rope kit,131.99,10
+8688700,Wire rope kit,835.87,19
+8691011,Roller type B,109.87,17
+8693322,Brake lining kit,525.57,12
+8695633,Roller complete,43.97,17
+8697944,Filter element ,163.5,12
+8700255,Brake lining type B,988.75,21
+8702566,Filter element type B,187.32,10
+8704877,Roller DN50,756.6,11
+8707188,Filter element ,129.38,18
+8709499,Bushing complete,654.38,16
+8711810,Brake lining MK2,364.2,12
+8714121,Bushing type B,388.12,22
+8716432,Bushing type B,388.1,18
+8718743,Filter element ,725.16,14
+8721054,Wire rope type B,339.84,18
+8723365,Filter element complete,257.46,14
+8725676,Brake lining type B,489.84,16
+8727987,Filter element ,145.68,18
+8730298,Filter element kit,203.28,15
+8732609,Wire rope type B,533.56,22
+8734920,Brake lining kit,59.53,16
+8737231,Filter element DN50,163.3,16
+8739542,Filter element DN50,939.88,10
+8741853,Roller DN50,64.72,17
+8744164,Wire rope ,616.73,15
+8746475,Filter element ,1377.76,16
+8748786,Roller type B,443.45,15
+8751097,Wire rope complete,953.38,20
+8753408,Filter element MK2,172.71,9
+8755719,Wire rope MK2,100.3,16
+8758030,Brake lining complete,133.4,16
+8760341,Roller ,313.86,16
+8762652,Filter element complete,414.66,20
+8764963,Brake lining ,1183.1,17
+8767274,Brake lining kit,244.73,11
+8769585,Roller complete,2022.91,18
+8771896,Wire rope type B,225.9,13
+8774207,Bushing DN50,226.9,20
+8776518,Filter element DN50,1047.13,17
+8778829,Wire rope DN50,150.92,17
+8781140,Filter element DN50,574.01,13
+8783451,Filter element ,169.96,12
+8785762,Bushing MK2,125.78,11
+8788073,Brake lining DN50,222.94,18
+8790384,Brake lining MK2,853.96,11
+8792695,Roller kit,242.68,12
+8795006,Filter element complete,112.82,14
+8797317,Bushing DN50,462.95,7
+8799628,Bushing kit,290.78,21
+8801939,Roller type B,764.71,14
+8804250,Bushing complete,668.92,14
+8806561,Roller kit,131.81,8
+8808872,Filter element ,70.17,13
+8811183,Filter element complete,51.74,14
+8813494,Wire rope kit,195.89,16
+8815805,Roller DN50,23.0,14
+8818116,Bushing kit,819.65,17
+8820427,Wire rope type B,166.48,18
+8822738,Brake lining ,147.0,15
+8825049,Roller MK2,306.02,14
+8827360,Roller ,880.75,14
+8829671,Filter element ,152.29,18
+8831982,Roller kit,86.13,23
+8834293,Brake lining ,326.44,14
+8836604,Brake lining complete,198.64,13
+8838915,Bushing MK2,21.36,13
+8841226,Roller DN50,126.14,18
+8843537,Wire rope kit,177.1,16
+8845848,Brake lining ,115.39,25
+8848159,Filter element kit,125.97,13
+8850470,Filter element kit,334.31,16
+8852781,Filter element DN50,325.23,16
+8855092,Roller complete,131.13,14
+8857403,Filter element MK2,1258.73,15
+8859714,Roller kit,406.56,13
+8862025,Bushing complete,382.29,15
+8864336,Roller DN50,50.3,12
+8866647,Bushing DN50,2446.02,12
+8868958,Wire rope DN50,39.98,13
+8871269,Bushing complete,100.66,15
+8873580,Filter element DN50,552.75,18
+8875891,Roller DN50,47.32,18
+8878202,Roller type B,298.22,8
+8880513,Brake lining MK2,89.14,24
+8882824,Filter element kit,38.86,17
+8885135,Bushing MK2,208.68,16
+8887446,Wire rope ,609.12,8
+8889757,Wire rope ,175.78,13
+8892068,Filter element kit,857.05,22
+8894379,Bushing MK2,537.59,13
+8896690,Filter element MK2,74.21,16
+8899001,Wire rope MK2,73.5,15
+8901312,Filter element DN50,112.85,16
+8903623,Filter element complete,154.36,16
+8905934,Filter element complete,508.25,11
+8908245,Bushing complete,119.57,10
+8910556,Wire rope complete,1820.02,13
+8912867,Wire rope type B,433.24,19
+8915178,Wire rope MK2,405.58,16
+8917489,Roller complete,156.33,17
+8919800,Wire rope DN50,80.19,13
+8922111,Wire rope DN50,332.24,16
+8924422,Filter element type B,251.64,15
+8926733,Brake lining complete,165.88,10
+8929044,Bushing MK2,210.7,10
+8931355,Bushing MK2,1019.12,22
+8933666,Brake lining complete,175.29,21
+8935977,Brake lining kit,367.5,16
+8938288,Filter element DN50,78.02,15
+8940599,Wire rope MK2,98.22,17
+8942910,Roller type B,286.62,16
+8945221,Roller MK2,314.38,12
+8947532,Filter element ,1450.76,13
+8949843,Bushing complete,83.99,11
+8952154,Roller MK2,521.36,21
+8954465,Brake lining type B,40.77,12
+8956776,Roller ,127.63,12
+8959087,Wire rope kit,2372.52,19
+8961398,Roller MK2,83.33,14
+8963709,Filter element DN50,603.38,22
+8966020,Roller MK2,1399.18,18
+8968331,Bushing kit,231.04,15
+8970642,Filter element type B,361.25,15
+8972953,Wire rope kit,432.0,16
+8975264,Bushing MK2,117.22,18
+8977575,Wire rope complete,823.29,16
+8979886,Bushing complete,134.35,18
+8982197,Brake lining type B,1609.32,25
+8984508,Wire rope MK2,316.03,13
+8986819,Brake lining complete,255.36,13
+8989130,Wire rope ,185.14,13
+8991441,Bushing MK2,85.86,16
+8993752,Bushing MK2,209.23,17
+8996063,Brake lining DN50,680.77,14
+8998374,Wire rope type B,908.91,19
+9000685,Wire rope MK2,159.84,16
+9002996,Wire rope MK2,1818.98,16
+9005307,Bushing kit,877.47,17
+9007618,Bushing MK2,913.35,23
+9009929,Filter element ,177.8,18
+9012240,Roller DN50,89.88,18
+9014551,Roller ,1032.72,12
+9016862,Brake lining kit,991.28,20
+9019173,Bushing type B,52.96,25
+9021484,Wire rope complete,94.24,11
+9023795,Roller ,263.85,12
+9026106,Wire rope ,1082.24,17
+9028417,Wire rope DN50,472.71,13
+9030728,Roller kit,261.26,18
+9033039,Roller kit,261.22,17
+9035350,Filter element ,293.72,8
+9037661,Wire rope ,193.94,12
+9039972,Bushing kit,3839.7,12
+9042283,Bushing ,125.44,12
+9044594,Brake lining complete,180.73,14
+9046905,Brake lining MK2,53.26,6
+9049216,Bushing complete,214.55,23
+9051527,Filter element ,29.37,10
+9053838,Filter element ,92.16,18
+9056149,Bushing complete,52.09,16
+9058460,Brake lining complete,381.48,15
+9060771,Roller complete,339.96,18
+9063082,Brake lining kit,320.69,13
+9065393,Filter element MK2,656.04,20
+9067704,Filter element complete,312.39,18
+9070015,Bushing kit,3932.4,12
+9072326,Wire rope complete,138.92,14
+9074637,Wire rope ,733.34,17
+9076948,Roller ,27.97,14
+9079259,Wire rope type B,250.01,17
+9081570,Roller MK2,299.77,21
+9083881,Roller type B,430.97,15
+9086192,Bushing MK2,187.23,18
+9088503,Unloader valve ,60.28,35
+9090814,Crankshaft bearing MK2,194.78,32
+9093125,Crankshaft bearing type B,226.91,31
+9095436,Unloader valve complete,1452.23,37
+9097747,Piston ring set type B,598.6,22
+9100058,Crankshaft bearing DN50,426.62,34
+9102369,Valve plate ,135.83,31
+9104680,Unloader valve complete,509.38,22
+9106991,Compressor overhaul kit MK2,562.84,26
+9109302,Crankshaft bearing ,409.71,32
+9111613,Compressor overhaul kit MK2,1005.98,26
+9113924,Unloader valve ,136.01,35
+9116235,Piston ring set MK2,1587.41,26
+9118546,Crankshaft bearing DN50,1667.15,33
+9120857,Crankshaft bearing type B,3572.34,38
+9123168,Piston ring set complete,945.14,32
+9125479,Unloader valve kit,1042.56,35
+9127790,Valve plate kit,312.82,32
+9130101,Crankshaft bearing MK2,1288.39,28
+9132412,Unloader valve complete,376.8,34
+9134723,Unloader valve kit,220.46,40
+9137034,Compressor overhaul kit kit,1061.4,45
+9139345,Unloader valve ,715.29,28
+9141656,Compressor overhaul kit MK2,1069.64,25
+9143967,Valve plate complete,3189.79,25
+9146278,Valve plate type B,92.56,35
+9148589,Valve plate complete,123.86,33
+9150900,Unloader valve type B,3785.67,29
+9153211,Piston ring set complete,801.11,40
+9155522,Compressor overhaul kit DN50,950.31,25
+9157833,Compressor overhaul kit DN50,44.3,34
+9160144,Valve plate MK2,152.75,31
+9162455,Valve plate kit,475.11,36
+9164766,Crankshaft bearing complete,160.64,39
+9167077,Piston ring set kit,1328.28,30
+9169388,Crankshaft bearing kit,393.23,26
+9171699,Compressor overhaul kit DN50,351.32,38
+9174010,Crankshaft bearing ,200.45,33
+9176321,Piston ring set kit,934.16,36
+9178632,Valve plate kit,285.28,22
+9180943,Crankshaft bearing type B,950.96,26
+9183254,Compressor overhaul kit kit,748.88,21
+9185565,Compressor overhaul kit kit,723.24,34
+9187876,Piston ring set DN50,424.85,33
+9190187,Compressor overhaul kit ,448.45,42
+9192498,Piston ring set complete,1751.8,41
+9194809,Piston ring set complete,1278.86,30
+9197120,Piston ring set MK2,543.83,26
+9199431,Valve plate complete,353.12,23
+9201742,Piston ring set DN50,220.17,29
+9204053,Crankshaft bearing type B,736.31,32
+9206364,Unloader valve ,395.28,36
+9208675,Piston ring set ,7529.64,23
+9210986,Piston ring set DN50,1359.96,32
+9213297,Valve plate DN50,1199.36,33
+9215608,Unloader valve kit,469.91,35
+9217919,Piston ring set MK2,1660.96,26
+9220230,Piston ring set type B,2939.1,37
+9222541,Piston ring set MK2,223.86,27
+9224852,Piston ring set type B,1295.14,25
+9227163,Compressor overhaul kit kit,373.8,39
+9229474,Valve plate kit,903.72,27
+9231785,Valve plate type B,136.06,25
+9234096,Compressor overhaul kit complete,2348.02,35
+9236407,Unloader valve kit,407.04,28
+9238718,Compressor overhaul kit type B,141.15,39
+9241029,Crankshaft bearing kit,436.23,27
+9243340,Crankshaft bearing MK2,1592.44,34
+9245651,Crankshaft bearing ,256.2,35
+9247962,Crankshaft bearing MK2,326.42,25
+9250273,Piston ring set kit,256.46,32
+9252584,Crankshaft bearing ,130.64,35
+9254895,Valve plate type B,390.0,30
+9257206,Piston ring set complete,330.83,31
+9259517,Crankshaft bearing MK2,694.52,36
+9261828,Crankshaft bearing DN50,133.39,24
+9264139,Valve plate type B,577.93,35
+9266450,Crankshaft bearing kit,536.61,33
+9268761,Unloader valve ,167.55,29
+9271072,Unloader valve DN50,173.34,29
+9273383,Compressor overhaul kit DN50,2603.17,26
+9275694,Compressor overhaul kit MK2,1240.98,29
+9278005,Piston ring set type B,1333.09,25
+9280316,Piston ring set type B,529.22,27
+9282627,Unloader valve MK2,1328.01,31
+9284938,Crankshaft bearing kit,6238.95,33
+9287249,Unloader valve DN50,931.18,33
+9289560,Crankshaft bearing ,2449.25,27
+9291871,Piston ring set complete,120.41,29
+9294182,Unloader valve MK2,2933.14,35
+9296493,Crankshaft bearing DN50,305.62,25
+9298804,Piston ring set kit,584.17,32
+9301115,Compressor overhaul kit kit,255.49,25
+9303426,Piston ring set DN50,308.48,32
+9305737,Valve plate kit,363.28,22
+9308048,Crankshaft bearing type B,4731.18,35
+9310359,Unloader valve complete,152.55,34
+9312670,Valve plate type B,714.85,36
+9314981,Valve plate complete,232.44,38
+9317292,Valve plate ,92.32,22
+9319603,Piston ring set kit,230.46,33
+9321914,Unloader valve DN50,76.28,30
+9324225,Valve plate kit,670.08,33
+9326536,Compressor overhaul kit type B,217.91,34
+9328847,Crankshaft bearing DN50,127.05,30
+9331158,Piston ring set complete,5608.47,23
+9333469,Valve plate ,1133.7,35
+9335780,Crankshaft bearing kit,580.4,36
+9338091,Piston ring set ,1050.07,32
+9340402,Valve plate type B,170.57,30
+9342713,Valve plate kit,907.52,45
+9345024,Compressor overhaul kit complete,344.75,26
+9347335,Compressor overhaul kit MK2,575.41,35
+9349646,Compressor overhaul kit complete,177.38,29
+9351957,Unloader valve MK2,675.97,30
+9354268,Unloader valve MK2,384.74,33
+9356579,Valve plate complete,277.23,28
+9358890,Compressor overhaul kit type B,203.74,28
+9361201,Compressor overhaul kit kit,460.61,23
+9363512,Unloader valve DN50,1031.54,27
+9365823,Crankshaft bearing kit,410.42,32
+9368134,Crankshaft bearing ,311.93,38
+9370445,Crankshaft bearing kit,544.07,34
+9372756,Unloader valve type B,142.59,31
+9375067,Compressor overhaul kit complete,983.74,26
+9377378,Unloader valve complete,185.53,27
+9379689,Compressor overhaul kit ,2411.46,33
+9382000,Compressor overhaul kit DN50,1724.3,38
+9384311,Valve plate type B,717.79,27
+9386622,Piston ring set MK2,2224.83,29
+9388933,Crankshaft bearing DN50,1602.21,42
+9391244,Compressor overhaul kit DN50,123.04,36
+9393555,Compressor overhaul kit kit,275.95,24
+9395866,Crankshaft bearing kit,105.55,31
+9398177,Valve plate complete,170.64,34
+9400488,Crankshaft bearing kit,1228.67,29
+9402799,Compressor overhaul kit type B,338.04,39
+9405110,Unloader valve kit,542.56,30
+9407421,Crankshaft bearing ,1508.38,23
+9409732,Valve plate MK2,206.75,27
+9412043,Valve plate DN50,618.35,30
+9414354,Piston ring set ,375.99,37
+9416665,Valve plate type B,104.53,29
+9418976,Crankshaft bearing DN50,2216.73,35
+9421287,Valve plate ,193.56,31
+9423598,Unloader valve complete,118.85,32
+9425909,Crankshaft bearing DN50,303.3,31
+9428220,Piston ring set MK2,44.9,24
+9430531,Unloader valve ,217.88,37
+9432842,Crankshaft bearing type B,804.24,24
+9435153,Compressor overhaul kit MK2,702.43,29
+9437464,Unloader valve kit,153.53,29
+9439775,Crankshaft bearing MK2,2271.23,31
+9442086,Unloader valve type B,410.43,28
+9444397,Valve plate ,621.02,30
+9446708,Piston ring set complete,1850.39,35
+9449019,Compressor overhaul kit kit,309.1,35
+9451330,Crankshaft bearing type B,127.96,27
+9453641,Crankshaft bearing ,1099.5,32
+9455952,Unloader valve MK2,1123.76,32
+9458263,Crankshaft bearing DN50,185.77,32
+9460574,Valve plate DN50,4454.81,27
+9462885,Crankshaft bearing type B,350.06,28
+9465196,Compressor overhaul kit ,703.52,38
+9467507,Valve plate complete,492.22,26
+9469818,Piston ring set ,71.79,42
+9472129,Compressor overhaul kit DN50,5629.65,26
+9474440,Compressor overhaul kit complete,220.56,38
+9476751,Crankshaft bearing MK2,99.31,33
+9479062,Valve plate ,122.14,30
+9481373,Unloader valve complete,79.76,26
+9483684,Crankshaft bearing MK2,18.83,37
+9485995,Crankshaft bearing kit,3891.2,32
+9488306,Crankshaft bearing type B,551.04,37
+9490617,Piston ring set DN50,1323.89,36
+9492928,Valve plate kit,904.51,27
+9495239,Unloader valve ,429.75,31
+9497550,Compressor overhaul kit DN50,245.27,30
+9499861,Valve plate MK2,93.37,29
+9502172,Piston ring set ,1402.67,23
+9504483,Crankshaft bearing ,655.54,23
+9506794,Piston ring set complete,3293.3,39
+9509105,Unloader valve type B,191.06,34
+9511416,Unloader valve DN50,553.78,32
+9513727,Unloader valve type B,535.24,31
+9516038,Crankshaft bearing ,4558.83,24
+9518349,Crankshaft bearing kit,472.33,27
+9520660,Crankshaft bearing type B,2800.84,19
+9522971,Unloader valve MK2,629.94,29
+9525282,Compressor overhaul kit MK2,677.81,31
+9527593,Valve plate kit,140.25,35
+9529904,Piston ring set MK2,3445.09,36
+9532215,Piston ring set DN50,218.94,30
+9534526,Unloader valve kit,1722.72,28
+9536837,Compressor overhaul kit complete,2299.14,35
+9539148,Unloader valve DN50,793.82,31
+9541459,Unloader valve MK2,23.68,41
+9543770,Piston ring set MK2,569.73,24
+9546081,Piston ring set ,150.59,39
+9548392,Unloader valve MK2,1717.42,30
+9550703,Unloader valve DN50,549.04,35
+9553014,Compressor overhaul kit ,992.46,26
+9555325,Crankshaft bearing ,742.34,22
+9557636,Crankshaft bearing complete,83.1,25
+9559947,Piston ring set DN50,269.3,35
+9562258,Compressor overhaul kit kit,502.91,38
+9564569,Piston ring set DN50,6902.93,31
+9566880,Piston ring set DN50,2725.96,41
+9569191,Crankshaft bearing type B,880.42,41
+9571502,Compressor overhaul kit complete,433.68,30
+9573813,Crankshaft bearing DN50,1535.88,30
+9576124,Piston ring set complete,7342.01,35
+9578435,Compressor overhaul kit complete,1103.26,26
+9580746,Piston ring set complete,295.79,39
+9583057,Crankshaft bearing DN50,93.76,20
+9585368,Compressor overhaul kit kit,78.9,32
+9587679,Crankshaft bearing complete,550.12,29
+9589990,Unloader valve type B,749.78,29
+9592301,Piston ring set complete,208.5,25
+9594612,Compressor overhaul kit complete,494.66,28
+9596923,Piston ring set complete,855.21,41
+9599234,Compressor overhaul kit ,2163.96,30
+9601545,Valve plate DN50,222.06,31
+9603856,Compressor overhaul kit type B,592.8,39
+9606167,Unloader valve complete,274.5,44
+9608478,Crankshaft bearing kit,202.86,42
+9610789,Unloader valve complete,662.73,34
+9613100,Unloader valve ,396.13,27
+9615411,Unloader valve type B,150.95,25
+9617722,Compressor overhaul kit complete,730.8,33
+9620033,Valve plate DN50,347.4,24
+9622344,Compressor overhaul kit complete,816.88,45
+9624655,Compressor overhaul kit complete,294.77,33
+9626966,Unloader valve MK2,302.12,32
+9629277,Compressor overhaul kit kit,228.04,30
+9631588,Crankshaft bearing type B,1080.36,29
+9633899,Valve plate kit,142.42,40
+9636210,Valve plate kit,811.01,38
+9638521,Piston ring set DN50,279.76,34
+9640832,Compressor overhaul kit ,151.27,30
+9643143,Compressor overhaul kit DN50,1017.89,33
+9645454,Compressor overhaul kit DN50,5986.53,29
+9647765,Unloader valve complete,567.24,40
+9650076,Crankshaft bearing complete,866.56,31
+9652387,Unloader valve MK2,284.02,25
+9654698,Unloader valve DN50,193.65,31
+9657009,Compressor overhaul kit ,1422.86,19
+9659320,Piston ring set DN50,362.3,25
+9661631,Compressor overhaul kit DN50,209.49,31
+9663942,Piston ring set complete,201.44,36
+9666253,Crankshaft bearing complete,361.3,29
+9668564,Unloader valve type B,3899.3,38
+9670875,Piston ring set MK2,653.42,33
+9673186,Unloader valve DN50,70.65,33
+9675497,Unloader valve type B,750.33,33
+9677808,Piston ring set complete,461.31,35
+9680119,Compressor overhaul kit DN50,825.38,43
+9682430,Crankshaft bearing complete,1911.63,37
+9684741,Piston ring set MK2,588.44,30
+9687052,Unloader valve type B,1092.69,35
+9689363,Compressor overhaul kit kit,248.34,34
+9691674,Unloader valve DN50,336.62,27
+9693985,Piston ring set type B,239.04,22
+9696296,Compressor overhaul kit DN50,692.37,18
+9698607,Valve plate ,317.27,40
+9700918,Crankshaft bearing type B,2484.59,27
+9703229,Valve plate MK2,79.18,33
+9705540,Crankshaft bearing complete,584.46,26
+9707851,Crankshaft bearing complete,573.54,24
+9710162,Compressor overhaul kit complete,86.36,28
+9712473,Valve plate complete,869.71,27
+9714784,Unloader valve DN50,909.24,28
+9717095,Valve plate MK2,538.95,34
+9719406,Compressor overhaul kit kit,681.64,22
+9721717,Compressor overhaul kit kit,248.83,38
+9724028,Compressor overhaul kit DN50,213.08,32
+9726339,Crankshaft bearing MK2,1293.51,25
+9728650,Crankshaft bearing DN50,509.19,39
+9730961,Crankshaft bearing complete,8896.43,48
+9733272,Crankshaft bearing type B,410.74,31
+9735583,Compressor overhaul kit ,452.62,32
+9737894,Valve plate type B,302.27,32
+9740205,Valve plate MK2,719.09,37
+9742516,Compressor overhaul kit kit,999.53,35
+9744827,Valve plate complete,906.06,32
+9747138,Unloader valve ,140.18,40
+9749449,Piston ring set MK2,97.67,27
+9751760,Valve plate MK2,1222.21,24
+9754071,Unloader valve MK2,2778.89,35
+9756382,Crankshaft bearing complete,759.03,37
+9758693,Unloader valve kit,165.14,28
+9761004,Crankshaft bearing complete,937.39,31
+9763315,Crankshaft bearing MK2,1657.67,25
+9765626,Compressor overhaul kit type B,599.67,33
+9767937,Unloader valve kit,203.92,26
+9770248,Piston ring set DN50,1181.7,27
+9772559,Unloader valve kit,1125.62,26
+9774870,Crankshaft bearing kit,111.91,32
+9777181,Unloader valve kit,381.66,27
+9779492,Valve plate ,118.74,27
+9781803,Unloader valve MK2,161.23,25
+9784114,Crankshaft bearing kit,527.57,36
+9786425,Unloader valve ,158.12,38
+9788736,Valve plate complete,1155.78,33
+9791047,Valve plate ,240.46,29
+9793358,Compressor overhaul kit DN50,265.71,37
+9795669,Valve plate ,405.85,33
+9797980,Compressor overhaul kit kit,161.56,33
+9800291,Piston ring set kit,1421.63,26
+9802602,Piston ring set MK2,255.15,36
+9804913,Compressor overhaul kit type B,94.73,26
+9807224,Compressor overhaul kit type B,933.9,30
+9809535,Unloader valve MK2,1174.28,37
+9811846,Compressor overhaul kit kit,149.32,30
+9814157,Compressor overhaul kit type B,347.23,31
+9816468,Valve plate DN50,911.03,19
+9818779,Piston ring set kit,296.65,40
+9821090,Compressor overhaul kit DN50,764.69,43
+9823401,Crankshaft bearing DN50,171.56,35
+9825712,Unloader valve complete,83.99,35
+9828023,Piston ring set kit,534.54,24
+9830334,Unloader valve MK2,1335.2,29
+9832645,Piston ring set kit,195.29,25
+9834956,Unloader valve type B,380.77,35
+9837267,Unloader valve complete,1490.21,36
+9839578,Crankshaft bearing DN50,185.66,22
+9841889,Piston ring set kit,21.31,25
+9844200,Unloader valve MK2,35.5,31
+9846511,Unloader valve complete,103.16,20
+9848822,Unloader valve kit,689.98,31
+9851133,Crankshaft bearing DN50,1113.76,33
+9853444,Unloader valve ,505.66,28
+9855755,Valve plate DN50,518.2,31
+9858066,Crankshaft bearing type B,340.96,30
+9860377,Valve plate MK2,916.65,29
+9862688,Unloader valve MK2,1171.99,28
+9864999,Valve plate complete,1149.49,38
+9867310,Valve plate type B,1447.16,30
+9869621,Compressor overhaul kit kit,672.35,31
+9871932,Piston ring set ,785.91,25
+9874243,Crankshaft bearing MK2,608.65,20
+9876554,Compressor overhaul kit MK2,704.62,30
+9878865,Compressor overhaul kit complete,959.19,25
+9881176,Compressor overhaul kit MK2,204.21,33
+9883487,Valve plate DN50,163.01,28
+9885798,Valve plate complete,133.28,28
+9888109,Crankshaft bearing MK2,962.37,33
+9890420,Valve plate complete,205.49,30
+9892731,Compressor overhaul kit ,921.8,31
+9895042,Compressor overhaul kit ,809.97,36
+9897353,Piston ring set type B,240.82,40
+9899664,Unloader valve complete,480.53,29
+9901975,Valve plate kit,401.26,24
+9904286,Piston ring set MK2,325.07,36
+9906597,Crankshaft bearing ,225.92,28
+9908908,Valve plate MK2,1034.13,36
+9911219,Piston ring set complete,2388.29,24
+9913530,Unloader valve kit,76.85,30
+9915841,Unloader valve complete,423.37,39
+9918152,Valve plate ,155.97,30
+9920463,Piston ring set DN50,3596.37,24
+9922774,Valve plate DN50,155.5,30
+9925085,Valve plate type B,279.33,25
+9927396,Unloader valve ,620.0,29
+9929707,Valve plate kit,2596.19,28
+9932018,Compressor overhaul kit MK2,218.38,32
+9934329,Unloader valve type B,1757.52,35
+9936640,Unloader valve type B,738.39,26
+9938951,Piston ring set MK2,605.3,36
+9941262,Piston ring set kit,266.63,35
+9943573,Crankshaft bearing DN50,1564.05,29
+9945884,Unloader valve DN50,1042.9,30
+9948195,Compressor overhaul kit kit,1047.57,30
+9950506,Piston ring set type B,1244.78,28
+9952817,Valve plate kit,812.64,40
+9955128,Unloader valve complete,149.82,24
+9957439,Compressor overhaul kit DN50,1008.32,26
+9959750,Crankshaft bearing ,1598.9,26
+9962061,Unloader valve ,230.43,31
+9964372,Unloader valve kit,1139.54,28
+9966683,Compressor overhaul kit type B,72.96,28
+9968994,Unloader valve DN50,234.04,27
+9971305,Valve plate complete,219.35,23
+9973616,Piston ring set type B,277.69,37
+9975927,Crankshaft bearing kit,627.88,29
+9978238,Piston ring set DN50,113.43,39
+9980549,Unloader valve complete,173.53,40
+9982860,Crankshaft bearing complete,14194.47,33
+9985171,Crankshaft bearing type B,1187.38,33
+9987482,Valve plate kit,1029.56,31
+9989793,Compressor overhaul kit DN50,470.03,33
+9992104,Unloader valve DN50,241.41,27
+9994415,Crankshaft bearing DN50,339.16,24
+9996726,Piston ring set DN50,204.72,34
+9999037,Crankshaft bearing ,1183.97,35

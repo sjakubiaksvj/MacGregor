@@ -10,10 +10,10 @@
       "population": "60,683 part lines on decided quotes; line outcome = line has a sales order.",
       "cannot_say": [
         "We never see the competitor's price, so this shows our price relative to ourselves, not to the market.",
-        "A high premium can also signal an urgent or one-off buyer; the data shows association, not that a price cut alone would win the order.",
+        "A salesperson may price high where they already expect to lose (an urgent or one-off buyer), so part of this gap may run the other way: it does not prove a price cut alone would win the order.",
         "Unclassified accounts are quoted higher relative prices than classified ones, so some of the price effect overlaps with account type (the regression separates them)."
       ],
-      "action": "Before sending, flag any line priced more than 10% above that part's usual price and ask for a reason.",
+      "action": "Before a quote goes out, flag any line priced 10% or more above that part's usual price and ask for a reason.",
       "raw": {
         "title": "Raw EUR unit price (the pivot sales would build)",
         "a": {
@@ -34,7 +34,7 @@
         "p_value": 1.14e-09
       },
       "controlled": {
-        "title": "Price vs median of the exact same part, plus quote-level logit",
+        "title": "Price compared with what we usually charge for the same part",
         "a": {
           "label": "Priced highest vs same part",
           "n": 12137,
@@ -93,7 +93,10 @@
         "rel_price_q1_upper": 0.9114,
         "rel_price_q5_lower": 1.0953,
         "unclassified_mean_rel_price": 1.0383,
-        "classified_mean_rel_price": 0.9889
+        "classified_mean_rel_price": 0.9889,
+        "like_for_like_quote_at_usual_price": 0.4034,
+        "like_for_like_quote_10pct_above": 0.3368,
+        "premium_threshold_pct": 10
       }
     },
     {
@@ -106,9 +109,9 @@
       "cannot_say": [
         "Only 23.4% of lines carry a list price, and those parts may not be typical.",
         "Competitor discounts are not in the data, so 'our discount is too low compared with theirs' cannot be tested directly.",
-        "Discount to list and premium to the same-part median are two views of the same price decision; they cannot be separated cleanly."
+        "Discount to list and premium to the same-part median move together almost perfectly, so the data cannot say which one customers react to."
       ],
-      "action": "Use the same-part price check from H1 as the discount guide; treat list price as a reference only where it exists.",
+      "action": "Where a part has a list price, check the discount to list; where it has none, use the part's usual price. It is the same check as H1.",
       "raw": {
         "title": "Discount vs global list price",
         "a": {
@@ -198,13 +201,14 @@
       "verdict": "Confirmed",
       "raw_verdict": "Looks true",
       "claim": "Quotes that take longer from customer request to quote creation are won less often.",
-      "population": "5,662 decided quotes with a customer request date; 609 decided quotes from the 2025-09-12 SAP migration batch excluded.",
+      "population": "5,662 of 13,262 decided quotes have a logged request date and can be timed; the 2025-09-12 SAP migration batch (663 quotes, 609 of them decided) is left out.",
       "cannot_say": [
-        "The customer request date is logged on only 45.2% of lines; quotes without it may behave differently.",
+        "Only 5,662 of 13,262 decided quotes (42.7%) have a logged request date; quotes without it may behave differently.",
+        "Hard requests (unusual parts, sourcing needed) take longer and may be harder to win anyway; the data cannot separate that from slowness itself.",
         "We do not know when the competitor answered, so 'whoever answers first wins' cannot be checked directly.",
-        "The 2025-09-12 migration batch shows turnarounds up to 835 days that are an artefact; it is excluded."
+        "The 2025-09-12 migration batch (663 quotes, 609 of them decided) has fake dates, with turnarounds up to 835 days; it is left out."
       ],
-      "action": "Set a 3-day quote target for every request and review anything older than 6 days daily.",
+      "action": "Target: every quote out within 3 days of the request. Each morning, list open requests older than 3 days; anything older than 6 days goes to the office manager.",
       "raw": {
         "title": "Request-to-quote turnaround",
         "a": {
@@ -225,22 +229,23 @@
         "p_value": 2.43e-07
       },
       "controlled": {
-        "title": "Model-adjusted win rate: typical slow vs typical fast answer, all else as observed",
+        "title": "Like-for-like estimate: typical slow vs typical fast answer",
         "a": {
-          "label": "Model: every quote answered in 12 days",
-          "n": 5662,
+          "label": "Like for like: every quote answered in 12 days",
+          "n": 162,
           "win_rate": 0.2601,
           "adjusted": true
         },
         "b": {
-          "label": "Model: every quote answered in 2 days",
-          "n": 5662,
+          "label": "Like for like: every quote answered in 2 days",
+          "n": 3668,
           "win_rate": 0.4255,
           "adjusted": true
         },
         "gap_pp": -16.54,
         "p_value": 6.59e-12,
         "adjusted": true,
+        "model_n": 5662,
         "method": "Quote-level logistic regression on turnaround days with relative price, line count, value, product line, account tier and sales office. Adjusted rates = average predicted win probability if every quote had the given turnaround (median of the 0–3 and 11–30 day buckets)."
       },
       "stats": {
@@ -270,12 +275,19 @@
         "max_turnaround_excl_migration": 30,
         "max_turnaround_incl_migration": 835,
         "fast_bucket_median_days": 2.0,
-        "slow_bucket_median_days": 12.0
+        "slow_bucket_median_days": 12.0,
+        "points_per_extra_day": 1.65,
+        "timed_quotes": 5662,
+        "timed_share_of_decided": 0.4269,
+        "migration_quotes": 663,
+        "migration_decided_quotes": 609,
+        "target_days": 3,
+        "escalate_after_days": 6
       }
     },
     {
       "id": "H4",
-      "business_title": "Competitor-Leaning Accounts",
+      "business_title": "Accounts That Rarely Order From Us",
       "verdict": "Confirmed",
       "raw_verdict": "Looks true",
       "claim": "Some customers win far less often than their price, product mix and account tier would predict.",
@@ -283,32 +295,33 @@
       "cannot_say": [
         "We see that these customers rarely order from us, not who they buy from instead or why.",
         "A low rate can mean the customer uses our quote as a price benchmark (see H16 'budget quote'), not that they prefer a competitor.",
-        "Accounts with fewer than 20 decided quotes are left out; their rates are too noisy to judge."
+        "Accounts with fewer than 20 decided quotes are left out; their rates are too noisy to judge.",
+        "With 214 accounts checked, about 1 would land on this list by chance; use it to start a conversation, not to judge the customer."
       ],
-      "action": "Review the accounts on the below-expectation list with their key account manager before quoting them again.",
+      "action": "This month, go through the 7 customer groups with their key account managers, starting with Halvard Maritime Group: are we a price check for them, and should we keep quoting at full effort?",
       "raw": {
         "title": "Spread of account win rates",
         "a": {
-          "label": "Lowest account (100438)",
+          "label": "Lowest account (Zephyrine Maritime Co., Ltd.)",
           "n": 31,
           "win_rate": 0.0323
         },
         "b": {
-          "label": "Highest account (101533)",
+          "label": "Highest account (Dunmore Offshore Management Pte. Ltd.)",
           "n": 31,
           "win_rate": 0.6774
         },
         "gap_pp": -64.52
       },
       "controlled": {
-        "title": "10 accounts winning significantly less than the model predicts",
+        "title": "10 accounts in 7 customer groups win far less than their prices and mix predict",
         "a": {
-          "label": "Actual win rate, 10 below-expectation accounts",
+          "label": "What they actually won (10 accounts)",
           "n": 434,
           "win_rate": 0.1659
         },
         "b": {
-          "label": "Model-expected rate for the same quotes",
+          "label": "What similar quotes usually win",
           "n": 434,
           "win_rate": 0.3694,
           "adjusted": true
@@ -331,18 +344,21 @@
         "overdispersion_dof": 214,
         "overdispersion_p": 0.0,
         "worst_account_z": -3.53,
-        "worst_account_expected_rate": 0.3234
+        "worst_account_expected_rate": 0.3234,
+        "flag_threshold_z": 2.58,
+        "accounts_expected_on_list_by_chance": 1.06,
+        "customer_groups_on_list": 7
       }
     },
     {
       "id": "H5",
       "business_title": "Aftermarket Copyability of Spare Parts",
-      "verdict": "Myth / Confounded",
+      "verdict": "Real gap, wrong cause",
       "raw_verdict": "Looks true",
       "claim": "Some part categories, especially easy-to-copy wear parts, are won much less often.",
       "population": "60,683 decided part lines in 29 part families.",
       "cannot_say": [
-        "Copyability is a judgement made by the AI taxonomy (rationale per family in mappings/part_taxonomy.json), not a measured market fact.",
+        "Copyability is a judgement made by the AI part taxonomy (with a written reason for every family), not a measured market fact.",
         "We cannot see which competitor won or whether it sold a copied part.",
         "The compressor families are only sold in the Compressor product line, so 'compressor parts' and 'compressor business' cannot be separated."
       ],
@@ -443,9 +459,10 @@
       "population": "13,262 decided quotes.",
       "cannot_say": [
         "Line count is a proxy for complexity; we do not know how many lines the customer compared item by item.",
-        "Won quotes are often only partly ordered (see Data Trust: partial wins), so 'won' does not mean every line converted."
+        "Won quotes are often only partly ordered (see Data Trust: partial wins), so 'won' does not mean every line converted.",
+        "The data never tested a remedy: whether a named owner or a follow-up call helps is a trial to run, not a finding."
       ],
-      "action": "Treat quotes with more than 10 lines as high-risk: give them a named owner and a follow-up call.",
+      "action": "Quotes with 11+ part lines get a named owner and a follow-up call within a week. Run it as a one-office trial for a quarter and compare.",
       "raw": {
         "title": "Number of part lines on the quote",
         "a": {
@@ -466,22 +483,23 @@
         "p_value": 6.53e-12
       },
       "controlled": {
-        "title": "Model-adjusted: line count changed, value, price, product line and account kept as observed",
+        "title": "Like-for-like estimate: same value, price, product line and account, different line count",
         "a": {
-          "label": "Model: every quote with 13 part lines",
-          "n": 13262,
+          "label": "Like for like: every quote with 13 part lines",
+          "n": 1130,
           "win_rate": 0.3455,
           "adjusted": true
         },
         "b": {
-          "label": "Model: every quote with 1 part line",
-          "n": 13262,
+          "label": "Like for like: every quote with 1 part line",
+          "n": 2967,
           "win_rate": 0.4516,
           "adjusted": true
         },
         "gap_pp": -10.62,
         "p_value": 2.46e-08,
         "adjusted": true,
+        "model_n": 13262,
         "method": "Quote-level logistic regression with log2(part lines), log2(total value), same-part price premium, product line, account tier and sales office. Adjusted rates = average predicted win probability with every quote set to 1 line vs the median of the 11+ group."
       },
       "stats": {
@@ -514,21 +532,24 @@
           "or_ci_high": 0.9215,
           "p_value": 2.46e-08
         },
-        "many_lines_median": 13.0
+        "many_lines_median": 13.0,
+        "points_per_doubling_of_lines": 2.95,
+        "complex_from_lines": 11
       }
     },
     {
       "id": "H7",
       "business_title": "Shipboard Portfolio Coverage",
-      "verdict": "Myth / Confounded",
+      "verdict": "Cannot test",
       "raw_verdict": "Looks true",
       "claim": "Ships where we cover more of the installed equipment are won more often (customers want one supplier).",
       "population": "13,262 decided quotes on 1,376 ships.",
       "cannot_say": [
+        "The belief is about what we offer the customer. The data only shows which MacGregor equipment is installed on the ship, not what we offered or what the customer asked for.",
         "installed_equipment lists only MacGregor equipment; we cannot see the rest of the ship or what other suppliers already serve it.",
-        "Every ship has 2 or 3 types, so there is no 'one supplier for everything' group to compare against."
+        "Every ship has 2 or 3 types, so there is no 'one supplier for everything' group to compare against, and bundling was never tested."
       ],
-      "action": "Do not bundle extra equipment into quotes to 'cover the ship'; the data gives no reason to expect it to help.",
+      "action": "No change to how you quote. When customers ask for items we don't supply, note it on the quote so the next audit can test this.",
       "raw": {
         "title": "Ships with more MacGregor equipment types",
         "a": {
@@ -595,7 +616,7 @@
     {
       "id": "H8",
       "business_title": "Total Quote Value (EUR Size Illusion)",
-      "verdict": "Myth / Confounded",
+      "verdict": "Real gap, wrong cause",
       "raw_verdict": "Looks true",
       "claim": "Larger quotes (by EUR value) have a lower win probability.",
       "population": "13,262 decided quotes.",
@@ -624,22 +645,23 @@
         "p_value": 1.03e-12
       },
       "controlled": {
-        "title": "Model-adjusted: value changed, line count, price, product line and account kept as observed",
+        "title": "Like-for-like estimate: same line count, price, product line and account, different value",
         "a": {
-          "label": "Model: every quote worth €23,289",
-          "n": 13262,
+          "label": "Like for like: every quote worth €23,289",
+          "n": 2653,
           "win_rate": 0.4061,
           "adjusted": true
         },
         "b": {
-          "label": "Model: every quote worth €572",
-          "n": 13262,
+          "label": "Like for like: every quote worth €572",
+          "n": 2653,
           "win_rate": 0.3981,
           "adjusted": true
         },
         "gap_pp": 0.81,
         "p_value": 0.622,
         "adjusted": true,
+        "model_n": 13262,
         "p_value_model": 0.622,
         "method": "Bigger quotes usually have more lines. The logit includes log2(value) and log2(lines) together. Adjusted rates = average predicted win probability with every quote set to the median value of the smallest vs the largest fifth."
       },
@@ -706,16 +728,16 @@
       "business_title": "Account Tier & Repeat Relationship",
       "verdict": "Confirmed",
       "raw_verdict": "Looks true",
-      "claim": "Customers with a stronger relationship (higher account tier, more past wins) are won more often.",
-      "population": "13,262 decided quotes; prior wins = won quotes of the same SAP customer created on an earlier day.",
+      "claim": "Customers with a stronger relationship (more past wins, higher account tier) are won more often.",
+      "population": "13,262 decided quotes; earlier wins = won quotes of the same SAP customer created on an earlier day.",
       "cannot_say": [
         "The account classification is today's; we do not know each customer's tier on the day of each quote.",
-        "Prior wins only count quotes in this extract (from 2023); older history is invisible.",
-        "Tier is partly a result of winning: customers become Priority accounts because they buy from us."
+        "Earlier wins only count quotes in this extract (from 2023); older history is invisible.",
+        "Part of this runs the other way: customers become Priority accounts and pile up wins because they buy from us."
       ],
-      "action": "Protect Priority accounts, and price unclassified customers at the same-part benchmark instead of a premium.",
+      "action": "Quote unclassified customers at the part's usual price, not above it: today they are quoted 3.8% above it on average, Priority accounts 0.9% below.",
       "raw": {
-        "title": "Key-account tier",
+        "title": "Key-account tier (today's classification)",
         "a": {
           "label": "Unclassified accounts",
           "n": 4507,
@@ -734,23 +756,25 @@
         "p_value": 5.34e-35
       },
       "controlled": {
-        "title": "Model-adjusted: tier changed, price, size, product line and office kept as observed",
+        "title": "Like-for-like estimate: same price, size, product line, tier and office, different number of earlier wins",
         "a": {
-          "label": "Model: every quote to an unclassified account",
-          "n": 13262,
-          "win_rate": 0.3552,
+          "label": "Like for like: every quote to a first-time buyer",
+          "n": 699,
+          "win_rate": 0.3373,
           "adjusted": true
         },
         "b": {
-          "label": "Model: every quote to an A · Priority account",
-          "n": 13262,
-          "win_rate": 0.5162,
+          "label": "Like for like: every quote to a customer with 31 earlier wins",
+          "n": 7030,
+          "win_rate": 0.4245,
           "adjusted": true
         },
-        "gap_pp": -16.11,
-        "p_value": 0.0,
+        "gap_pp": -8.72,
+        "p_value": 3.07e-14,
         "adjusted": true,
-        "method": "Tier coefficients from the quote-level logit (reference tier C; LR test for tier as a whole) and a second model adding log(1 + prior wins). Adjusted rates = average predicted win probability with every quote assigned to the tier."
+        "model_n": 13262,
+        "p_value_model": 3.07e-14,
+        "method": "Quote-level logit with log(1 + earlier wins) added to price, size, product line, account tier and office. Rates = average predicted win probability with every quote set to 0 earlier wins vs the median of the 11+ group."
       },
       "stats": {
         "raw_test": {
@@ -800,15 +824,33 @@
           "dof": 4,
           "p_value": 0.0
         },
+        "tier_like_for_like": {
+          "a": {
+            "label": "Like for like: every quote to an unclassified account",
+            "n": 4507,
+            "win_rate": 0.3552,
+            "adjusted": true
+          },
+          "b": {
+            "label": "Like for like: every quote to an A · Priority account",
+            "n": 1144,
+            "win_rate": 0.5162,
+            "adjusted": true
+          },
+          "gap_pp": -16.11,
+          "p_value": 0.0,
+          "adjusted": true,
+          "model_n": 13262
+        },
         "prior_wins_compare": {
           "a": {
-            "label": "0 prior wins",
+            "label": "First-time buyers (0 earlier wins)",
             "n": 699,
             "wins": 241,
             "win_rate": 0.3448
           },
           "b": {
-            "label": "11+ prior wins",
+            "label": "11+ earlier wins",
             "n": 7030,
             "wins": 3078,
             "win_rate": 0.4378
@@ -826,6 +868,7 @@
           "or_ci_high": 1.152,
           "p_value": 3.07e-14
         },
+        "median_prior_wins_in_11_plus_group": 31.0,
         "mean_rel_price_by_tier": {
           "A": 0.9906,
           "B": 0.9882,
@@ -833,6 +876,8 @@
           "D": 0.9877,
           "Unclassified": 1.0383
         },
+        "unclassified_pct_above_usual_price": 3.83,
+        "priority_pct_below_usual_price": 0.94,
         "prior_wins_test": {
           "test": "chi-square",
           "chi2": 85.65,
@@ -851,20 +896,20 @@
       "population": "13,262 decided quotes across 16 sales groups.",
       "cannot_say": [
         "The export has no salesperson ID, so individual performance cannot be measured at all.",
-        "sales_group changes between lines on 71% of quotes, so it does not identify one owner per quote.",
-        "key_account_manager belongs to the customer group, not to the person who prepared the quote."
+        "The sales team changes between lines on 71% of quotes, so it does not identify one owner per quote.",
+        "Key account managers differ because each one owns different customers, not because of how they quote."
       ],
-      "action": "Add the quote owner (salesperson ID) to the SAP/Salesforce export before judging individual performance.",
+      "action": "Do not use team or KAM win rates from this report in performance reviews. Ask Sales Ops to add the quote owner to the export.",
       "raw": {
-        "title": "Sales group (team) win rates",
+        "title": "Sales team win rates (lowest vs highest)",
         "a": {
-          "label": "Lowest team (M07-A)",
+          "label": "Lowest-scoring team",
           "n": 215,
           "wins": 64,
           "win_rate": 0.2977
         },
         "b": {
-          "label": "Highest team (M06-B)",
+          "label": "Highest-scoring team",
           "n": 563,
           "wins": 246,
           "win_rate": 0.4369
@@ -875,23 +920,24 @@
         "p_value": 0.000388
       },
       "controlled": {
-        "title": "Model-adjusted: same two teams once price, size, product line, account and office are accounted for",
+        "title": "Like-for-like estimate: same two teams, same price, size, product line, account and office",
         "a": {
-          "label": "Model: every quote handled by M07-A",
-          "n": 13262,
+          "label": "Like for like: lowest-scoring team",
+          "n": 215,
           "win_rate": 0.3551,
           "adjusted": true
         },
         "b": {
-          "label": "Model: every quote handled by M06-B",
-          "n": 13262,
+          "label": "Like for like: highest-scoring team",
+          "n": 563,
           "win_rate": 0.4318,
           "adjusted": true
         },
         "gap_pp": -7.67,
         "p_value": 0.282,
         "adjusted": true,
-        "method": "Likelihood-ratio test: quote-level logit with office (plant) vs with sales group in its place (each group belongs to one office, so this tests the extra team-within-office variation). Adjusted rates = average predicted win probability with every quote assigned to the team."
+        "model_n": 13262,
+        "method": "Likelihood-ratio test: quote-level logit with office (plant) vs with sales group in its place (each group belongs to one office, so this tests the extra team-within-office variation). Rates = average predicted win probability with every quote assigned to the team."
       },
       "stats": {
         "sales_groups": 16,
@@ -932,7 +978,7 @@
         "The data shows that Compressors lose more, not why: competitor strength, part quality or customer base are not recorded.",
         "Compressor parts are only sold in this product line, so 'compressor parts' and 'compressor business' are the same group."
       ],
-      "action": "Run a separate compressor review (competitor prices, lead times, customer list) instead of applying generic price cuts.",
+      "action": "Do not cut compressor prices across the board. Send last quarter's lost compressor quotes to the Compressor product line manager, and ask office M08, where the gap is smallest, what it does differently.",
       "raw": {
         "title": "Compressors vs every other product line (quote level)",
         "a": {
@@ -953,25 +999,26 @@
         "p_value": 3.48e-27
       },
       "controlled": {
-        "title": "Model-adjusted: product line changed, price, size, account and office kept as observed",
+        "title": "Like-for-like estimate: same price, size, account and office, different product line",
         "a": {
-          "label": "Model: every quote as a Compressor quote",
-          "n": 13262,
+          "label": "Like for like: every quote as a Compressor quote",
+          "n": 2982,
           "win_rate": 0.3184,
           "adjusted": true
         },
         "b": {
-          "label": "Model: every quote as a standard Spare Parts quote",
-          "n": 13262,
+          "label": "Like for like: every quote as a standard Spare Parts quote",
+          "n": 5080,
           "win_rate": 0.425,
           "adjusted": true
         },
         "gap_pp": -10.66,
         "p_value": 1.24e-20,
         "adjusted": true,
+        "model_n": 13262,
         "odds_ratio_model": 0.6196,
         "p_value_model": 1.24e-20,
-        "method": "Compressor coefficient in the quote-level logit (reference: GSD Spare Parts). Adjusted rates = average predicted win probability with every quote assigned to the product line. Compressor parts are not priced higher than other parts, so price does not explain the gap."
+        "method": "Compressor coefficient in the quote-level logit (reference: GSD Spare Parts). Rates = average predicted win probability with every quote assigned to the product line. Compressor parts are not priced higher than other parts, so price does not explain the gap."
       },
       "stats": {
         "raw_test": {
@@ -1009,6 +1056,19 @@
         },
         "mean_rel_price_compressors": 1.0041,
         "mean_rel_price_other": 1.0056,
+        "compressor_pct_vs_usual_price": 0.41,
+        "other_pct_vs_usual_price": 0.56,
+        "offices": 8,
+        "offices_where_compressors_win_less": 8,
+        "narrowest_office": {
+          "segment": "M08",
+          "a_n": 345,
+          "a_win_rate": 0.3768,
+          "b_n": 1106,
+          "b_win_rate": 0.3951,
+          "gap_pp": -1.83,
+          "small_sample": false
+        },
         "lost_line_rejections_compressors": {
           "Y1 Price too high": 0.3987,
           "Y2 Delivery time too long": 0.2718,
@@ -1021,6 +1081,7 @@
           "Y9 Validity expired": 0.2062,
           "Y8 Lost to competitor": 0.1332
         },
+        "compressor_quotes": 2982,
         "compressor_share_of_decided_quotes": 0.2249
       }
     },
@@ -1030,99 +1091,109 @@
       "verdict": "Confirmed",
       "raw_verdict": "Looks true",
       "claim": "Losses come from combinations of factors that make each other worse.",
-      "population": "5,662 decided quotes with a usable turnaround.",
+      "population": "5,662 of 13,262 decided quotes (42.7%): those with a logged request date, excluding the 2025-09-12 migration batch.",
       "cannot_say": [
-        "Only quotes with a logged request date can be scored on speed, which is less than half of them.",
-        "The three cut-offs are simple rules of thumb (3 days, part median, 3 lines), not optimised thresholds."
+        "Speed is only known for 5,662 of 13,262 decided quotes (42.7%), those with a logged request date; the 2025-09-12 migration batch is left out because its dates are fake.",
+        "The three cut-offs (3 days, 10% above usual price, 11 lines) are simple rules of thumb, not optimised thresholds."
       ],
-      "action": "Score every quote on the three risks before sending; anything with two or more gets a manager review.",
+      "action": "A quote that is late (over 3 days), has a line 10%+ above its usual price, or has 11+ part lines gets a second look; two of the three means the office manager signs it off.",
       "raw": {
-        "title": "Best vs worst combination of speed, price and complexity",
+        "title": "All three risks vs none of them",
         "a": {
-          "label": "Slow + above-median price + complex",
-          "n": 490,
-          "wins": 140,
-          "win_rate": 0.2857
+          "label": "Late + a line 10%+ above usual price + 11+ lines",
+          "n": 71,
+          "wins": 14,
+          "win_rate": 0.1972
         },
         "b": {
-          "label": "Fast + fair price + simple",
-          "n": 1025,
-          "wins": 534,
-          "win_rate": 0.521
+          "label": "None of the three",
+          "n": 2521,
+          "wins": 1171,
+          "win_rate": 0.4645
         },
         "test": "two-proportion z",
-        "gap_pp": -23.53,
-        "z": -8.62,
-        "p_value": 6.72e-18
+        "gap_pp": -26.73,
+        "z": -4.46,
+        "p_value": 8.23e-06
       },
       "controlled": {
-        "title": "Model-adjusted with product line, account and office held as observed",
+        "title": "Like-for-like estimate: same product line, account and office",
         "a": {
-          "label": "Model: all 3 risk factors",
-          "n": 5662,
-          "win_rate": 0.2749,
+          "label": "Like for like: all three risks",
+          "n": 71,
+          "win_rate": 0.2125,
           "adjusted": true
         },
         "b": {
-          "label": "Model: none of the 3",
-          "n": 5662,
-          "win_rate": 0.5081,
+          "label": "Like for like: none of the three",
+          "n": 2521,
+          "win_rate": 0.4649,
           "adjusted": true
         },
-        "gap_pp": -23.32,
+        "gap_pp": -25.24,
         "p_value": 0.0,
         "adjusted": true,
-        "p_value_interaction": 0.763,
-        "method": "Additive logit (slow, over-priced, complex + product line, account tier, office). Adjusted rates switch all three factors on vs off for every quote. A full three-way interaction model is compared with the additive one by likelihood-ratio test on the 4 interaction terms."
+        "model_n": 5662,
+        "p_value_interaction": 0.868,
+        "method": "Additive logit (late, priced 10%+ above usual on at least one line, 11+ part lines, plus product line, account tier, office). Rates switch all three risks on vs off for every quote. A full three-way interaction model is compared with the additive one by likelihood-ratio test on the 4 interaction terms."
       },
       "stats": {
         "raw_test": {
           "test": "chi-square",
-          "chi2": 112.81,
+          "chi2": 100.11,
           "dof": 3,
-          "p_value": 2.73e-24,
-          "cramers_v": 0.1412
+          "p_value": 1.47e-21,
+          "cramers_v": 0.133
         },
         "definitions": {
           "slow_days_over": 3,
-          "price_premium_over": 1.0,
-          "complex_lines_over": 3
+          "price_premium_at_least_pct": 10,
+          "complex_lines_from": 11
         },
+        "quotes_by_number_of_risks": {
+          "0": 2521,
+          "1": 2367,
+          "2": 703,
+          "3": 71
+        },
+        "share_with_two_or_more_risks": 0.1367,
+        "timed_quotes": 5662,
+        "decided_quotes": 13262,
         "additive_model": {
           "slow": {
             "term": "slow",
-            "coef": -0.3244,
-            "odds_ratio": 0.723,
-            "or_ci_low": 0.6444,
-            "or_ci_high": 0.8111,
-            "p_value": 3.29e-08
+            "coef": -0.3188,
+            "odds_ratio": 0.727,
+            "or_ci_low": 0.6481,
+            "or_ci_high": 0.8155,
+            "p_value": 5.33e-08
           },
           "over": {
             "term": "over",
-            "coef": -0.5194,
-            "odds_ratio": 0.5949,
-            "or_ci_low": 0.5328,
-            "or_ci_high": 0.6642,
-            "p_value": 2.61e-20
+            "coef": -0.494,
+            "odds_ratio": 0.6102,
+            "or_ci_low": 0.5369,
+            "or_ci_high": 0.6936,
+            "p_value": 4.03e-14
           },
           "complex": {
             "term": "complex",
-            "coef": -0.1786,
-            "odds_ratio": 0.8364,
-            "or_ci_low": 0.7499,
-            "or_ci_high": 0.9329,
-            "p_value": 0.00134
+            "coef": -0.3792,
+            "odds_ratio": 0.6844,
+            "or_ci_low": 0.5592,
+            "or_ci_high": 0.8377,
+            "p_value": 0.000236
           }
         },
         "lr_test_interactions": {
           "test": "likelihood ratio",
-          "lr_stat": 1.85,
+          "lr_stat": 1.26,
           "dof": 4,
-          "p_value": 0.763
+          "p_value": 0.868
         },
         "lr_test_three_factors_joint": {
           "test": "likelihood ratio",
-          "lr_stat": 129.89,
+          "lr_stat": 108.94,
           "dof": 3,
           "p_value": 0.0
         }
@@ -1131,14 +1202,14 @@
     {
       "id": "H13",
       "business_title": "Service Package Structure",
-      "verdict": "Myth / Confounded",
+      "verdict": "Real gap, wrong cause",
       "raw_verdict": "Looks true",
       "claim": "How the offer is packaged (spare parts, express, service package) changes the outcome.",
       "population": "13,262 decided quotes.",
       "cannot_say": [
         "Package is not assigned at random: the office and the customer's request decide it, so this is not an A/B test of packaging."
       ],
-      "action": "Keep packaging decisions customer-led; packaging is not a lever for win rate outside Compressors.",
+      "action": "Keep offering whichever package the customer asks for; changing the package will not change the win rate. Compressors are handled under H11.",
       "raw": {
         "title": "Spread across all four packages",
         "a": {
@@ -1159,15 +1230,15 @@
         "p_value": 7.32e-19
       },
       "controlled": {
-        "title": "Spread across the three non-compressor packages",
+        "title": "Spread across the three packages other than Compressors",
         "a": {
-          "label": "Lowest non-compressor (GSD Spare Parts)",
+          "label": "Lowest of the other three (GSD Spare Parts)",
           "n": 5080,
           "wins": 2158,
           "win_rate": 0.4248
         },
         "b": {
-          "label": "Highest non-compressor (GSD Spare Parts Express)",
+          "label": "Highest of the other three (GSD Spare Parts Express)",
           "n": 2613,
           "wins": 1128,
           "win_rate": 0.4317
@@ -1175,9 +1246,9 @@
         "test": "two-proportion z",
         "gap_pp": -0.69,
         "z": -0.58,
-        "p_value": 0.563,
+        "p_value": 0.846,
         "p_value_test": 0.846,
-        "method": "Chi-square across the three non-compressor packages, and package terms in the quote-level logit (reference GSD Spare Parts)."
+        "method": "Chi-square across the three non-compressor packages (the p-value shown); the two-proportion z-test of lowest vs highest is kept in the statistics. Package terms in the quote-level logit (reference GSD Spare Parts) as a cross-check."
       },
       "stats": {
         "raw_test": {
@@ -1194,6 +1265,14 @@
           "p_value": 0.846,
           "cramers_v": 0.0057
         },
+        "lowest_vs_highest_other_z_test": {
+          "test": "two-proportion z",
+          "gap_pp": -0.69,
+          "z": -0.58,
+          "p_value": 0.563
+        },
+        "other_packages_min_rate": 0.4248,
+        "other_packages_max_rate": 0.4317,
         "logit_package_terms": {
           "GSD Spare Parts Express": {
             "term": "C(service_package, Treatment('GSD Spare Parts'))[T.GSD Spare Parts Express]",
@@ -1230,10 +1309,10 @@
       "claim": "Parts we must buy in (not stocked) lose more than stocked parts.",
       "population": "60,683 decided part lines.",
       "cannot_say": [
-        "stock.csv is a single snapshot from 2026-11-15, taken after every quote was decided. Stock today says little about stock on the quote date (look-ahead bias).",
+        "stock.csv is a single snapshot from 2026-11-15, taken after every quote was decided. It shows stock today, not stock on the day we quoted.",
         "Winning an order can itself empty or refill the shelf, so the direction of cause is unclear."
       ],
-      "action": "Start keeping a monthly stock history per part and office; until then, treat this result as a hint, not evidence.",
+      "action": "Ask Sales Ops for a monthly stock snapshot per part and office. Nothing changes in quoting yet.",
       "raw": {
         "title": "Stock status today (snapshot)",
         "a": {
@@ -1254,7 +1333,7 @@
         "p_value": 1.81e-06
       },
       "controlled": {
-        "title": "Same comparison outside Compressors, with price and office controls",
+        "title": "Same comparison outside Compressors",
         "a": {
           "label": "Not in stock table (non-compressor)",
           "n": 8832,
@@ -1304,9 +1383,9 @@
       "population": "7,927 Closed Lost quotes; 38,135 part lines on them.",
       "cannot_say": [
         "No quoted lead time or promised delivery date exists in the export, so delivery speed cannot be linked to outcomes.",
-        "Loss reasons are picked by the salesperson after the fact (survivorship bias) and half of them are blank or 'not defined'."
+        "Loss reasons are picked by the salesperson after the fact, so they record what the salesperson believes, not what the customer said; half of them are blank or 'not defined'."
       ],
-      "action": "Add the promised delivery date to every quote so the next analysis can test this belief properly.",
+      "action": "From Monday, write the promised delivery date on every quote, and ask Sales Ops to include it in the export.",
       "raw": {
         "title": "How often 'delivery' is given as the loss reason",
         "a": {
@@ -1386,7 +1465,7 @@
     {
       "id": "H16",
       "business_title": "Abandoned Projects in the 'Lost' Pile",
-      "verdict": "Confirmed",
+      "verdict": "Partly confirmed",
       "raw_verdict": "Looks true",
       "claim": "A large part of what is recorded as 'lost' was never a real purchase decision.",
       "population": "15,000 quotes: 5,335 won, 7,927 Closed Lost, 1,411 abandoned, 327 open.",
@@ -1394,7 +1473,7 @@
         "Whether an 'Expired' quote was a real purchase that went elsewhere or a price check cannot be told apart.",
         "Loss reasons are optional and filled in after the fact; half of Closed Lost quotes have none."
       ],
-      "action": "Make the loss reason mandatory when closing a quote and close stale follow-ups as 'No decision', not 'Lost'.",
+      "action": "Make the loss reason mandatory when closing a quote as Closed Lost, and close stale follow-ups as 'Inactive', not 'Closed Lost'.",
       "raw": {
         "title": "Closed quotes that never reached a decision",
         "a": {

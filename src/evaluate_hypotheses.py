@@ -24,6 +24,7 @@ from .paths import OUTPUTS_DIR, ensure_dirs, hypotheses_csv
 from .stats_utils import (
     account_residuals,
     adjusted_compare,
+    adjusted_rate,
     bucket_table,
     chi2_test,
     fit_logit,
@@ -59,19 +60,40 @@ META = {
     "H6": ("scope", "Line-Item Complexity"),
     "H8": ("scope", "Total Quote Value (EUR Size Illusion)"),
     "H12": ("scope", "Compounding Risk Factors"),
-    "H4": ("accounts", "Competitor-Leaning Accounts"),
+    "H4": ("accounts", "Accounts That Rarely Order From Us"),
     "H9": ("accounts", "Account Tier & Repeat Relationship"),
     "H10": ("accounts", "Salesperson & Team Performance"),
     "H16": ("accounts", "Abandoned Projects in the 'Lost' Pile"),
 }
 
+CONFIRMED = "Confirmed"
+PARTLY = "Partly confirmed"
+WRONG_CAUSE = "Real gap, wrong cause"
+NOT_SUPPORTED = "Not supported"
+CANNOT = "Cannot test"
 VERDICT_TONE = {
-    "Confirmed": "driver",
-    "Partly true": "partial",
-    "Myth / Confounded": "myth",
-    "Refuted": "myth",
-    "Cannot test": "cannot",
+    CONFIRMED: "driver",
+    PARTLY: "partial",
+    WRONG_CAUSE: "myth",
+    NOT_SUPPORTED: "myth",
+    CANNOT: "cannot",
 }
+ALPHA = 0.05  # one significance level for every belief
+
+
+def judge(raw_p: float | None, raw_in_belief_direction: bool, ctl_p: float | None, ctl_in_belief_direction: bool) -> str:
+    """The single verdict rule used by every testable belief.
+
+    Confirmed: the like-for-like effect points the way sales expect and p < ALPHA.
+    Real gap, wrong cause: the simple pivot shows the gap (p < ALPHA) but it does not
+    survive the fairer comparison (not significant, or the other way round).
+    Not supported: not even the pivot shows it.
+    """
+    if ctl_in_belief_direction and ctl_p is not None and ctl_p < ALPHA:
+        return CONFIRMED
+    if raw_in_belief_direction and raw_p is not None and raw_p < ALPHA:
+        return WRONG_CAUSE
+    return NOT_SUPPORTED
 
 COMP = "GSD Compressors"
 PKG_ORDER = ["GSD Spare Parts", "GSD Spare Parts Express", "GSD Service Package", "GSD Compressors"]
@@ -94,7 +116,7 @@ def pct(x: float | None, d: int = 1) -> str:
 
 
 def ppt(x: float | None, d: int = 1) -> str:
-    return "n/a" if x is None else f"{abs(x):.{d}f} pp"
+    return "n/a" if x is None else f"{abs(x):.{d}f} points"
 
 
 def num(x) -> str:
@@ -262,8 +284,13 @@ def finish(rec: dict, verdict: str, raw_verdict: str) -> dict:
     rec["verdict"] = verdict
     rec["tone"] = VERDICT_TONE[verdict]
     rec["raw_verdict"] = raw_verdict
-    rec["flips"] = raw_verdict == "Looks true" and verdict in ("Myth / Confounded", "Refuted")
+    rec["flips"] = raw_verdict == "Looks true" and verdict in (WRONG_CAUSE, NOT_SUPPORTED)
     return rec
+
+
+def lower(a: dict, b: dict) -> bool:
+    """True when side a has the lower win rate (the direction most beliefs predict)."""
+    return a["win_rate"] is not None and b["win_rate"] is not None and a["win_rate"] < b["win_rate"]
 
 
 def quintile_labels(edges: np.ndarray, fmt) -> list[str]:
@@ -284,18 +311,20 @@ def h1(c: Ctx, m: dict, rec: dict) -> dict:
     rel_cmp = compare(side("Priced highest vs same part", dp[dp.rel_q == 4], "won"), side("Priced lowest vs same part", dp[dp.rel_q == 0], "won"))
     t_q = m["main"].term("prem10")
     t_l = m["line_price"].term("prem10")
-    # effect of +10 pts premium in pp at the baseline
+    # plain-language effect: every quote at the usual price vs every quote 10% above it
+    at_usual = r4(adjusted_rate(m["main"], c.dq, {"prem10": 0.0}))
+    at_10_above = r4(adjusted_rate(m["main"], c.dq, {"prem10": 1.0}))
     rec.update({
         "claim": "Part lines priced above what we normally charge for the same part are won less often.",
         "grain": "clean_part_lines (decided quotes)",
         "grain_reason": "Price is a property of a line. Comparing raw EUR mixes cheap O-rings with pumps, so each line is compared with the median price of the same material_number.",
         "population": f"{num(len(dp))} part lines on decided quotes; line outcome = line has a sales order.",
         "raw": {"title": "Raw EUR unit price (the pivot sales would build)", **raw_cmp},
-        "controlled": {"title": "Price vs median of the exact same part, plus quote-level logit", **rel_cmp,
+        "controlled": {"title": "Price compared with what we usually charge for the same part", **rel_cmp,
                         "method": "Relative price = net_price_eur / median net_price_eur of the same material_number. Quote-level logistic regression controls for line count, quote value, product line, account tier and sales office."},
         "chart": {
-            "raw": {"title": "Line win rate by raw EUR unit price (quintiles)", "bars": raw_bars},
-            "controlled": {"title": "Line win rate by price vs same-part median (quintiles)", "bars": rel_bars},
+            "raw": {"title": "Line win rate by raw EUR unit price (five equal groups)", "bars": raw_bars},
+            "controlled": {"title": "Line win rate by price vs the part's usual price (five equal groups)", "bars": rel_bars},
         },
         "stats": {
             "raw_test": chi2_test(dp, "raw_bucket", "won"),
@@ -307,25 +336,28 @@ def h1(c: Ctx, m: dict, rec: dict) -> dict:
             "rel_price_q5_lower": r4(rel_edges[4]),
             "unclassified_mean_rel_price": r4(c.dp.loc[c.dp.account_tier == "Unclassified", "rel_price"].mean()),
             "classified_mean_rel_price": r4(c.dp.loc[c.dp.account_tier != "Unclassified", "rel_price"].mean()),
+            "like_for_like_quote_at_usual_price": at_usual,
+            "like_for_like_quote_10pct_above": at_10_above,
+            "premium_threshold_pct": 10,
         },
         "breakdowns": breakdowns(dp, dp.rel_q == 0, dp.rel_q == 4, "won", "Lowest-priced fifth", "Highest-priced fifth"),
         "cannot_say": [
             "We never see the competitor's price, so this shows our price relative to ourselves, not to the market.",
-            "A high premium can also signal an urgent or one-off buyer; the data shows association, not that a price cut alone would win the order.",
+            "A salesperson may price high where they already expect to lose (an urgent or one-off buyer), so part of this gap may run the other way: it does not prove a price cut alone would win the order.",
             "Unclassified accounts are quoted higher relative prices than classified ones, so some of the price effect overlaps with account type (the regression separates them).",
         ],
-        "action": "Before sending, flag any line priced more than 10% above that part's usual price and ask for a reason.",
+        "action": "Before a quote goes out, flag any line priced 10% or more above that part's usual price and ask for a reason.",
     })
-    s = rec["stats"]
-    rec["headline"] = f"Same-part price premium is the strongest driver we found: {pct(rel_cmp['b']['win_rate'])} vs {pct(rel_cmp['a']['win_rate'])}."
+    rec["headline"] = (f"Lines priced above that part's usual price are ordered far less often: {pct(rel_cmp['a']['win_rate'])} vs "
+                       f"{pct(rel_cmp['b']['win_rate'])} (all part lines: {pct(c.line_baseline)}).")
     rec["narrative"] = (
-        f"Sales say we lose on price. Looking at raw EUR prices hides it: the most expensive fifth of lines wins {pct(raw_cmp['a']['win_rate'])} "
-        f"against {pct(raw_cmp['b']['win_rate'])} for the cheapest. Compare each line with what we normally charge for the same part and the gap "
-        f"is {ppt(rel_cmp['gap_pp'])}: {pct(rel_cmp['b']['win_rate'])} for the lowest-priced fifth versus {pct(rel_cmp['a']['win_rate'])} for the highest "
-        f"({p_label(rel_cmp['p_value'])}). Holding line count, value, product line, account tier and office fixed, every 10 points of premium "
-        f"multiplies the odds of winning the quote by {t_q['odds_ratio']:.2f}."
+        f"Sales say we lose on price. Raw euro prices hide it: the most expensive fifth of lines is ordered {pct(raw_cmp['a']['win_rate'])} of the time "
+        f"against {pct(raw_cmp['b']['win_rate'])} for the cheapest. Compare each line with what we usually charge for the same part and the gap "
+        f"is {ppt(rel_cmp['gap_pp'])}: {pct(rel_cmp['b']['win_rate'])} for the lowest-priced fifth versus {pct(rel_cmp['a']['win_rate'])} for the highest. "
+        f"Like for like (same line count, value, product line, account and office), a quote at the usual price wins {pct(at_usual)} and one 10% above it {pct(at_10_above)}."
     )
-    return finish(rec, "Confirmed", "Looks weak")
+    verdict = judge(raw_cmp["p_value"], lower(raw_cmp["a"], raw_cmp["b"]), t_q["p_value"], t_q["odds_ratio"] < 1)
+    return finish(rec, verdict, "Looks weak")
 
 
 def h2(c: Ctx, m: dict, rec: dict) -> dict:
@@ -375,17 +407,17 @@ def h2(c: Ctx, m: dict, rec: dict) -> dict:
         "cannot_say": [
             f"Only {pct(coverage_all)} of lines carry a list price, and those parts may not be typical.",
             "Competitor discounts are not in the data, so 'our discount is too low compared with theirs' cannot be tested directly.",
-            "Discount to list and premium to the same-part median are two views of the same price decision; they cannot be separated cleanly.",
+            "Discount to list and premium to the same-part median move together almost perfectly, so the data cannot say which one customers react to.",
         ],
-        "action": "Use the same-part price check from H1 as the discount guide; treat list price as a reference only where it exists.",
+        "action": "Where a part has a list price, check the discount to list; where it has none, use the part's usual price. It is the same check as H1.",
     })
-    verdict = "Confirmed" if (t_gap["p_value"] or 1) < 0.05 and t_gap["odds_ratio"] < 1 else "Partly true"
-    rec["headline"] = f"Deeper discounts win more ({pct(raw_cmp['b']['win_rate'])} vs {pct(raw_cmp['a']['win_rate'])}), but list price covers only {pct(coverage_all)} of lines."
+    verdict = judge(raw_cmp["p_value"], lower(raw_cmp["a"], raw_cmp["b"]), ctl_cmp["p_value"], lower(ctl_cmp["a"], ctl_cmp["b"]))
+    rec["headline"] = f"Deeper discounts win more ({pct(raw_cmp['b']['win_rate'])} vs {pct(raw_cmp['a']['win_rate'])}), but it is the same price lever as H1."
     rec["narrative"] = (
-        f"Lines sold 10%+ below list win {pct(raw_cmp['b']['win_rate'])}; lines 10%+ above list win {pct(raw_cmp['a']['win_rate'])} "
-        f"({p_label(raw_cmp['p_value'])}), and the gap holds outside Compressors ({pct(ctl_cmp['b']['win_rate'])} vs {pct(ctl_cmp['a']['win_rate'])}). "
-        f"Only {pct(coverage_all)} of lines have a list price at all. Where it exists, discount to list and premium to the same-part median are almost the same "
-        f"number (Spearman rho {corr['rho']:.2f}), so this is the price lever from H1 seen through a different lens, not a separate one."
+        f"Lines sold 10%+ below list are ordered {pct(raw_cmp['b']['win_rate'])} of the time; lines 10%+ above list {pct(raw_cmp['a']['win_rate'])}, "
+        f"and the gap holds outside Compressors ({pct(ctl_cmp['b']['win_rate'])} vs {pct(ctl_cmp['a']['win_rate'])}). "
+        f"Only {pct(coverage_all)} of lines have a list price at all. Where it exists, discount to list and price against the part's usual price move together "
+        f"almost perfectly, so the data cannot say which one customers react to. Treat them as one price lever."
     )
     return finish(rec, verdict, "Looks true")
 
@@ -404,21 +436,27 @@ def h3(c: Ctx, m: dict, rec: dict) -> dict:
                        "n_fast": int((g.turnaround_days <= 3).sum()), "n_slow": int((g.turnaround_days > 6).sum())})
     fast_med = float(d.loc[d.bucket == labels[0], "turnaround_days"].median())
     slow_med = float(d.loc[d.bucket == labels[3], "turnaround_days"].median())
-    ctl_cmp = adjusted_compare(m["time"], c.dq_t, f"Model: every quote answered in {slow_med:.0f} days", {"turnaround_days": slow_med},
-                               f"Model: every quote answered in {fast_med:.0f} days", {"turnaround_days": fast_med}, t["p_value"])
+    n_slow_bucket = int((d.bucket == labels[3]).sum())
+    n_fast_bucket = int((d.bucket == labels[0]).sum())
+    ctl_cmp = adjusted_compare(m["time"], c.dq_t, f"Like for like: every quote answered in {slow_med:.0f} days", {"turnaround_days": slow_med},
+                               f"Like for like: every quote answered in {fast_med:.0f} days", {"turnaround_days": fast_med}, t["p_value"],
+                               a_n=n_slow_bucket, b_n=n_fast_bucket)
+    points_per_day = r2((ctl_cmp["b"]["win_rate"] - ctl_cmp["a"]["win_rate"]) * 100 / (slow_med - fast_med))
     all_dec = c.dq
     mig_dec = int(all_dec["is_migration_batch"].sum())
+    mig_all = int(c.q["is_migration_batch"].sum())
+    timed_share = r4(len(d) / len(all_dec))
     rec.update({
         "claim": "Quotes that take longer from customer request to quote creation are won less often.",
         "grain": "clean_quotes (decided, with a logged request date, migration batch excluded)",
         "grain_reason": "Turnaround is a property of the whole quote: request date and creation date are the same on every line.",
-        "population": f"{num(len(d))} decided quotes with a customer request date; {num(mig_dec)} decided quotes from the {MIGRATION_DATE.date()} SAP migration batch excluded.",
+        "population": f"{num(len(d))} of {num(len(all_dec))} decided quotes have a logged request date and can be timed; the {MIGRATION_DATE.date()} SAP migration batch ({num(mig_all)} quotes, {num(mig_dec)} of them decided) is left out.",
         "raw": {"title": "Request-to-quote turnaround", **raw_cmp},
-        "controlled": {"title": "Model-adjusted win rate: typical slow vs typical fast answer, all else as observed", **ctl_cmp,
+        "controlled": {"title": "Like-for-like estimate: typical slow vs typical fast answer", **ctl_cmp,
                         "method": "Quote-level logistic regression on turnaround days with relative price, line count, value, product line, account tier and sales office. Adjusted rates = average predicted win probability if every quote had the given turnaround (median of the 0–3 and 11–30 day buckets)."},
         "chart": {
             "raw": {"title": "Quote win rate by request-to-quote turnaround", "bars": bars},
-            "controlled": {"title": "Fast (0–3 d) vs slow (7+ d) win rate by product line",
+            "controlled": {"title": "Fast (0–3 days) vs late (7+ days, past the escalation point) by product line",
                             "bars": [{"label": f"{r['label']} · fast", "n": r["n_fast"], "win_rate": r["fast"]} for r in by_pkg]
                             + [{"label": f"{r['label']} · slow", "n": r["n_slow"], "win_rate": r["slow"]} for r in by_pkg]},
         },
@@ -432,25 +470,33 @@ def h3(c: Ctx, m: dict, rec: dict) -> dict:
             "max_turnaround_incl_migration": c.data.hygiene["dates"]["max_turnaround_days_all"],
             "fast_bucket_median_days": fast_med,
             "slow_bucket_median_days": slow_med,
+            "points_per_extra_day": points_per_day,
+            "timed_quotes": int(len(d)),
+            "timed_share_of_decided": timed_share,
+            "migration_quotes": mig_all,
+            "migration_decided_quotes": mig_dec,
+            "target_days": 3,
+            "escalate_after_days": 6,
             "by_product_line": by_pkg,
         },
         "breakdowns": breakdowns(d, d.turnaround_days <= 3, d.turnaround_days > 6, "won", "0–3 days", "7+ days"),
         "cannot_say": [
-            f"The customer request date is logged on only {pct(c.data.hygiene['dates']['request_date_coverage_lines'])} of lines; quotes without it may behave differently.",
+            f"Only {num(len(d))} of {num(len(all_dec))} decided quotes ({pct(timed_share)}) have a logged request date; quotes without it may behave differently.",
+            "Hard requests (unusual parts, sourcing needed) take longer and may be harder to win anyway; the data cannot separate that from slowness itself.",
             "We do not know when the competitor answered, so 'whoever answers first wins' cannot be checked directly.",
-            f"The {MIGRATION_DATE.date()} migration batch shows turnarounds up to {c.data.hygiene['dates']['max_turnaround_days_all']} days that are an artefact; it is excluded.",
+            f"The {MIGRATION_DATE.date()} migration batch ({num(mig_all)} quotes, {num(mig_dec)} of them decided) has fake dates, with turnarounds up to {c.data.hygiene['dates']['max_turnaround_days_all']} days; it is left out.",
         ],
-        "action": "Set a 3-day quote target for every request and review anything older than 6 days daily.",
+        "action": "Target: every quote out within 3 days of the request. Each morning, list open requests older than 3 days; anything older than 6 days goes to the office manager.",
     })
-    rec["headline"] = f"Speed matters: 0–3 days wins {pct(raw_cmp['b']['win_rate'])}, 11–30 days only {pct(raw_cmp['a']['win_rate'])}."
+    rec["headline"] = f"Speed wins: answered in 0–3 days, {pct(raw_cmp['b']['win_rate'])} won; after 11–30 days, {pct(raw_cmp['a']['win_rate'])}."
     rec["narrative"] = (
-        f"Quotes created within 0–3 days of the customer's request win {pct(raw_cmp['b']['win_rate'])}; those taking 11–30 days win {pct(raw_cmp['a']['win_rate'])} "
-        f"({p_label(raw_cmp['p_value'])}). The effect holds in every product line and after controls: each extra day multiplies the odds of winning by "
-        f"{t['odds_ratio']:.3f} ({p_label(t['p_value'])}); with price, size, product line and account held as they are, a {fast_med:.0f}-day answer "
-        f"predicts {pct(ctl_cmp['b']['win_rate'])} and a {slow_med:.0f}-day answer {pct(ctl_cmp['a']['win_rate'])}. "
-        f"The {MIGRATION_DATE.date()} migration batch is excluded because its dates are not real."
+        f"Quotes created within 0–3 days of the customer's request win {pct(raw_cmp['b']['win_rate'])}; those taking 11–30 days win {pct(raw_cmp['a']['win_rate'])}. "
+        f"It holds in every product line and like for like: with price, size, product line and account the same, a {fast_med:.0f}-day answer "
+        f"wins {pct(ctl_cmp['b']['win_rate'])} and a {slow_med:.0f}-day answer {pct(ctl_cmp['a']['win_rate'])}, about {points_per_day:.1f} points per extra day. "
+        f"Only {num(len(d))} of {num(len(all_dec))} decided quotes have a request date, and the {MIGRATION_DATE.date()} migration batch is left out because its dates are not real."
     )
-    return finish(rec, "Confirmed", "Looks true")
+    verdict = judge(raw_cmp["p_value"], lower(raw_cmp["a"], raw_cmp["b"]), t["p_value"], t["odds_ratio"] < 1)
+    return finish(rec, verdict, "Looks true")
 
 
 def h4(c: Ctx, m: dict, rec: dict) -> dict:
@@ -472,29 +518,37 @@ def h4(c: Ctx, m: dict, rec: dict) -> dict:
     chi2 = float((res["z"] ** 2).sum())
     p_over = 1 - st.chi2.cdf(chi2, len(res))
     low_rows = dq[dq.sap_customer_id.isin(sig_low.index)]
+    parents = dict(zip(c.q.sap_customer_id, c.q.top_parent_account))
     low_list = [
-        {"sap_customer_id": str(i), "name": names.get(i, ""), "n": int(r["n"]), "win_rate": r4(r["win_rate"]),
-         "expected_rate": r4(r["expected_rate"]), "z": r2(r["z"])}
+        {"sap_customer_id": str(i), "name": names.get(i, ""), "group": parents.get(i) or names.get(i, ""), "n": int(r["n"]),
+         "win_rate": r4(r["win_rate"]), "expected_rate": r4(r["expected_rate"]), "z": r2(r["z"])}
         for i, r in sig_low.head(12).iterrows()
     ]
+    # the flagged accounts, rolled up to the customer group a key account manager owns
+    lr_ = low_rows.assign(exp=exp[low_rows.index], grp=low_rows.sap_customer_id.map(lambda i: parents.get(i) or names.get(i, "")))
+    grp = lr_.groupby("grp").agg(accounts=("sap_customer_id", "nunique"), quotes=("won", "size"), won=("won", "mean"), exp=("exp", "mean"))
+    grp = grp.sort_values(["quotes"], ascending=False)
+    low_groups = [{"group": str(g), "accounts": int(r["accounts"]), "quotes": int(r["quotes"]), "win_rate": r4(r["won"]),
+                   "expected_rate": r4(r["exp"])} for g, r in grp.iterrows()]
+    expected_by_chance = r2(len(res) * st.norm.cdf(-2.58))
     rec.update({
         "claim": "Some customers win far less often than their price, product mix and account tier would predict.",
         "grain": "clean_quotes aggregated per SAP customer (accounts with 20+ decided quotes)",
         "grain_reason": "Preference for a competitor is a property of the customer; 20 decided quotes is the minimum for a stable rate.",
         "population": f"{len(res)} accounts with 20+ decided quotes ({num(res['n'].sum())} decided quotes).",
         "raw": {"title": "Spread of account win rates",
-                "a": {"label": f"Lowest account ({worst_id})", "n": int(res.loc[res.win_rate.idxmin(), 'n']), "win_rate": r4(res["win_rate"].min())},
-                "b": {"label": f"Highest account ({best_id})", "n": int(res.loc[best_id, 'n']), "win_rate": r4(res["win_rate"].max())},
+                "a": {"label": f"Lowest account ({names.get(res.win_rate.idxmin(), res.win_rate.idxmin())})", "n": int(res.loc[res.win_rate.idxmin(), 'n']), "win_rate": r4(res["win_rate"].min())},
+                "b": {"label": f"Highest account ({names.get(best_id, best_id)})", "n": int(res.loc[best_id, 'n']), "win_rate": r4(res["win_rate"].max())},
                 "gap_pp": r2((res["win_rate"].min() - res["win_rate"].max()) * 100)},
-        "controlled": {"title": f"{len(sig_low)} accounts winning significantly less than the model predicts",
-                       "a": {"label": f"Actual win rate, {len(sig_low)} below-expectation accounts", "n": int(len(low_rows)), "win_rate": r4(low_rows["won"].mean())},
-                       "b": {"label": "Model-expected rate for the same quotes", "n": int(len(low_rows)), "win_rate": r4(exp[low_rows.index].mean()), "adjusted": True},
+        "controlled": {"title": f"{len(sig_low)} accounts in {len(low_groups)} customer groups win far less than their prices and mix predict",
+                       "a": {"label": f"What they actually won ({len(sig_low)} accounts)", "n": int(len(low_rows)), "win_rate": r4(low_rows["won"].mean())},
+                       "b": {"label": "What similar quotes usually win", "n": int(len(low_rows)), "win_rate": r4(exp[low_rows.index].mean()), "adjusted": True},
                        "gap_pp": r2((low_rows["won"].mean() - exp[low_rows.index].mean()) * 100),
                        "method": "Expected wins per account from the quote-level logit (price premium, line count, value, product line, account tier, office). z = (observed − expected) / binomial SD; |z| > 2.58 ≈ p < 0.01."},
         "chart": {
             "raw": {"title": "Number of accounts by decided win rate (20+ decided quotes)", "bars": hist, "unit": "count"},
             "controlled": {"title": "Accounts furthest below expectation: actual vs expected win rate", "unit": "win_rate_vs_expected",
-                           "bars": [{"label": f"{r['sap_customer_id']}", "n": r["n"], "win_rate": r["win_rate"], "expected": r["expected_rate"]} for r in low_list]},
+                           "bars": [{"label": r["name"] or r["sap_customer_id"], "n": r["n"], "win_rate": r["win_rate"], "expected": r["expected_rate"]} for r in low_list]},
         },
         "stats": {
             "accounts_tested": int(len(res)),
@@ -512,6 +566,10 @@ def h4(c: Ctx, m: dict, rec: dict) -> dict:
             "overdispersion_p": pval(p_over),
             "worst_account_z": r2(worst["z"]),
             "worst_account_expected_rate": r4(worst["expected_rate"]),
+            "flag_threshold_z": 2.58,
+            "accounts_expected_on_list_by_chance": expected_by_chance,
+            "customer_groups_on_list": len(low_groups),
+            "below_expectation_groups": low_groups,
             "below_expectation_accounts": low_list,
         },
         "breakdowns": {
@@ -523,17 +581,23 @@ def h4(c: Ctx, m: dict, rec: dict) -> dict:
             "We see that these customers rarely order from us, not who they buy from instead or why.",
             "A low rate can mean the customer uses our quote as a price benchmark (see H16 'budget quote'), not that they prefer a competitor.",
             "Accounts with fewer than 20 decided quotes are left out; their rates are too noisy to judge.",
+            f"With {len(res)} accounts checked, about {expected_by_chance:.0f} would land on this list by chance; use it to start a conversation, not to judge the customer.",
         ],
-        "action": "Review the accounts on the below-expectation list with their key account manager before quoting them again.",
+        "action": (f"This month, go through the {len(low_groups)} customer groups with their key account managers, starting with {low_groups[0]['group']}: "
+                   "are we a price check for them, and should we keep quoting at full effort?"),
     })
-    rec["headline"] = f"Confirmed for a short list: {len(sig_low)} accounts win far less than price and mix predict."
+    top = low_groups[0]
+    rec["headline"] = (f"{len(sig_low)} accounts in {len(low_groups)} customer groups win far less than their prices and mix predict "
+                       f"({pct(low_rows['won'].mean())} vs {pct(exp[low_rows.index].mean())}).")
     rec["narrative"] = (
-        f"Across {len(res)} accounts with 20+ decided quotes, win rates run from {pct(res['win_rate'].min())} (account {res['win_rate'].idxmin()}) to "
-        f"{pct(res['win_rate'].max())}. Part of that spread is price and product mix, but not all: after the model accounts for both, "
-        f"{len(sig_low)} accounts still win significantly less than expected ({pct(low_rows['won'].mean())} actual vs {pct(exp[low_rows.index].mean())} expected), "
-        f"covering {num(len(low_rows))} decided quotes."
+        f"Across {len(res)} accounts with 20+ decided quotes, win rates run from {pct(res['win_rate'].min())} to {pct(res['win_rate'].max())}. "
+        f"Most of that spread is price and product mix, but not all: {len(sig_low)} accounts still win far less than similar quotes usually do "
+        f"({pct(low_rows['won'].mean())} vs {pct(exp[low_rows.index].mean())}, {num(len(low_rows))} quotes). The largest is {top['group']} "
+        f"({top['accounts']} accounts, {num(top['quotes'])} quotes, {pct(top['win_rate'])} won vs {pct(top['expected_rate'])} expected). "
+        f"About {expected_by_chance:.0f} of the {len(res)} accounts would be flagged by chance."
     )
-    return finish(rec, "Confirmed", "Looks true")
+    verdict = judge(pval(p_over), True, pval(p_over), len(sig_low) > 2 * expected_by_chance)
+    return finish(rec, verdict, "Looks true")
 
 
 def h5(c: Ctx, m: dict, rec: dict) -> dict:
@@ -583,21 +647,22 @@ def h5(c: Ctx, m: dict, rec: dict) -> dict:
         },
         "breakdowns": breakdowns(dp, dp.copyability_tier == tiers[0], dp.copyability_tier == tiers[2], "won", "High copyability", "Low copyability"),
         "cannot_say": [
-            "Copyability is a judgement made by the AI taxonomy (rationale per family in mappings/part_taxonomy.json), not a measured market fact.",
+            "Copyability is a judgement made by the AI part taxonomy (with a written reason for every family), not a measured market fact.",
             "We cannot see which competitor won or whether it sold a copied part.",
             "The compressor families are only sold in the Compressor product line, so 'compressor parts' and 'compressor business' cannot be separated.",
         ],
         "action": "Stop treating wear parts as a lost cause; put the effort into the Compressor line (H11) where the real gap is.",
     })
-    rec["headline"] = f"Myth outside Compressors: copyable parts win {pct(ctl_cmp['a']['win_rate'])}, proprietary {pct(ctl_cmp['b']['win_rate'])}."
+    rec["headline"] = (f"Real gap, wrong cause: the weakest part families are all Compressor parts; outside Compressors, copyable parts win slightly more "
+                       f"({pct(ctl_cmp['a']['win_rate'])} vs {pct(ctl_cmp['b']['win_rate'])}).")
     rec["narrative"] = (
-        f"The five lowest-winning part families all belong to the Compressor line and win {pct(raw_cmp['a']['win_rate'])} against {pct(raw_cmp['b']['win_rate'])} "
-        f"for the rest, which looks like proof that some categories are uncompetitive. Outside Compressors the pattern disappears: easy-to-copy wear parts win "
-        f"{pct(ctl_cmp['a']['win_rate'])} and proprietary parts {pct(ctl_cmp['b']['win_rate'])} (if anything, copyable parts do slightly better), and every "
-        f"non-compressor family sits between {pct(nc_fam.min())} and {pct(nc_fam.max())}. With price and product line controlled, no copyability tier differs "
-        f"from the middle tier ({p_label(t_low['p_value'])} for proprietary parts). The problem is the product line, not how easy a part is to copy."
+        f"The five lowest-winning part families all belong to the Compressor line and are ordered {pct(raw_cmp['a']['win_rate'])} of the time against "
+        f"{pct(raw_cmp['b']['win_rate'])} for the rest, which looks like proof that some categories are uncompetitive. Outside Compressors the pattern disappears: "
+        f"easy-to-copy wear parts win {pct(ctl_cmp['a']['win_rate'])} and proprietary parts {pct(ctl_cmp['b']['win_rate'])}, and every other family sits between "
+        f"{pct(nc_fam.min())} and {pct(nc_fam.max())}. The gap is real, but it belongs to the product line, not to how easy a part is to copy."
     )
-    return finish(rec, "Myth / Confounded", "Looks true")
+    verdict = judge(raw_cmp["p_value"], lower(raw_cmp["a"], raw_cmp["b"]), ctl_cmp["p_value"], lower(ctl_cmp["a"], ctl_cmp["b"]))
+    return finish(rec, verdict, "Looks true")
 
 
 def h6(c: Ctx, m: dict, rec: dict) -> dict:
@@ -610,8 +675,10 @@ def h6(c: Ctx, m: dict, rec: dict) -> dict:
     t = m["main"].term("log2_lines")
     t_raw = m["lines_only"].term("log2_lines")
     many_med = float(dq.loc[dq.n_part_lines > 10, "n_part_lines"].median())
-    ctl_cmp = adjusted_compare(m["main"], c.dq, f"Model: every quote with {many_med:.0f} part lines", {"log2_lines": np.log2(many_med)},
-                               "Model: every quote with 1 part line", {"log2_lines": 0.0}, t["p_value"])
+    ctl_cmp = adjusted_compare(m["main"], c.dq, f"Like for like: every quote with {many_med:.0f} part lines", {"log2_lines": np.log2(many_med)},
+                               "Like for like: every quote with 1 part line", {"log2_lines": 0.0}, t["p_value"],
+                               a_n=int((dq.n_part_lines > 10).sum()), b_n=int((dq.n_part_lines == 1).sum()))
+    points_per_doubling = r2((adjusted_rate(m["main"], c.dq, {"log2_lines": 0.0}) - adjusted_rate(m["main"], c.dq, {"log2_lines": 1.0})) * 100)
     # line-count effect within quote-value quintiles
     dq["vq"] = pd.qcut(dq["total_value_eur"], 5, labels=False)
     within = []
@@ -624,13 +691,13 @@ def h6(c: Ctx, m: dict, rec: dict) -> dict:
         "grain_reason": "Complexity is a property of the quote; charges (freight, handling, documents) are not counted as lines.",
         "population": f"{num(len(dq))} decided quotes.",
         "raw": {"title": "Number of part lines on the quote", **raw_cmp},
-        "controlled": {"title": "Model-adjusted: line count changed, value, price, product line and account kept as observed", **ctl_cmp,
+        "controlled": {"title": "Like-for-like estimate: same value, price, product line and account, different line count", **ctl_cmp,
                         "method": "Quote-level logistic regression with log2(part lines), log2(total value), same-part price premium, product line, account tier and sales office. Adjusted rates = average predicted win probability with every quote set to 1 line vs the median of the 11+ group."},
         "chart": {
             "raw": {"title": "Quote win rate by number of part lines", "bars": bars},
-            "controlled": {"title": "1-line vs 11+-line win rate inside each quote-value quintile",
-                            "bars": [{"label": f"Value Q{w['value_quintile']} · 1 line", "n": w["n_one"], "win_rate": w["one_line"]} for w in within]
-                            + [{"label": f"Value Q{w['value_quintile']} · 11+ lines", "n": w["n_many"], "win_rate": w["many"]} for w in within if w["n_many"] >= 30]},
+            "controlled": {"title": "1-line vs 11+-line win rate inside each value group (five equal groups by EUR value)",
+                            "bars": [{"label": f"Value group {w['value_quintile']} · 1 line", "n": w["n_one"], "win_rate": w["one_line"]} for w in within]
+                            + [{"label": f"Value group {w['value_quintile']} · 11+ lines", "n": w["n_many"], "win_rate": w["many"]} for w in within if w["n_many"] >= 30]},
         },
         "stats": {
             "raw_test": chi2_test(dq, "bucket", "won"),
@@ -638,23 +705,26 @@ def h6(c: Ctx, m: dict, rec: dict) -> dict:
             "logit_log2_lines_raw": t_raw,
             "logit_log2_lines_controlled": t,
             "many_lines_median": many_med,
+            "points_per_doubling_of_lines": points_per_doubling,
+            "complex_from_lines": 11,
             "within_value_quintiles": within,
         },
         "breakdowns": breakdowns(dq, dq.n_part_lines == 1, dq.n_part_lines > 10, "won", "1 line", "11+ lines"),
         "cannot_say": [
             "Line count is a proxy for complexity; we do not know how many lines the customer compared item by item.",
             "Won quotes are often only partly ordered (see Data Trust: partial wins), so 'won' does not mean every line converted.",
+            "The data never tested a remedy: whether a named owner or a follow-up call helps is a trial to run, not a finding.",
         ],
-        "action": "Treat quotes with more than 10 lines as high-risk: give them a named owner and a follow-up call.",
+        "action": "Quotes with 11+ part lines get a named owner and a follow-up call within a week. Run it as a one-office trial for a quarter and compare.",
     })
-    rec["headline"] = f"Confirmed: 1-line quotes win {pct(raw_cmp['b']['win_rate'])}, 11+ lines only {pct(raw_cmp['a']['win_rate'])}."
+    rec["headline"] = f"More lines, lower odds: 1-line quotes win {pct(raw_cmp['b']['win_rate'])}, 11+ lines {pct(raw_cmp['a']['win_rate'])}."
     rec["narrative"] = (
-        f"Single-line quotes win {pct(raw_cmp['b']['win_rate'])}; quotes with 11 or more part lines win {pct(raw_cmp['a']['win_rate'])} ({p_label(raw_cmp['p_value'])}). "
-        f"Unlike quote value, this survives the controls: each doubling of part lines multiplies the odds of winning by {t['odds_ratio']:.2f} "
-        f"({p_label(t['p_value'])}) even with value, price, product line and account held fixed. Holding everything else as observed, the model "
-        f"predicts {pct(ctl_cmp['b']['win_rate'])} for a 1-line quote and {pct(ctl_cmp['a']['win_rate'])} for a {many_med:.0f}-line quote."
+        f"Single-line quotes win {pct(raw_cmp['b']['win_rate'])}; quotes with 11 or more part lines win {pct(raw_cmp['a']['win_rate'])}. "
+        f"Unlike quote value, this holds like for like: with the same value, price, product line and account, each doubling of part lines costs about "
+        f"{points_per_doubling:.1f} points, from {pct(ctl_cmp['b']['win_rate'])} for a 1-line quote to {pct(ctl_cmp['a']['win_rate'])} for a {many_med:.0f}-line quote."
     )
-    return finish(rec, "Confirmed", "Looks true")
+    verdict = judge(raw_cmp["p_value"], lower(raw_cmp["a"], raw_cmp["b"]), t["p_value"], t["odds_ratio"] < 1)
+    return finish(rec, verdict, "Looks true")
 
 
 def h7(c: Ctx, m: dict, rec: dict) -> dict:
@@ -691,20 +761,20 @@ def h7(c: Ctx, m: dict, rec: dict) -> dict:
         },
         "breakdowns": breakdowns(dq, dq.n_eq_types == 2, dq.n_eq_types == 3, "won", "2 types", "3 types"),
         "cannot_say": [
+            "The belief is about what we offer the customer. The data only shows which MacGregor equipment is installed on the ship, not what we offered or what the customer asked for.",
             "installed_equipment lists only MacGregor equipment; we cannot see the rest of the ship or what other suppliers already serve it.",
-            "Every ship has 2 or 3 types, so there is no 'one supplier for everything' group to compare against.",
+            "Every ship has 2 or 3 types, so there is no 'one supplier for everything' group to compare against, and bundling was never tested.",
         ],
-        "action": "Do not bundle extra equipment into quotes to 'cover the ship'; the data gives no reason to expect it to help.",
+        "action": "No change to how you quote. When customers ask for items we don't supply, note it on the quote so the next audit can test this.",
     })
-    p_ctl = t["p_value"] or 1
-    verdict = "Myth / Confounded" if p_ctl >= 0.01 else "Partly true"
-    rec["headline"] = f"Confounded: {pct(share_comp, 0)} of 3-type ships carry an air compressor."
+    rec["headline"] = "Cannot test: we only see MacGregor equipment on each ship, and the apparent gap is the Compressor line again."
     rec["narrative"] = (
         f"Quotes for ships with three MacGregor equipment types win {pct(raw_cmp['a']['win_rate'])} against {pct(raw_cmp['b']['win_rate'])} for two-type ships. "
-        f"But {pct(share_comp, 0)} of three-type ships carry an air compressor, so they attract the weak Compressor line. Outside Compressors the gap shrinks to "
-        f"{ppt(ctl_cmp['gap_pp'])}, and with product line controlled the odds ratio is {t['odds_ratio']:.2f} ({p_label(t['p_value'])})."
+        f"But {pct(share_comp, 0)} of three-type ships carry an air compressor, so they attract the weak Compressor line; outside Compressors the gap shrinks to "
+        f"{ppt(ctl_cmp['gap_pp'])} and could be chance. More importantly, the belief is about what we offer, and the export only records what is installed, "
+        f"so it cannot be tested either way."
     )
-    return finish(rec, verdict, "Looks true")
+    return finish(rec, CANNOT, "Looks true")
 
 
 def h8(c: Ctx, m: dict, rec: dict) -> dict:
@@ -724,10 +794,9 @@ def h8(c: Ctx, m: dict, rec: dict) -> dict:
     one_cmp = compare(side("Largest fifth (1-line quotes only)", one[one.vq1 == 4], "won"), side("Smallest fifth (1-line quotes only)", one[one.vq1 == 0], "won"))
     big = float(dq.loc[dq.vq == 4, "total_value_eur"].median())
     small = float(dq.loc[dq.vq == 0, "total_value_eur"].median())
-    ctl_cmp = adjusted_compare(m["main"], c.dq, f"Model: every quote worth €{big:,.0f}", {"log2_value": np.log2(big)},
-                               f"Model: every quote worth €{small:,.0f}", {"log2_value": np.log2(small)}, t["p_value"])
-    from .stats_utils import adjusted_rate
-
+    ctl_cmp = adjusted_compare(m["main"], c.dq, f"Like for like: every quote worth €{big:,.0f}", {"log2_value": np.log2(big)},
+                               f"Like for like: every quote worth €{small:,.0f}", {"log2_value": np.log2(small)}, t["p_value"],
+                               a_n=int((dq.vq == 4).sum()), b_n=int((dq.vq == 0).sum()))
     adj_bars = []
     for i, lb in enumerate(labels):
         med = float(dq.loc[dq.vq == i, "total_value_eur"].median())
@@ -738,11 +807,11 @@ def h8(c: Ctx, m: dict, rec: dict) -> dict:
         "grain_reason": "Quote value is the sum of all lines on the quote.",
         "population": f"{num(len(dq))} decided quotes.",
         "raw": {"title": "Total quote value in EUR", **raw_cmp},
-        "controlled": {"title": "Model-adjusted: value changed, line count, price, product line and account kept as observed", **ctl_cmp, "p_value_model": t["p_value"],
+        "controlled": {"title": "Like-for-like estimate: same line count, price, product line and account, different value", **ctl_cmp, "p_value_model": t["p_value"],
                         "method": "Bigger quotes usually have more lines. The logit includes log2(value) and log2(lines) together. Adjusted rates = average predicted win probability with every quote set to the median value of the smallest vs the largest fifth."},
         "chart": {
-            "raw": {"title": "Quote win rate by total value (quintiles)", "bars": bars},
-            "controlled": {"title": "Model-adjusted win rate at each value quintile (lines, price, product line, account as observed)",
+            "raw": {"title": "Quote win rate by total value (five equal groups)", "bars": bars},
+            "controlled": {"title": "Like-for-like win rate at each value group (same lines, price, product line and account)",
                             "bars": adj_bars},
         },
         "stats": {
@@ -762,13 +831,13 @@ def h8(c: Ctx, m: dict, rec: dict) -> dict:
         ],
         "action": "Do not discount a quote because it is large; manage it by its number of lines (H6) and its price premium (H1).",
     })
-    verdict = "Myth / Confounded" if (t["p_value"] or 0) >= 0.05 else "Partly true"
-    rec["headline"] = f"Size illusion: the value effect disappears once line count is held fixed ({p_label(t['p_value'])})."
+    verdict = judge(raw_cmp["p_value"], lower(raw_cmp["a"], raw_cmp["b"]), t["p_value"], t["odds_ratio"] < 1)
+    rec["headline"] = (f"Big quotes do win less ({pct(raw_cmp['a']['win_rate'])} vs {pct(raw_cmp['b']['win_rate'])}), but because they have more lines, "
+                       f"not because of the euros.")
     rec["narrative"] = (
         f"The largest fifth of quotes wins {pct(raw_cmp['a']['win_rate'])} against {pct(raw_cmp['b']['win_rate'])} for the smallest, so big quotes look harder to win. "
-        f"Big quotes simply have more lines (Spearman rho {corr['rho']:.2f}). With line count, price, product line and account held fixed, value has an odds ratio of "
-        f"{t['odds_ratio']:.2f} per doubling ({p_label(t['p_value'])}): no effect. The model predicts {pct(ctl_cmp['b']['win_rate'])} for a "
-        f"€{small:,.0f} quote and {pct(ctl_cmp['a']['win_rate'])} for a €{big:,.0f} quote with the same lines, price and customer."
+        f"But big quotes almost always have many lines. Like for like (same line count, price, product line and account), value makes no difference: "
+        f"{pct(ctl_cmp['b']['win_rate'])} for a €{small:,.0f} quote and {pct(ctl_cmp['a']['win_rate'])} for a €{big:,.0f} quote."
     )
     return finish(rec, verdict, "Looks true")
 
@@ -779,55 +848,71 @@ def h9(c: Ctx, m: dict, rec: dict) -> dict:
     bars = bucket_table(dq, "tier_label", "won", [TIER_NAMES[t] for t in TIER_ORDER])
     raw_cmp = compare(side("Unclassified accounts", dq[dq.account_tier == "Unclassified"], "won"), side("A · Priority accounts", dq[dq.account_tier == "A"], "won"))
     bins = [-1, 0, 2, 5, 10, 10_000]
-    labels = ["0 prior wins", "1–2", "3–5", "6–10", "11+"]
+    labels = ["0 earlier wins", "1–2", "3–5", "6–10", "11+"]
     dq["pw"] = pd.cut(dq["prior_wins"], bins, labels=labels).astype(str)
     pw_bars = bucket_table(dq, "pw", "won", labels)
-    prior_cmp = compare(side("0 prior wins", dq[dq.prior_wins == 0], "won"), side("11+ prior wins", dq[dq.prior_wins > 10], "won"))
+    first = dq[dq.prior_wins == 0]
+    loyal = dq[dq.prior_wins > 10]
+    prior_cmp = compare(side("First-time buyers (0 earlier wins)", first, "won"), side("11+ earlier wins", loyal, "won"))
+    loyal_med = float(loyal["prior_wins"].median())
     tier_terms = {t: m["main"].term(f"C(account_tier, Treatment('C'))[T.{t}]") for t in ["A", "B", "D", "Unclassified"]}
-    from .stats_utils import lr_test as _lr
-
-    tier_lr = _lr(fit_logit(f"won ~ prem10 + log2_lines + log2_value + C(service_package, Treatment('GSD Spare Parts')) + C(plant)", c.dq), m["main"])
-    ctl_cmp = adjusted_compare(m["main"], c.dq, "Model: every quote to an unclassified account", {"account_tier": "Unclassified"},
-                               "Model: every quote to an A · Priority account", {"account_tier": "A"}, tier_lr["p_value"])
+    tier_lr = lr_test(fit_logit(f"won ~ prem10 + log2_lines + log2_value + C(service_package, Treatment('GSD Spare Parts')) + C(plant)", c.dq), m["main"])
+    tier_cmp = adjusted_compare(m["main"], c.dq, "Like for like: every quote to an unclassified account", {"account_tier": "Unclassified"},
+                                "Like for like: every quote to an A · Priority account", {"account_tier": "A"}, tier_lr["p_value"],
+                                a_n=int((dq.account_tier == "Unclassified").sum()), b_n=int((dq.account_tier == "A").sum()))
     t_prior = m["main_prior"].term("log1p_prior_wins")
+    ctl_cmp = adjusted_compare(m["main_prior"], c.dq, "Like for like: every quote to a first-time buyer", {"log1p_prior_wins": 0.0},
+                               f"Like for like: every quote to a customer with {loyal_med:.0f} earlier wins", {"log1p_prior_wins": float(np.log1p(loyal_med))},
+                               t_prior["p_value"], a_n=len(first), b_n=len(loyal))
     rel = {t: r4(c.dp.loc[c.dp.account_tier == t, "rel_price"].mean()) for t in TIER_ORDER}
+    uncl_above = r2((rel["Unclassified"] - 1) * 100)
+    prio_below = r2((1 - rel["A"]) * 100)
     rec.update({
-        "claim": "Customers with a stronger relationship (higher account tier, more past wins) are won more often.",
+        "claim": "Customers with a stronger relationship (more past wins, higher account tier) are won more often.",
         "grain": "clean_quotes (decided)",
-        "grain_reason": "Account tier and prior wins are properties of the customer at the time of the quote.",
-        "population": f"{num(len(dq))} decided quotes; prior wins = won quotes of the same SAP customer created on an earlier day.",
-        "raw": {"title": "Key-account tier", **raw_cmp},
-        "controlled": {"title": "Model-adjusted: tier changed, price, size, product line and office kept as observed", **ctl_cmp,
-                        "method": "Tier coefficients from the quote-level logit (reference tier C; LR test for tier as a whole) and a second model adding log(1 + prior wins). Adjusted rates = average predicted win probability with every quote assigned to the tier."},
+        "grain_reason": "Account tier and earlier wins are properties of the customer at the time of the quote.",
+        "population": f"{num(len(dq))} decided quotes; earlier wins = won quotes of the same SAP customer created on an earlier day.",
+        "raw": {"title": "Key-account tier (today's classification)", **raw_cmp},
+        "controlled": {"title": "Like-for-like estimate: same price, size, product line, tier and office, different number of earlier wins", **ctl_cmp,
+                       "p_value_model": t_prior["p_value"],
+                       "method": "Quote-level logit with log(1 + earlier wins) added to price, size, product line, account tier and office. Rates = average predicted win probability with every quote set to 0 earlier wins vs the median of the 11+ group."},
         "chart": {
-            "raw": {"title": "Quote win rate by account tier", "bars": bars},
+            "raw": {"title": "Quote win rate by account tier (today's classification)", "bars": bars},
             "controlled": {"title": "Quote win rate by number of earlier wins with the same customer", "bars": pw_bars},
         },
         "stats": {
             "raw_test": chi2_test(dq, "account_tier", "won"),
             "logit_tier_vs_C": tier_terms,
             "lr_test_tier": tier_lr,
+            "tier_like_for_like": tier_cmp,
             "prior_wins_compare": prior_cmp,
             "logit_prior_wins": t_prior,
+            "median_prior_wins_in_11_plus_group": loyal_med,
             "mean_rel_price_by_tier": rel,
+            "unclassified_pct_above_usual_price": uncl_above,
+            "priority_pct_below_usual_price": prio_below,
             "prior_wins_test": chi2_test(dq, "pw", "won"),
         },
         "breakdowns": breakdowns(dq, dq.account_tier == "A", dq.account_tier == "Unclassified", "won", "A · Priority", "Unclassified"),
         "cannot_say": [
             "The account classification is today's; we do not know each customer's tier on the day of each quote.",
-            "Prior wins only count quotes in this extract (from 2023); older history is invisible.",
-            "Tier is partly a result of winning: customers become Priority accounts because they buy from us.",
+            "Earlier wins only count quotes in this extract (from 2023); older history is invisible.",
+            "Part of this runs the other way: customers become Priority accounts and pile up wins because they buy from us.",
         ],
-        "action": "Protect Priority accounts, and price unclassified customers at the same-part benchmark instead of a premium.",
+        "action": (f"Quote unclassified customers at the part's usual price, not above it: today they are quoted {uncl_above:.1f}% above it on average, "
+                   f"Priority accounts {prio_below:.1f}% below."),
     })
-    rec["headline"] = f"Confirmed: Priority accounts win {pct(raw_cmp['b']['win_rate'])}, unclassified {pct(raw_cmp['a']['win_rate'])}."
+    rec["headline"] = (f"Customers who already buy from us win more: {pct(prior_cmp['b']['win_rate'])} with 11+ earlier wins "
+                       f"vs {pct(prior_cmp['a']['win_rate'])} for first-time buyers.")
     rec["narrative"] = (
-        f"Priority (A) accounts win {pct(raw_cmp['b']['win_rate'])} of decided quotes; unclassified customers win {pct(raw_cmp['a']['win_rate'])}. "
-        f"Customers with 11+ earlier wins convert {pct(prior_cmp['b']['win_rate'])} against {pct(prior_cmp['a']['win_rate'])} for first-time buyers. "
-        f"Part of the gap is price: unclassified customers are quoted at {rel['Unclassified']:.3f}× the same-part median against {rel['A']:.3f}× for A accounts. "
-        f"With price and mix held as observed, the model still predicts {pct(ctl_cmp['b']['win_rate'])} for Priority and {pct(ctl_cmp['a']['win_rate'])} for unclassified accounts."
+        f"Customers with 11 or more earlier wins convert {pct(prior_cmp['b']['win_rate'])} of quotes; first-time buyers convert {pct(prior_cmp['a']['win_rate'])}. "
+        f"Priority (A) accounts win {pct(raw_cmp['b']['win_rate'])}, unclassified customers {pct(raw_cmp['a']['win_rate'])}. "
+        f"Part of the gap is price: unclassified customers are quoted {uncl_above:.1f}% above the part's usual price, Priority accounts {prio_below:.1f}% below it. "
+        f"Like for like (same price, size, product line and office), the history still matters: {pct(ctl_cmp['a']['win_rate'])} for a first-time buyer "
+        f"vs {pct(ctl_cmp['b']['win_rate'])} for a customer with {loyal_med:.0f} earlier wins."
     )
-    return finish(rec, "Confirmed", "Looks true")
+    verdict = judge(prior_cmp["p_value"], lower(prior_cmp["a"], prior_cmp["b"]), t_prior["p_value"], (t_prior["odds_ratio"] or 0) > 1)
+    return finish(rec, verdict, "Looks true")
 
 
 def h10(c: Ctx, m: dict, rec: dict) -> dict:
@@ -840,22 +925,23 @@ def h10(c: Ctx, m: dict, rec: dict) -> dict:
     lr_kam = lr_test(m["main"], m["main_kam"])
     share_multi = r4((c.q["n_sales_groups"] > 1).mean())
     worst, best = sg["mean"].idxmin(), sg["mean"].idxmax()
-    raw_cmp = compare(side(f"Lowest team ({worst})", dq[dq.sales_group == worst], "won"), side(f"Highest team ({best})", dq[dq.sales_group == best], "won"))
+    raw_cmp = compare(side("Lowest-scoring team", dq[dq.sales_group == worst], "won"), side("Highest-scoring team", dq[dq.sales_group == best], "won"))
     sgm = m["main_sg"]
     sg_terms = {t: sgm.term(t) for t in sgm.params.index if t.startswith("C(sales_group)")}
-    ctl_cmp = adjusted_compare(sgm, c.dq, f"Model: every quote handled by {worst}", {"sales_group": worst},
-                               f"Model: every quote handled by {best}", {"sales_group": best}, lr_sg["p_value"])
+    ctl_cmp = adjusted_compare(sgm, c.dq, "Like for like: lowest-scoring team", {"sales_group": worst},
+                               "Like for like: highest-scoring team", {"sales_group": best}, lr_sg["p_value"],
+                               a_n=int((dq.sales_group == worst).sum()), b_n=int((dq.sales_group == best).sum()))
     rec.update({
         "claim": "Win rates depend on who handles the quote.",
         "grain": "clean_quotes (decided); sales_group = most frequent group on the quote's lines",
-        "grain_reason": "There is no salesperson field. sales_group is the closest proxy, but it changes between lines on most quotes.",
+        "grain_reason": "There is no salesperson field. sales_group is the closest proxy, but it changes between lines on many quotes.",
         "population": f"{num(len(dq))} decided quotes across {sg.shape[0]} sales groups.",
-        "raw": {"title": "Sales group (team) win rates", **raw_cmp},
-        "controlled": {"title": "Model-adjusted: same two teams once price, size, product line, account and office are accounted for", **ctl_cmp,
-                       "method": "Likelihood-ratio test: quote-level logit with office (plant) vs with sales group in its place (each group belongs to one office, so this tests the extra team-within-office variation). Adjusted rates = average predicted win probability with every quote assigned to the team."},
+        "raw": {"title": "Sales team win rates (lowest vs highest)", **raw_cmp},
+        "controlled": {"title": "Like-for-like estimate: same two teams, same price, size, product line, account and office", **ctl_cmp,
+                       "method": "Likelihood-ratio test: quote-level logit with office (plant) vs with sales group in its place (each group belongs to one office, so this tests the extra team-within-office variation). Rates = average predicted win probability with every quote assigned to the team."},
         "chart": {
-            "raw": {"title": "Quote win rate by sales group", "bars": bucket_table(dq, "sales_group", "won", sorted(dq.sales_group.unique()))},
-            "controlled": {"title": "Quote win rate by key account manager (account-level, not quote handler)",
+            "raw": {"title": "Quote win rate by sales team", "bars": bucket_table(dq, "sales_group", "won", sorted(dq.sales_group.unique()))},
+            "controlled": {"title": "Quote win rate by key account manager (reflects the customers each KAM owns, not the quote handler)",
                            "bars": bucket_table(dq, "key_account_manager", "won", sorted(dq.key_account_manager.unique(), key=lambda s: (s == "No KAM", len(s), s)))},
         },
         "stats": {
@@ -872,46 +958,65 @@ def h10(c: Ctx, m: dict, rec: dict) -> dict:
         "breakdowns": {"a_label": "Team", "b_label": "", "service_package": seg_rate(dq, "service_package", "won"), "plant": seg_rate(dq, "plant", "won")},
         "cannot_say": [
             "The export has no salesperson ID, so individual performance cannot be measured at all.",
-            f"sales_group changes between lines on {pct(share_multi, 0)} of quotes, so it does not identify one owner per quote.",
-            "key_account_manager belongs to the customer group, not to the person who prepared the quote.",
+            f"The sales team changes between lines on {pct(share_multi, 0)} of quotes, so it does not identify one owner per quote.",
+            "Key account managers differ because each one owns different customers, not because of how they quote.",
         ],
-        "action": "Add the quote owner (salesperson ID) to the SAP/Salesforce export before judging individual performance.",
+        "action": "Do not use team or KAM win rates from this report in performance reviews. Ask Sales Ops to add the quote owner to the export.",
     })
-    rec["headline"] = f"Cannot test individuals: no salesperson ID; team differences are not significant after controls ({p_label(lr_sg['p_value'])})."
+    rec["headline"] = "Cannot test: there is no salesperson field, and team differences disappear once price, product and account are compared like for like."
     rec["narrative"] = (
-        f"There is no salesperson field in the data. The closest proxy, the {sg.shape[0]} sales groups, ranges from {pct(sg['mean'].min())} to {pct(sg['mean'].max())}, "
-        f"but once price, size, product line, account tier and office are in the model, adding sales group does not improve it ({p_label(lr_sg['p_value'])}). "
-        f"The group also changes between lines on {pct(share_multi, 0)} of quotes, so it is not a quote owner. Key account manager groups do differ "
-        f"({p_label(lr_kam['p_value'])}), but a KAM is tied to the customers they own, so that mixes the person with the accounts."
+        f"There is no salesperson field in the data. The closest proxy, the {sg.shape[0]} sales teams, ranges from {pct(sg['mean'].min())} to {pct(sg['mean'].max())}, "
+        f"but like for like (same price, size, product line, account and office) the lowest and highest teams come out at {pct(ctl_cmp['a']['win_rate'])} and "
+        f"{pct(ctl_cmp['b']['win_rate'])}, and the team adds nothing beyond the office ({p_label(lr_sg['p_value'])}). The team also changes between lines on "
+        f"{pct(share_multi, 0)} of quotes. Key account managers do differ, but that reflects the customers each KAM owns, not how they quote."
     )
-    return finish(rec, "Cannot test", "Looks true")
+    return finish(rec, CANNOT, "Looks true")
+
+
+def vs_usual(rel: float | None) -> str:
+    """'3.8% above' / '0.9% below' the part's usual price, from a relative price like 1.038."""
+    if rel is None:
+        return "n/a"
+    d = (rel - 1) * 100
+    return f"{abs(d):.1f}% {'above' if d >= 0 else 'below'}"
+
+
+NUM_WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 
 
 def h11(c: Ctx, m: dict, rec: dict) -> dict:
     dq, dp = c.dq, c.dp
     q_bars = bucket_table(dq, "service_package", "won", PKG_ORDER)
     l_bars = bucket_table(dp, "service_package", "won", PKG_ORDER)
-    raw_cmp = compare(side("GSD Compressors", dq[dq.service_package == COMP], "won"), side("All other product lines", dq[dq.service_package != COMP], "won"))
+    is_c = dq.service_package == COMP
+    raw_cmp = compare(side("GSD Compressors", dq[is_c], "won"), side("All other product lines", dq[~is_c], "won"))
     line_cmp = compare(side("Compressor part lines", dp[dp.service_package == COMP], "won"), side("Other part lines", dp[dp.service_package != COMP], "won"))
     t = m["main"].term("C(service_package, Treatment('GSD Spare Parts'))[T.GSD Compressors]")
-    ctl_cmp = adjusted_compare(m["main"], c.dq, "Model: every quote as a Compressor quote", {"service_package": COMP},
-                               "Model: every quote as a standard Spare Parts quote", {"service_package": "GSD Spare Parts"}, t["p_value"])
+    ctl_cmp = adjusted_compare(m["main"], c.dq, "Like for like: every quote as a Compressor quote", {"service_package": COMP},
+                               "Like for like: every quote as a standard Spare Parts quote", {"service_package": "GSD Spare Parts"}, t["p_value"],
+                               a_n=int(is_c.sum()), b_n=int((dq.service_package == "GSD Spare Parts").sum()))
     rel_c = r4(dp.loc[dp.service_package == COMP, "rel_price"].mean())
     rel_o = r4(dp.loc[dp.service_package != COMP, "rel_price"].mean())
-    by_plant = seg_contrast(dq, "plant", dq.service_package == COMP, dq.service_package != COMP, "won")
+    by_plant = seg_contrast(dq, "plant", is_c, ~is_c, "won")
+    lower_in = [r for r in by_plant if r["a_win_rate"] is not None and r["b_win_rate"] is not None and r["a_win_rate"] < r["b_win_rate"]]
+    narrowest = min(lower_in, key=lambda r: r["b_win_rate"] - r["a_win_rate"]) if lower_in else None
     comp_rej = dp[(dp.service_package == COMP) & (dp.outcome == "Lost")]["rejection_reason"].value_counts(normalize=True).round(4).to_dict()
     oth_rej = dp[(dp.service_package != COMP) & (dp.outcome == "Lost")]["rejection_reason"].value_counts(normalize=True).round(4).to_dict()
+    n_off = len(by_plant)
+    offices = (f"lower in all {NUM_WORDS.get(n_off, n_off)} offices" if len(lower_in) == n_off
+               else f"lower in {len(lower_in)} of {n_off} offices")
+    barely = (f", but barely in {narrowest['segment']} ({pct(narrowest['a_win_rate'])} vs {pct(narrowest['b_win_rate'])})" if narrowest else "")
     rec.update({
         "claim": "One product line loses no matter what we do.",
         "grain": "clean_quotes (decided) and clean_part_lines",
         "grain_reason": "Product line (service_package) is set per quote; line-level rates are shown as a cross-check.",
         "population": f"{num(len(dq))} decided quotes; {num(len(dp))} decided part lines.",
         "raw": {"title": "Compressors vs every other product line (quote level)", **raw_cmp},
-        "controlled": {"title": "Model-adjusted: product line changed, price, size, account and office kept as observed", **ctl_cmp, "odds_ratio_model": t["odds_ratio"], "p_value_model": t["p_value"],
-                        "method": "Compressor coefficient in the quote-level logit (reference: GSD Spare Parts). Adjusted rates = average predicted win probability with every quote assigned to the product line. Compressor parts are not priced higher than other parts, so price does not explain the gap."},
+        "controlled": {"title": "Like-for-like estimate: same price, size, account and office, different product line", **ctl_cmp, "odds_ratio_model": t["odds_ratio"], "p_value_model": t["p_value"],
+                        "method": "Compressor coefficient in the quote-level logit (reference: GSD Spare Parts). Rates = average predicted win probability with every quote assigned to the product line. Compressor parts are not priced higher than other parts, so price does not explain the gap."},
         "chart": {
             "raw": {"title": "Quote win rate by product line", "bars": q_bars},
-            "controlled": {"title": "Line win rate by product line", "bars": l_bars},
+            "controlled": {"title": "Part-line win rate by product line", "bars": l_bars},
         },
         "stats": {
             "raw_test": chi2_test(dq, "service_package", "won"),
@@ -919,43 +1024,53 @@ def h11(c: Ctx, m: dict, rec: dict) -> dict:
             "line_level_compare": line_cmp,
             "mean_rel_price_compressors": rel_c,
             "mean_rel_price_other": rel_o,
+            "compressor_pct_vs_usual_price": r2((rel_c - 1) * 100),
+            "other_pct_vs_usual_price": r2((rel_o - 1) * 100),
             "compressor_gap_by_plant": by_plant,
+            "offices": n_off,
+            "offices_where_compressors_win_less": len(lower_in),
+            "narrowest_office": narrowest,
             "lost_line_rejections_compressors": {str(k): v for k, v in comp_rej.items()},
             "lost_line_rejections_other": {str(k): v for k, v in oth_rej.items()},
-            "compressor_share_of_decided_quotes": r4((dq.service_package == COMP).mean()),
+            "compressor_quotes": int(is_c.sum()),
+            "compressor_share_of_decided_quotes": r4(is_c.mean()),
         },
         "breakdowns": {"a_label": "Compressors", "b_label": "Other lines", "service_package": seg_rate(dq, "service_package", "won"), "plant": by_plant},
         "cannot_say": [
             "The data shows that Compressors lose more, not why: competitor strength, part quality or customer base are not recorded.",
             "Compressor parts are only sold in this product line, so 'compressor parts' and 'compressor business' are the same group.",
         ],
-        "action": "Run a separate compressor review (competitor prices, lead times, customer list) instead of applying generic price cuts.",
+        "action": ("Do not cut compressor prices across the board. Send last quarter's lost compressor quotes to the Compressor product line manager"
+                   + (f", and ask office {narrowest['segment']}, where the gap is smallest, what it does differently." if narrowest else ".")),
     })
-    rec["headline"] = f"Confirmed: Compressors win {pct(raw_cmp['a']['win_rate'])} of quotes vs {pct(raw_cmp['b']['win_rate'])} elsewhere, in every office."
+    rec["headline"] = f"Confirmed: Compressor quotes win {pct(raw_cmp['a']['win_rate'])} vs {pct(raw_cmp['b']['win_rate'])} elsewhere, {offices}{barely}."
     rec["narrative"] = (
         f"GSD Compressors wins {pct(raw_cmp['a']['win_rate'])} of decided quotes against {pct(raw_cmp['b']['win_rate'])} for all other product lines "
-        f"({pct(line_cmp['a']['win_rate'])} vs {pct(line_cmp['b']['win_rate'])} at line level). It is not a pricing artefact: compressor parts are quoted at "
-        f"{rel_c:.3f}× the same-part median, the same as other parts ({rel_o:.3f}×). With all controls the odds of winning a compressor quote are "
-        f"{t['odds_ratio']:.2f}× those of a standard spare-parts quote ({p_label(t['p_value'])})."
+        f"({pct(line_cmp['a']['win_rate'])} vs {pct(line_cmp['b']['win_rate'])} counted per part line). It is not a pricing issue: compressor parts are quoted "
+        f"{vs_usual(rel_c)} the part's usual price, much like other parts ({vs_usual(rel_o)}). Like for like (same price, size, account and office), a compressor "
+        f"quote wins {pct(ctl_cmp['a']['win_rate'])} against {pct(ctl_cmp['b']['win_rate'])} for a standard spare-parts quote. The gap shows up in every office"
+        + (f", though it nearly closes in {narrowest['segment']} ({pct(narrowest['a_win_rate'])} vs {pct(narrowest['b_win_rate'])})." if narrowest else ".")
     )
-    return finish(rec, "Confirmed", "Looks true")
+    verdict = judge(raw_cmp["p_value"], lower(raw_cmp["a"], raw_cmp["b"]), t["p_value"], (t["odds_ratio"] or 1) < 1)
+    return finish(rec, verdict, "Looks true")
 
 
 def h12(c: Ctx, m: dict, rec: dict) -> dict:
+    SLOW_DAYS, PREMIUM, COMPLEX_FROM = 3, 1.10, 11
     d = c.dq_t.copy()
-    d["slow"] = (d["turnaround_days"] > 3).astype(int)
-    d["over"] = (d["mean_rel_price"] > 1.0).astype(int)
-    d["complex"] = (d["n_part_lines"] > 3).astype(int)
+    d["slow"] = (d["turnaround_days"] > SLOW_DAYS).astype(int)
+    d["over"] = (d["max_rel_price"] >= PREMIUM).astype(int)
+    d["complex"] = (d["n_part_lines"] >= COMPLEX_FROM).astype(int)
     d["n_risk"] = d[["slow", "over", "complex"]].sum(axis=1)
-    labels = {0: "0 risk factors", 1: "1 risk factor", 2: "2 risk factors", 3: "All 3 risk factors"}
+    labels = {0: "None of the three", 1: "One of the three", 2: "Two of the three", 3: "All three"}
     d["risk_label"] = d["n_risk"].map(labels)
     bars = bucket_table(d, "risk_label", "won", list(labels.values()))
     best = d[d.n_risk == 0]
     worst = d[d.n_risk == 3]
-    raw_cmp = compare(side("Slow + above-median price + complex", worst, "won"), side("Fast + fair price + simple", best, "won"))
+    raw_cmp = compare(side("Late + a line 10%+ above usual price + 11+ lines", worst, "won"), side("None of the three", best, "won"))
     combos = []
     for (s, o, cx), g in d.groupby(["slow", "over", "complex"]):
-        name = " + ".join([("slow" if s else "fast"), ("over-priced" if o else "fair price"), ("complex" if cx else "simple")])
+        name = " + ".join([("late" if s else "on time"), ("10%+ above usual price" if o else "usual price"), ("11+ lines" if cx else "up to 10 lines")])
         combos.append({"label": name, "n": int(len(g)), "win_rate": r4(g["won"].mean())})
     combos.sort(key=lambda r: -(r["win_rate"] or 0))
     add = fit_logit(f"won ~ slow + over + complex + {CONTROLS}", d)
@@ -963,46 +1078,56 @@ def h12(c: Ctx, m: dict, rec: dict) -> dict:
     lr = lr_test(add, full)
     restricted = fit_logit(f"won ~ {CONTROLS}", d)
     lr_joint = lr_test(restricted, add)
-    ctl_cmp = adjusted_compare(add, d, "Model: all 3 risk factors", {"slow": 1, "over": 1, "complex": 1},
-                               "Model: none of the 3", {"slow": 0, "over": 0, "complex": 0}, lr_joint["p_value"])
-    # predicted probability for best/worst profile from the additive model, at baseline mix
+    ctl_cmp = adjusted_compare(add, d, "Like for like: all three risks", {"slow": 1, "over": 1, "complex": 1},
+                               "Like for like: none of the three", {"slow": 0, "over": 0, "complex": 0}, lr_joint["p_value"],
+                               a_n=len(worst), b_n=len(best))
+    two_plus = r4((d.n_risk >= 2).mean())
     rec.update({
         "claim": "Losses come from combinations of factors that make each other worse.",
         "grain": "clean_quotes (decided, with request date, migration batch excluded)",
-        "grain_reason": "All three factors (turnaround, price premium, line count) are quote properties; turnaround is only known where the request date was logged.",
-        "population": f"{num(len(d))} decided quotes with a usable turnaround.",
-        "raw": {"title": "Best vs worst combination of speed, price and complexity", **raw_cmp},
-        "controlled": {"title": "Model-adjusted with product line, account and office held as observed", **ctl_cmp, "p_value_interaction": lr["p_value"],
-                        "method": "Additive logit (slow, over-priced, complex + product line, account tier, office). Adjusted rates switch all three factors on vs off for every quote. A full three-way interaction model is compared with the additive one by likelihood-ratio test on the 4 interaction terms."},
+        "grain_reason": "All three factors (speed, price, line count) are quote properties; speed is only known where the request date was logged.",
+        "population": (f"{num(len(d))} of {num(len(c.dq))} decided quotes ({pct(len(d) / len(c.dq))}): those with a logged request date, "
+                       f"excluding the 2025-09-12 migration batch."),
+        "raw": {"title": "All three risks vs none of them", **raw_cmp},
+        "controlled": {"title": "Like-for-like estimate: same product line, account and office", **ctl_cmp, "p_value_interaction": lr["p_value"],
+                        "method": "Additive logit (late, priced 10%+ above usual on at least one line, 11+ part lines, plus product line, account tier, office). Rates switch all three risks on vs off for every quote. A full three-way interaction model is compared with the additive one by likelihood-ratio test on the 4 interaction terms."},
         "chart": {
-            "raw": {"title": "Quote win rate by number of risk factors", "bars": bars},
-            "controlled": {"title": "All 8 combinations (slow = >3 days, over-priced = above same-part median, complex = >3 part lines)", "bars": combos},
+            "raw": {"title": "Quote win rate by number of risks", "bars": bars},
+            "controlled": {"title": "All 8 combinations (late = over 3 days, price = a line 10%+ above its usual price, 11+ part lines)", "bars": combos},
         },
         "stats": {
             "raw_test": chi2_test(d, "n_risk", "won"),
-            "definitions": {"slow_days_over": 3, "price_premium_over": 1.0, "complex_lines_over": 3},
+            "definitions": {"slow_days_over": SLOW_DAYS, "price_premium_at_least_pct": 10, "complex_lines_from": COMPLEX_FROM},
+            "quotes_by_number_of_risks": {str(k): int(v) for k, v in d["n_risk"].value_counts().sort_index().items()},
+            "share_with_two_or_more_risks": two_plus,
+            "timed_quotes": int(len(d)),
+            "decided_quotes": int(len(c.dq)),
             "additive_model": {k: add.term(k) for k in ["slow", "over", "complex"]},
             "lr_test_interactions": lr,
             "lr_test_three_factors_joint": lr_joint,
             "combinations": combos,
         },
-        "breakdowns": breakdowns(d, d.n_risk == 0, d.n_risk == 3, "won", "0 risk factors", "All 3"),
+        "breakdowns": breakdowns(d, d.n_risk == 0, d.n_risk == 3, "won", "None of the three", "All three"),
         "cannot_say": [
-            "Only quotes with a logged request date can be scored on speed, which is less than half of them.",
-            "The three cut-offs are simple rules of thumb (3 days, part median, 3 lines), not optimised thresholds.",
+            f"Speed is only known for {num(len(d))} of {num(len(c.dq))} decided quotes ({pct(len(d) / len(c.dq))}), those with a logged request date; the 2025-09-12 migration batch is left out because its dates are fake.",
+            "The three cut-offs (3 days, 10% above usual price, 11 lines) are simple rules of thumb, not optimised thresholds.",
         ],
-        "action": "Score every quote on the three risks before sending; anything with two or more gets a manager review.",
+        "action": ("A quote that is late (over 3 days), has a line 10%+ above its usual price, or has 11+ part lines gets a second look; "
+                   "two of the three means the office manager signs it off."),
     })
-    adds = lr["p_value"] is not None and lr["p_value"] >= 0.05
-    rec["headline"] = f"Risks stack: {pct(raw_cmp['b']['win_rate'])} with none of the three, {pct(raw_cmp['a']['win_rate'])} with all three."
+    adds = lr["p_value"] is not None and lr["p_value"] >= ALPHA
+    rec["headline"] = (f"Risks add up: {pct(raw_cmp['b']['win_rate'])} with none of the three, {pct(raw_cmp['a']['win_rate'])} with all three; "
+                       f"{pct(two_plus)} of quotes carry two or more.")
     rec["narrative"] = (
-        f"Quotes that are fast (0–3 days), at or below the same-part price and simple (3 lines or fewer) win {pct(raw_cmp['b']['win_rate'])}; quotes that are slow, "
-        f"above the part price and complex win {pct(raw_cmp['a']['win_rate'])}. "
-        + (f"The factors add up rather than amplify each other: the interaction terms add nothing ({p_label(lr['p_value'])}), so fixing any one of them helps on its own. "
-           if adds else f"The interaction terms are significant ({p_label(lr['p_value'])}), so the factors make each other worse. ")
-        + f"With product line and account held as observed, the model predicts {pct(ctl_cmp['b']['win_rate'])} with no risk factor and {pct(ctl_cmp['a']['win_rate'])} with all three."
+        f"Quotes sent within 3 days, at the part's usual price and with up to 10 part lines win {pct(raw_cmp['b']['win_rate'])}; quotes that are late, have a line "
+        f"10% or more above its usual price and have 11+ lines win {pct(raw_cmp['a']['win_rate'])}. "
+        + ("Each risk costs about the same whether or not the others are present, so fixing any one of them helps on its own. "
+           if adds else "The risks make each other worse when they come together. ")
+        + f"Like for like (same product line, account and office): {pct(ctl_cmp['b']['win_rate'])} with no risk and {pct(ctl_cmp['a']['win_rate'])} with all three. "
+        f"{pct(two_plus)} of quotes carry two or more risks."
     )
-    return finish(rec, "Confirmed", "Looks true")
+    verdict = judge(raw_cmp["p_value"], lower(raw_cmp["a"], raw_cmp["b"]), lr_joint["p_value"], lower(ctl_cmp["a"], ctl_cmp["b"]))
+    return finish(rec, verdict, "Looks true")
 
 
 def h13(c: Ctx, m: dict, rec: dict) -> dict:
@@ -1011,36 +1136,41 @@ def h13(c: Ctx, m: dict, rec: dict) -> dict:
     pk = dq.groupby("service_package")["won"].mean()
     raw_cmp = compare(side("GSD Compressors", dq[dq.service_package == COMP], "won"), side(f"Best package ({pk.idxmax()})", dq[dq.service_package == pk.idxmax()], "won"))
     pnc = nc.groupby("service_package")["won"].mean()
-    ctl_cmp = compare(side(f"Lowest non-compressor ({pnc.idxmin()})", nc[nc.service_package == pnc.idxmin()], "won"),
-                      side(f"Highest non-compressor ({pnc.idxmax()})", nc[nc.service_package == pnc.idxmax()], "won"))
+    z_cmp = compare(side(f"Lowest of the other three ({pnc.idxmin()})", nc[nc.service_package == pnc.idxmin()], "won"),
+                    side(f"Highest of the other three ({pnc.idxmax()})", nc[nc.service_package == pnc.idxmax()], "won"))
     ctest = chi2_test(nc, "service_package", "won")
+    ctl_cmp = {**z_cmp, "p_value": ctest["p_value"]}
     terms = {lvl: m["main"].term(f"C(service_package, Treatment('GSD Spare Parts'))[T.{lvl}]") for lvl in ["GSD Spare Parts Express", "GSD Service Package", COMP]}
+    lo, hi = r4(pnc.min()), r4(pnc.max())
     rec.update({
         "claim": "How the offer is packaged (spare parts, express, service package) changes the outcome.",
         "grain": "clean_quotes (decided)",
         "grain_reason": "The package is set per quote.",
         "population": f"{num(len(dq))} decided quotes.",
         "raw": {"title": "Spread across all four packages", **raw_cmp},
-        "controlled": {"title": "Spread across the three non-compressor packages", **ctl_cmp, "p_value_test": ctest["p_value"],
-                        "method": "Chi-square across the three non-compressor packages, and package terms in the quote-level logit (reference GSD Spare Parts)."},
+        "controlled": {"title": "Spread across the three packages other than Compressors", **ctl_cmp, "p_value_test": ctest["p_value"],
+                        "method": "Chi-square across the three non-compressor packages (the p-value shown); the two-proportion z-test of lowest vs highest is kept in the statistics. Package terms in the quote-level logit (reference GSD Spare Parts) as a cross-check."},
         "chart": {
             "raw": {"title": "Quote win rate by package (all)", "bars": bucket_table(dq, "service_package", "won", PKG_ORDER)},
             "controlled": {"title": "Quote win rate by package, Compressors removed", "bars": bucket_table(nc, "service_package", "won", PKG_ORDER[:3])},
         },
-        "stats": {"raw_test": chi2_test(dq, "service_package", "won"), "controlled_test": ctest, "logit_package_terms": terms},
+        "stats": {"raw_test": chi2_test(dq, "service_package", "won"), "controlled_test": ctest,
+                  "lowest_vs_highest_other_z_test": {k: z_cmp.get(k) for k in ("test", "gap_pp", "z", "p_value")},
+                  "other_packages_min_rate": lo, "other_packages_max_rate": hi, "logit_package_terms": terms},
         "breakdowns": {"a_label": "", "b_label": "", "service_package": seg_rate(dq, "service_package", "won"), "plant": seg_rate(nc, "plant", "won")},
         "cannot_say": [
             "Package is not assigned at random: the office and the customer's request decide it, so this is not an A/B test of packaging.",
         ],
-        "action": "Keep packaging decisions customer-led; packaging is not a lever for win rate outside Compressors.",
+        "action": "Keep offering whichever package the customer asks for; changing the package will not change the win rate. Compressors are handled under H11.",
     })
-    rec["headline"] = f"Myth outside Compressors: the three other packages win within {ppt(ctl_cmp['gap_pp'])} of each other."
+    rec["headline"] = f"Only the Compressor package wins less; the other three win the same ({pct(lo)}–{pct(hi)})."
     rec["narrative"] = (
         f"Across all four packages, win rates range from {pct(raw_cmp['a']['win_rate'])} (Compressors) to {pct(raw_cmp['b']['win_rate'])}, which makes packaging look important. "
-        f"The whole spread comes from Compressors (H11). Spare Parts, Spare Parts Express and Service Package win within {ppt(ctl_cmp['gap_pp'])} of each other "
-        f"({p_label(ctest['p_value'])})."
+        f"The whole spread comes from Compressors (H11). Spare Parts, Spare Parts Express and Service Package all win between {pct(lo)} and {pct(hi)}, "
+        f"a difference that could easily be chance ({p_label(ctest['p_value'])})."
     )
-    return finish(rec, "Myth / Confounded", "Looks true")
+    verdict = judge(raw_cmp["p_value"], lower(raw_cmp["a"], raw_cmp["b"]), ctest["p_value"], lower(z_cmp["a"], z_cmp["b"]))
+    return finish(rec, verdict, "Looks true")
 
 
 def h14(c: Ctx, m: dict, rec: dict) -> dict:
@@ -1056,7 +1186,7 @@ def h14(c: Ctx, m: dict, rec: dict) -> dict:
         "grain_reason": "Stock is held per part and sales office; charges are excluded from the join.",
         "population": f"{num(len(dp))} decided part lines.",
         "raw": {"title": "Stock status today (snapshot)", **raw_cmp},
-        "controlled": {"title": "Same comparison outside Compressors, with price and office controls", **ctl_cmp, "odds_ratio_model": t["odds_ratio"], "p_value_model": t["p_value"],
+        "controlled": {"title": "Same comparison outside Compressors", **ctl_cmp, "odds_ratio_model": t["odds_ratio"], "p_value_model": t["p_value"],
                         "method": "Line-level logit with stock status, same-part price premium, product line and office (quote-clustered errors)."},
         "chart": {
             "raw": {"title": "Line win rate by stock status (2026-11-15 snapshot)", "bars": bucket_table(dp, "stock_status", "won", order)},
@@ -1070,18 +1200,18 @@ def h14(c: Ctx, m: dict, rec: dict) -> dict:
         },
         "breakdowns": breakdowns(dp, dp.stock_status == order[0], dp.stock_status == order[2], "won", "In stock", "Not in stock table"),
         "cannot_say": [
-            f"stock.csv is a single snapshot from {c.data.hygiene['stock']['snapshot_dates'][0]}, taken after every quote was decided. Stock today says little about stock on the quote date (look-ahead bias).",
+            f"stock.csv is a single snapshot from {c.data.hygiene['stock']['snapshot_dates'][0]}, taken after every quote was decided. It shows stock today, not stock on the day we quoted.",
             "Winning an order can itself empty or refill the shelf, so the direction of cause is unclear.",
         ],
-        "action": "Start keeping a monthly stock history per part and office; until then, treat this result as a hint, not evidence.",
+        "action": "Ask Sales Ops for a monthly stock snapshot per part and office. Nothing changes in quoting yet.",
     })
-    rec["headline"] = f"Weak hint only: stocked parts win {pct(raw_cmp['b']['win_rate'])} vs {pct(raw_cmp['a']['win_rate'])}, but stock data is from after the fact."
+    rec["headline"] = f"Cannot test: stocked parts win {pct(raw_cmp['b']['win_rate'])} vs {pct(raw_cmp['a']['win_rate'])}, but the stock file shows stock today, not on the day we quoted."
     rec["narrative"] = (
         f"Lines for parts in stock today win {pct(raw_cmp['b']['win_rate'])}; parts not in the stock table win {pct(raw_cmp['a']['win_rate'])}, a {ppt(raw_cmp['gap_pp'])} gap. "
         f"The stock file is one snapshot from {c.data.hygiene['stock']['snapshot_dates'][0]}, after all these quotes were decided, so it cannot show whether the part "
         f"was on the shelf when we quoted. Treat the gap as a reason to collect stock history, not as proof."
     )
-    return finish(rec, "Cannot test", "Looks true")
+    return finish(rec, CANNOT, "Looks true")
 
 
 def h15(c: Ctx, m: dict, rec: dict) -> dict:
@@ -1097,7 +1227,7 @@ def h15(c: Ctx, m: dict, rec: dict) -> dict:
     exp_cmp = compare(side("GSD Spare Parts Express", dq[dq.service_package == "GSD Spare Parts Express"], "won"), side("GSD Spare Parts (standard)", dq[dq.service_package == "GSD Spare Parts"], "won"))
     rec.update({
         "claim": "Long delivery times lose quotes.",
-        "grain": "Not testable directly — no quoted lead-time column. Proxies at quote and line level.",
+        "grain": "Not testable directly: no quoted lead-time column. Proxies at quote and line level.",
         "grain_reason": "The export has no promised delivery date or lead time on the quote.",
         "population": f"{num(len(lost_q))} Closed Lost quotes; {num(len(lost_lines))} part lines on them.",
         "raw": {"title": "How often 'delivery' is given as the loss reason",
@@ -1124,9 +1254,9 @@ def h15(c: Ctx, m: dict, rec: dict) -> dict:
                        "plant": seg_rate(lost_q.assign(d=(lost_q.loss_reason == "Delivery time or location").astype(int)), "plant", "d")},
         "cannot_say": [
             "No quoted lead time or promised delivery date exists in the export, so delivery speed cannot be linked to outcomes.",
-            "Loss reasons are picked by the salesperson after the fact (survivorship bias) and half of them are blank or 'not defined'.",
+            "Loss reasons are picked by the salesperson after the fact, so they record what the salesperson believes, not what the customer said; half of them are blank or 'not defined'.",
         ],
-        "action": "Add the promised delivery date to every quote so the next analysis can test this belief properly.",
+        "action": "From Monday, write the promised delivery date on every quote, and ask Sales Ops to include it in the export.",
     })
     rec["headline"] = f"Cannot test: no lead-time data. Delivery is the stated reason on {pct(deliv_q)} of lost quotes."
     rec["narrative"] = (
@@ -1134,7 +1264,7 @@ def h15(c: Ctx, m: dict, rec: dict) -> dict:
         f"on {pct(deliv_q)} of Closed Lost quotes, and SAP code Y2 'Delivery time too long' sits on {pct(y2)} of lost part lines. The express product line wins "
         f"{pct(exp_cmp['a']['win_rate'])} against {pct(exp_cmp['b']['win_rate'])} for standard spare parts, which does not suggest delivery speed decides many deals."
     )
-    return finish(rec, "Cannot test", "Cannot test")
+    return finish(rec, CANNOT, "Cannot test")
 
 
 def h16(c: Ctx, m: dict, rec: dict) -> dict:
@@ -1202,15 +1332,16 @@ def h16(c: Ctx, m: dict, rec: dict) -> dict:
             "Whether an 'Expired' quote was a real purchase that went elsewhere or a price check cannot be told apart.",
             "Loss reasons are optional and filled in after the fact; half of Closed Lost quotes have none.",
         ],
-        "action": "Make the loss reason mandatory when closing a quote and close stale follow-ups as 'No decision', not 'Lost'.",
+        "action": "Make the loss reason mandatory when closing a quote as Closed Lost, and close stale follow-ups as 'Inactive', not 'Closed Lost'.",
     })
-    rec["headline"] = f"Confirmed: {num(abandoned)} closed quotes never reached a decision, and {pct(soft / len(lost))} of 'Lost' are expired or budget quotes."
+    rec["headline"] = (f"Partly confirmed: {num(abandoned)} quotes ended with no decision and are not counted as losses here; "
+                       f"half of Closed Lost have no reason, so the rest cannot be judged.")
     rec["narrative"] = (
         f"{num(abandoned)} closed quotes ({pct(abandoned / closed_non_won)} of closed non-won quotes) are Inactive, closed follow-ups or Cancelled: no purchase decision was made. "
         f"Inside Closed Lost, {pct(expired / len(lost))} simply expired and {pct(budget / len(lost))} were budget quotes, together {pct(soft / len(lost))}, and "
         f"{pct(undefined / len(lost))} have no usable reason. Counting abandoned quotes as losses would drop the win rate from {pct(c.baseline)} to {pct(wr_incl)}."
     )
-    return finish(rec, "Confirmed", "Looks true")
+    return finish(rec, PARTLY, "Looks true")
 
 
 HANDLERS = {"H1": h1, "H2": h2, "H3": h3, "H4": h4, "H5": h5, "H6": h6, "H7": h7, "H8": h8,
@@ -1223,64 +1354,71 @@ HANDLERS = {"H1": h1, "H2": h2, "H3": h3, "H4": h4, "H5": h5, "H6": h6, "H7": h7
 
 def data_traps(h: dict) -> list[dict]:
     d = h["dates"]
+    o = h["outcomes"]
     return [
+        {"id": "outcomes", "title": "What counts as won or lost", "severity": "critical",
+         "what": f"Nine statuses across SAP and Salesforce. {num(o['abandoned'])} closed quotes never reached a decision and {num(o['open'])} are still open.",
+         "fix": f"Won = Closed Won, Invoiced, PO Received ({num(o['won'])}). Lost = Closed Lost ({num(o['lost'])}). Win rate = won / (won + lost) = {pct(o['decided_win_rate'], 2)}; abandoned and open quotes are left out. {num(o['won_quotes_with_unconverted_lines'])} won quotes were only partly ordered.",
+         "numbers": o},
         {"id": "fanout", "title": "Join fan-out", "severity": "critical",
-         "what": f"Joining quote lines to vessels and installed equipment on IMO number turns {num(h['fanout']['rows_before'])} lines into {num(h['fanout']['rows_after'])} rows ({h['fanout']['multiplier']}×).",
-         "fix": "Equipment joined only on equipment_number (1:1); ship-level counts aggregated per IMO before joining quotes. Two tables: clean_quotes and clean_part_lines.",
+         "what": f"Joining quote lines to ships and their equipment on the IMO number copies every line about four times: {num(h['fanout']['rows_before'])} lines become {num(h['fanout']['rows_after'])} rows ({h['fanout']['multiplier']}×).",
+         "fix": "Equipment joined only on equipment_number (one row per line); ship-level counts summed per IMO before joining quotes. Two tables: one row per quote and one row per part line.",
          "numbers": h["fanout"]},
-        {"id": "duplicates", "title": "Duplicate lines", "severity": "medium",
-         "what": f"{h['duplicates']['exact_duplicate_rows']} exact duplicate (quotation_number, line_item) rows.",
-         "fix": f"Dropped: {num(h['duplicates']['rows_before'])} → {num(h['duplicates']['rows_after'])} lines.",
-         "numbers": h["duplicates"]},
-        {"id": "net_value", "title": "Missing line values", "severity": "medium",
-         "what": f"{num(h['net_value']['missing_raw_rows'])} lines have no net_value_eur ({num(h['net_value']['missing_after_dedup'])} after de-duplication).",
-         "fix": "Recomputed as quantity × net_price_eur; the rule reproduces every populated value exactly.",
-         "numbers": h["net_value"]},
+        {"id": "migration", "title": "SAP migration batch", "severity": "critical",
+         "what": f"{num(d['migration_quotes'])} quotes ({num(d['migration_lines'])} lines) carry creation date {d['migration_date']}: valid-to before creation on {num(d['valid_to_before_creation_lines'])} lines, order before creation on {num(d['order_before_creation_lines'])}, turnarounds up to {d['max_turnaround_days_all']} days. All turnarounds over 30 days come from this date.",
+         "fix": f"Flagged and left out of every speed and time analysis; {d['order_after_extract_lines']} lines with an order date after the {d['extract_date']} extract also flagged.",
+         "numbers": d},
         {"id": "charges", "title": "Charges posing as parts", "severity": "high",
          "what": f"FREIGHT, HANDLING and DOC appear as materials on {num(h['charges']['charge_lines'])} lines.",
-         "fix": f"Flagged as charges and excluded from part counts, pricing and stock joins; {num(h['stock']['part_materials_found_in_stock_table'])} of {num(h['stock']['materials_incl_charges_quoted'])} quoted materials then match stock.",
+         "fix": f"Flagged as charges and left out of part counts, pricing and stock; {num(h['stock']['part_materials_found_in_stock_table'])} of {num(h['stock']['materials_incl_charges_quoted'])} quoted materials then match stock.",
          "numbers": {**h["charges"], **{k: h["stock"][k] for k in ("part_materials_found_in_stock_table", "materials_incl_charges_quoted")}}},
         {"id": "customers", "title": "Customer name variants", "severity": "high",
          "what": f"{h['customers']['raw_name_variants']} spellings of {h['customers']['master_records']} SAP customers (upper case, 'LIMITED.' vs 'Ltd.', 'AS' vs 'A/S').",
-         "fix": f"Resolved by rules into mappings/customer_entity_map.json; {h['customers']['ambiguous_strings']} ambiguous string resolved per quote from the vessel's ship manager ({h['customers']['ambiguous_quotes_reassigned_by_vessel_manager']} of {h['customers']['ambiguous_quotes']} quotes reassigned).",
+         "fix": f"Resolved by rules to one name per SAP customer; {h['customers']['ambiguous_strings']} ambiguous name resolved per quote from the ship's manager ({h['customers']['ambiguous_quotes_reassigned_by_vessel_manager']} of {h['customers']['ambiguous_quotes']} quotes reassigned).",
          "numbers": h["customers"]},
-        {"id": "migration", "title": "SAP migration batch", "severity": "critical",
-         "what": f"{num(d['migration_quotes'])} quotes ({num(d['migration_lines'])} lines) carry creation date {d['migration_date']}: valid-to before creation on {num(d['valid_to_before_creation_lines'])} lines, order before creation on {num(d['order_before_creation_lines'])}, turnarounds up to {d['max_turnaround_days_all']} days. All turnarounds over 30 days come from this date.",
-         "fix": f"Flagged and excluded from time and turnaround analyses; {d['order_after_extract_lines']} lines with an order date after the {d['extract_date']} extract also flagged.",
-         "numbers": d},
-        {"id": "outcomes", "title": "What counts as won or lost", "severity": "critical",
-         "what": f"Nine statuses across SAP and Salesforce. {num(h['outcomes']['abandoned'])} closed quotes never reached a decision and {num(h['outcomes']['open'])} are still open.",
-         "fix": f"Won = Closed Won, Invoiced, PO Received ({num(h['outcomes']['won'])}). Lost = Closed Lost ({num(h['outcomes']['lost'])}). Decided win rate = {pct(h['outcomes']['decided_win_rate'], 2)}. {num(h['outcomes']['won_quotes_with_unconverted_lines'])} won quotes were only partly ordered.",
-         "numbers": h["outcomes"]},
+        {"id": "duplicates", "title": "Duplicate lines", "severity": "medium",
+         "what": f"{h['duplicates']['exact_duplicate_rows']} exact duplicate lines (same quote and line number).",
+         "fix": f"Dropped: {num(h['duplicates']['rows_before'])} → {num(h['duplicates']['rows_after'])} lines.",
+         "numbers": h["duplicates"]},
+        {"id": "net_value", "title": "Missing line values", "severity": "medium",
+         "what": f"{num(h['net_value']['missing_raw_rows'])} lines have no net value ({num(h['net_value']['missing_after_dedup'])} after de-duplication).",
+         "fix": "Recomputed as quantity × net price; the rule reproduces every populated value exactly.",
+         "numbers": h["net_value"]},
     ]
 
 
 def build_playbook(H: dict) -> list[dict]:
-    h1s, h3s = H["H1"], H["H3"]
+    h1s, h3, h6, h11, h4 = H["H1"]["stats"], H["H3"], H["H6"], H["H11"], H["H4"]["stats"]
+    groups = [g["group"] for g in h4["below_expectation_groups"]]
+    narrow = h11["stats"].get("narrowest_office")
     return [
-        {"rank": 1, "lever": "Price to the same-part benchmark", "refs": ["H1", "H2", "H9"],
-         "do": "Show the part's usual price next to every line in the quote tool; any line more than 10% above it needs a reason before sending.",
-         "evidence": f"Lowest-priced fifth of lines wins {pct(h1s['controlled']['b']['win_rate'])}, highest-priced fifth {pct(h1s['controlled']['a']['win_rate'])}.",
+        {"rank": 1, "lever": "Quote at the part's usual price", "refs": ["H1", "H2", "H9"],
+         "do": ("Give every office a list of each part's usual price (the median price we have quoted for that part, across all offices). "
+                "Any line more than 10% above it needs a reason before the quote goes out."),
+         "evidence": (f"Like for like, a quote at the usual price wins {pct(h1s['like_for_like_quote_at_usual_price'])}; "
+                      f"the same quote 10% above it wins {pct(h1s['like_for_like_quote_10pct_above'])}."),
          "owner": "Sales office manager"},
         {"rank": 2, "lever": "Answer within 3 days", "refs": ["H3", "H12"],
-         "do": "Track request-to-quote days per office each week; escalate anything open for more than 6 days.",
-         "evidence": f"0–3 days wins {pct(h3s['raw']['b']['win_rate'])}; 11–30 days wins {pct(h3s['raw']['a']['win_rate'])}.",
+         "do": "Each morning, list open requests older than 3 days; anything older than 6 days goes to the office manager.",
+         "evidence": f"Quotes answered in 0–3 days win {pct(h3['raw']['b']['win_rate'])}; after 11–30 days, {pct(h3['raw']['a']['win_rate'])}.",
          "owner": "Sales office manager"},
-        {"rank": 3, "lever": "Give complex quotes an owner", "refs": ["H6", "H12"],
-         "do": "Quotes with more than 10 part lines get a named owner and a follow-up call within a week.",
-         "evidence": f"1-line quotes win {pct(H['H6']['raw']['b']['win_rate'])}; 11+ lines win {pct(H['H6']['raw']['a']['win_rate'])}.",
+        {"rank": 3, "lever": "Give big quotes an owner", "refs": ["H6", "H8", "H12"],
+         "do": "Quotes with 11+ part lines get a named owner and a follow-up call within a week. Try it in one office for a quarter and compare.",
+         "evidence": f"1-line quotes win {pct(h6['raw']['b']['win_rate'])}; 11+ lines win {pct(h6['raw']['a']['win_rate'])}.",
          "owner": "Team lead"},
-        {"rank": 4, "lever": "Run a compressor review", "refs": ["H11", "H5", "H13"],
-         "do": "Look at compressor competitors, prices and lead times separately; stop drawing conclusions about 'copyable parts' or 'packages' from compressor results.",
-         "evidence": f"Compressors win {pct(H['H11']['raw']['a']['win_rate'])} vs {pct(H['H11']['raw']['b']['win_rate'])} for other lines, in every office.",
+        {"rank": 4, "lever": "Review the Compressor line", "refs": ["H11", "H5", "H13"],
+         "do": ("Do not cut compressor prices across the board. The Compressor product line manager reviews last quarter's lost compressor quotes"
+                + (f" and asks office {narrow['segment']}, where the gap is smallest, what it does differently." if narrow else ".")),
+         "evidence": f"Compressor quotes win {pct(h11['raw']['a']['win_rate'])} vs {pct(h11['raw']['b']['win_rate'])} for other lines.",
          "owner": "Product line manager, Compressors"},
-        {"rank": 5, "lever": "Work the account watch-list", "refs": ["H4", "H9"],
-         "do": "Review the accounts that win far below expectation with their key account manager before quoting them again.",
-         "evidence": f"{H['H4']['stats']['accounts_sig_below']} accounts win significantly less than price and mix predict.",
+        {"rank": 5, "lever": "Talk to the customers who rarely order", "refs": ["H4", "H9"],
+         "do": ("Go through these customer groups with their key account managers: " + "; ".join(groups).rstrip(".") + ". "
+                "Are we a price check for them, and should we keep quoting at full effort?"),
+         "evidence": f"{h4['accounts_sig_below']} accounts in {h4['customer_groups_on_list']} groups win far less than similar quotes usually do.",
          "owner": "Key account managers"},
         {"rank": 6, "lever": "Fix the data we decide on", "refs": ["H10", "H14", "H15", "H16"],
-         "do": "Add quote owner and promised delivery date to the export, keep monthly stock history, and make the loss reason mandatory.",
-         "evidence": f"{pct(H['H16']['stats']['no_reason_share'])} of Closed Lost quotes have no usable reason; no salesperson or lead-time field exists.",
+         "do": "Ask Sales Ops to add the quote owner and promised delivery date to the export, keep a monthly stock snapshot, and make the loss reason mandatory.",
+         "evidence": f"{pct(H['H16']['stats']['no_reason_share'])} of Closed Lost quotes have no usable reason; there is no salesperson or delivery-time field.",
          "owner": "Sales operations"},
     ]
 
@@ -1345,16 +1483,20 @@ def apply_narratives(out: dict, cache) -> None:
     out["meta"]["narratives_grounded"] = used
 
 
-def executive_summary(H: dict, base: float, n_dec: int) -> str:
+def executive_summary(H: dict, base: float, line_base: float, n_dec: int) -> str:
     counts = pd.Series([h["verdict"] for h in H.values()]).value_counts()
-    n_conf, n_myth, n_cant = (int(counts.get(k, 0)) for k in ("Confirmed", "Myth / Confounded", "Cannot test"))
+    n = {k: int(counts.get(k, 0)) for k in (CONFIRMED, PARTLY, WRONG_CAUSE, NOT_SUPPORTED, CANNOT)}
+    ids = lambda v: ", ".join(h for h, r in H.items() if r["verdict"] == v)
+    h1s = H["H1"]["stats"]
     return (
-        f"Across {num(n_dec)} decided quotes we win {pct(base)}. {n_conf} of the {len(H)} beliefs are confirmed; the strongest are price relative to the same part "
-        f"({pct(H['H1']['controlled']['b']['win_rate'])} vs {pct(H['H1']['controlled']['a']['win_rate'])}), speed of answer "
-        f"({pct(H['H3']['raw']['b']['win_rate'])} within 0–3 days vs {pct(H['H3']['raw']['a']['win_rate'])} after 11–30), the number of lines on a quote, and the "
-        f"Compressor product line ({pct(H['H11']['raw']['a']['win_rate'])} vs {pct(H['H11']['raw']['b']['win_rate'])}). {n_myth} popular beliefs are myths once "
-        f"Compressors and line count are accounted for: copyable parts, portfolio coverage, quote size in euros and packaging. {n_cant} cannot be tested with this export "
-        f"(individual salespeople, stock at quote time, delivery lead time)."
+        f"Across {num(n_dec)} decided quotes we win {pct(base)} of quotes ({pct(line_base)} counted per part line). "
+        f"Of the {len(H)} beliefs, {n[CONFIRMED]} are confirmed, {n[PARTLY]} partly confirmed, {n[WRONG_CAUSE]} show a real gap with the wrong explanation "
+        f"({ids(WRONG_CAUSE)}) and {n[CANNOT]} cannot be tested with this export ({ids(CANNOT)}). "
+        f"The clearest patterns: a quote at the part's usual price wins {pct(h1s['like_for_like_quote_at_usual_price'])} against "
+        f"{pct(h1s['like_for_like_quote_10pct_above'])} at 10% above it; quotes answered in 0–3 days win {pct(H['H3']['raw']['b']['win_rate'])} against "
+        f"{pct(H['H3']['raw']['a']['win_rate'])} after 11–30 days; quotes with many lines win less; and Compressor quotes win "
+        f"{pct(H['H11']['raw']['a']['win_rate'])} against {pct(H['H11']['raw']['b']['win_rate'])} for other lines. "
+        f"These are patterns in past quotes, not proof that changing one thing will change the result; the suggested trials are how to find out."
     )
 
 
@@ -1388,9 +1530,9 @@ def evaluate(data: CleanData | None = None, narrative_cache_override=None) -> di
             "verdict_counts": {str(k): int(v) for k, v in verdict_counts.items()},
             "outcome_definition": "Decided win rate = Won (Closed Won, Invoiced, PO Received) / (Won + Closed Lost). Abandoned and open quotes are excluded from the denominator.",
             "ai_provenance": {
-                "part_taxonomy": "mappings/part_taxonomy.json — 29 part families classified by Claude (claude-opus-5-5); Pydantic-validated.",
-                "customer_entity_map": "mappings/customer_entity_map.json — 469 raw names resolved by deterministic rules; 1 ambiguous string resolved per quote from vessel data.",
-                "narratives": "mappings/narrative_cache.json — Claude-written copy, accepted only if every number passes the grounding check.",
+                "part_taxonomy": "Claude sorted the 29 part families by how easy they are to copy; the result is checked against a fixed schema and stored with the code, so every run uses the same list.",
+                "customer_entity_map": "The 469 customer name spellings were matched to 240 SAP customers by fixed rules, not by AI; one ambiguous name is settled per quote from the ship's manager.",
+                "narratives": "Claude drafted the headlines and explanations. Every number in them was checked automatically against the analysis; text that failed the check was replaced by fixed templates.",
             },
         },
         "pillars": PILLARS,
@@ -1411,20 +1553,25 @@ def evaluate(data: CleanData | None = None, narrative_cache_override=None) -> di
         },
         "playbook": build_playbook(H),
     }
-    out["executive_summary"] = executive_summary(H, c.baseline, len(c.dq))
+    out["executive_summary"] = executive_summary(H, c.baseline, c.line_baseline, len(c.dq))
     facts = {"baseline": c.baseline, "hypotheses": [facts_for(h) for h in hyp_list]}
     out["meta"]["facts_hash"] = facts_hash(facts)
     cache = narrative_cache_override if narrative_cache_override is not None else load_narrative_cache(out["meta"]["facts_hash"])
     apply_narratives(out, cache)
     out["_facts"] = facts
+    usual = c.p.groupby("material_number").agg(
+        description=("material_description", "first"), usual_price_eur=("net_price_eur", "median"), lines_quoted=("net_price_eur", "size"))
+    out["_usual_price"] = usual.reset_index().sort_values("material_number")
     return out
 
 
 def write_outputs(out: dict) -> None:
     ensure_dirs()
-    payload = {k: v for k, v in out.items() if k != "_facts"}
+    payload = {k: v for k, v in out.items() if not k.startswith("_")}
     write_json(OUTPUTS_DIR / "findings.json", payload)
     write_json(OUTPUTS_DIR / "narrative_facts.json", out["_facts"])
+    if "_usual_price" in out:
+        out["_usual_price"].round({"usual_price_eur": 2}).to_csv(OUTPUTS_DIR / "usual_price_by_part.csv", index=False, encoding="utf-8", lineterminator="\n")
     from .brief import write_brief
 
     write_brief(payload)

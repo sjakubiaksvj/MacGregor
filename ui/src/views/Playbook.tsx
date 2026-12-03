@@ -18,14 +18,15 @@ function RefButton({ id, onOpen }: { id: string; onOpen: (id: string) => void })
 }
 
 export function Playbook({ onOpen }: { onOpen: (id: string) => void }) {
-  const myths = F.hypotheses.filter((h) => h.tone === "myth");
+  const wrongCause = F.hypotheses.filter((h) => h.tone === "myth");
   return (
     <div className="pt-10 pb-6 sm:pt-14">
       <p className="font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase">For regional sales managers</p>
       <h1 className="mt-3 font-serif text-[40px] leading-[1.05] font-medium text-navy sm:text-[48px]">Sales Manager Action Playbook</h1>
       <p className="mt-3 max-w-[64ch] text-[16px] leading-7 text-ink-2">
-        Six levers ranked by the size and reliability of the effect. Each one is a habit a sales office can change without new systems, except the last,
-        which fixes the data the next audit will need.
+        Six actions, ranked by how large and how clear the pattern behind them is. Each one is a habit a sales office can change without new systems,
+        except the last, which fixes the data the next audit will need. They come from patterns in past quotes, so treat the first ones as trials and
+        check the win rate after a quarter.
       </p>
 
       <ol className="mt-10 space-y-4" data-testid="playbook">
@@ -58,12 +59,13 @@ export function Playbook({ onOpen }: { onOpen: (id: string) => void }) {
       </ol>
 
       <section className="mt-14 border-t-2 border-navy pt-5">
-        <h2 className="font-serif text-[27px] font-medium text-navy">Stop spending effort on</h2>
+        <h2 className="font-serif text-[27px] font-medium text-navy">Real pattern, wrong explanation</h2>
         <p className="mt-2 max-w-[64ch] text-[14.5px] leading-6 text-ink-2">
-          These beliefs look true in a pivot table but disappear once the Compressor product line and line count are held fixed.
+          The gap in the pivot table is real, but it comes from something else: the Compressor product line or the number of lines on a quote. Acting on
+          the belief itself would not move the win rate.
         </p>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {myths.map((h) => (
+          {wrongCause.map((h) => (
             <Card key={h.id} className="p-5">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-[16px] font-semibold text-ink">{h.business_title}</h3>
@@ -71,7 +73,7 @@ export function Playbook({ onOpen }: { onOpen: (id: string) => void }) {
               </div>
               <p className="mt-2 text-[14px] leading-6 text-ink-2">{h.action}</p>
               <button type="button" onClick={() => onOpen(h.id)} className="mt-3 cursor-pointer text-xs font-medium text-steel hover:underline">
-                Why it is a myth
+                What really explains it
               </button>
             </Card>
           ))}

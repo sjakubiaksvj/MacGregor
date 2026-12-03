@@ -3,6 +3,7 @@ import { IconArrow } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { VerdictChip } from "@/components/VerdictChip";
+import { num } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Hypothesis, Mode } from "@/types";
 
@@ -12,6 +13,14 @@ const STRIPE: Record<string, string> = {
   partial: "bg-steel",
   cannot: "bg-fog",
 };
+
+/** Footer: what one row of the comparison is, and who is left out, in plain words. */
+function footerNote(h: Hypothesis, mode: Mode): string {
+  const grain = h.chart[mode].grain === "line" ? "Counted per part line" : "Counted per quote";
+  const timed = h.stats.timed_quotes as number | undefined;
+  if ((h.id === "H3" || h.id === "H12") && timed) return `${grain} · ${num(timed)} quotes with a logged request date; the migration batch is left out`;
+  return grain;
+}
 
 export function BeliefCard({ h, mode, onOpen }: { h: Hypothesis; mode: Mode; onOpen: (id: string) => void }) {
   const c = mode === "raw" ? h.raw : h.controlled;
@@ -32,7 +41,7 @@ export function BeliefCard({ h, mode, onOpen }: { h: Hypothesis; mode: Mode; onO
 
         <div className="mt-5 border-t border-line pt-4">
           <p className="mb-3 text-[11px] font-medium tracking-[0.06em] text-ink-3 uppercase">
-            {mode === "raw" ? "What the pivot table shows" : "After controls"}
+            {mode === "raw" ? "What the pivot table shows" : c.adjusted ? "Like-for-like estimate" : "Fairer comparison"}
             <span className="ml-1.5 tracking-normal normal-case">· {c.title}</span>
           </p>
           <Comparison c={c} />
@@ -43,7 +52,7 @@ export function BeliefCard({ h, mode, onOpen }: { h: Hypothesis; mode: Mode; onO
         </p>
       </div>
       <div className="flex items-center justify-between border-t border-line px-5 py-2.5">
-        <span className="truncate pr-3 text-xs text-ink-3">{h.grain.split(";")[0].split(" (")[0]}</span>
+        <span className="pr-3 text-xs text-ink-3">{footerNote(h, mode)}</span>
         <Button variant="ghost" size="sm" onClick={() => onOpen(h.id)} aria-label={`Open analysis: ${h.business_title}`}>
           Open analysis <IconArrow />
         </Button>

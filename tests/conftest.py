@@ -27,7 +27,7 @@ def result(data):
 @pytest.fixture(scope="session")
 def findings(result):
     """What findings.json contains (round-tripped through JSON like the UI sees it)."""
-    payload = {k: v for k, v in result.items() if k != "_facts"}
+    payload = {k: v for k, v in result.items() if not k.startswith("_")}  # same rule as write_outputs
     return json.loads(json.dumps(payload, ensure_ascii=False, allow_nan=False))
 
 

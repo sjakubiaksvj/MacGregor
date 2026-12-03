@@ -28,7 +28,7 @@ function ChartPanel({ h, view, active }: { h: Hypothesis; view: Mode; active: bo
       <div className="p-4">
         <div className="mb-1 flex items-center justify-between gap-3">
           <span className="font-mono text-[11px] tracking-[0.06em] text-ink-3 uppercase">
-            {view === "raw" ? "Sales intuition · raw view" : "Controlled statistical reality"}
+            {view === "raw" ? "Simple pivot" : "Like-for-like comparison"}
           </span>
           {active && <span className="hidden font-mono text-[10.5px] whitespace-nowrap text-navy sm:inline">shown on cards</span>}
         </div>
@@ -89,7 +89,7 @@ export function BeliefDrawer({ id, mode, onClose }: { id: string | null; mode: M
                       <VerdictChip h={h} mode="raw" />
                       <span className="text-ink-3" aria-hidden="true">→</span>
                       <VerdictChip h={h} mode="controlled" />
-                      {h.flips && <span className="font-mono text-[11px] text-cargo-ink">flips under controls</span>}
+                      {h.flips && <span className="font-mono text-[11px] text-cargo-ink">the gap is real, the explanation is not</span>}
                     </div>
                   </header>
 
@@ -98,8 +98,8 @@ export function BeliefDrawer({ id, mode, onClose }: { id: string | null; mode: M
                     <p className="mt-2 text-[15px] leading-7 text-ink-2">{h.narrative}</p>
                     <p className="mt-3 font-mono text-[10.5px] text-ink-3">
                       {h.narrative_source === "claude-cache"
-                        ? "Copy written by Claude; every number passed the grounding check against findings.json."
-                        : "Deterministic template copy generated from findings.json."}
+                        ? "Text drafted by AI (Claude). Every number in it was checked automatically against the analysis."
+                        : "Text generated from the analysis by fixed templates."}
                     </p>
                   </div>
 
@@ -123,8 +123,15 @@ export function BeliefDrawer({ id, mode, onClose }: { id: string | null; mode: M
                     </ul>
                   </Section>
 
-                  <Section title="How it was tested">
-                    <dl className="grid gap-3 text-[14px] leading-6">
+                  <Section title="Does it hold in every product line and office?">
+                    <BreakdownTables bd={h.breakdowns} />
+                  </Section>
+
+                  <details className="group border-t border-line pt-5" data-testid="analyst-details">
+                    <summary className="cursor-pointer font-mono text-[11px] font-medium tracking-[0.08em] text-steel uppercase select-none hover:underline">
+                      For analysts: how it was tested, and every statistic
+                    </summary>
+                    <dl className="mt-4 grid gap-3 text-[14px] leading-6">
                       <div>
                         <dt className="text-xs text-ink-3">Why sales believe it</dt>
                         <dd className="text-ink-2">{h.why_sales_believe}</dd>
@@ -145,20 +152,15 @@ export function BeliefDrawer({ id, mode, onClose }: { id: string | null; mode: M
                       </div>
                       {h.controlled.method && (
                         <div>
-                          <dt className="text-xs text-ink-3">Controlled method</dt>
+                          <dt className="text-xs text-ink-3">Like-for-like method</dt>
                           <dd className="text-ink-2">{h.controlled.method}</dd>
                         </div>
                       )}
                     </dl>
-                  </Section>
-
-                  <Section title="Does it hold in every product line and office?">
-                    <BreakdownTables bd={h.breakdowns} />
-                  </Section>
-
-                  <Section title="Statistics">
-                    <StatsPanel stats={h.stats} />
-                  </Section>
+                    <div className="mt-5">
+                      <StatsPanel stats={h.stats} />
+                    </div>
+                  </details>
                 </div>
               </div>
             </>

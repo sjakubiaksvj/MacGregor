@@ -59,11 +59,11 @@ export default function App() {
       if (m === mode) return;
       setMode(m);
       if (m === "controlled") {
-        toast("Controlled Statistical Reality", {
-          description: `${FLIPPED.length} beliefs flip from 'looks true' to myth once controls are applied: ${FLIPPED.map((id) => HYP[id].business_title).join(", ")}.`,
+        toast("Like-for-like comparison", {
+          description: `${FLIPPED.length} beliefs show a real gap with the wrong explanation once similar quotes are compared: ${FLIPPED.map((id) => HYP[id].business_title).join(", ")}.`,
         });
       } else {
-        toast("Sales Intuition (Raw View)", { description: "What a simple pivot table of the export shows, before any controls." });
+        toast("Simple pivot", { description: "What a simple pivot table of the export shows, before comparing like with like." });
       }
     },
     [mode],

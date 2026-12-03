@@ -4,7 +4,7 @@
     python qa/browser_qa.py                 # writes qa/screenshots/*.png, exits 1 on any failure
 
 Checks: zero console errors and page errors, no network requests, the reality switch
-flips H5/H7/H8/H13, the analysis drawer opens with charts, Ctrl+K search finds a belief
+flips H5/H8/H13, the analysis drawer opens with charts, Ctrl+K search finds a belief
 by its Ref, hash deep links work, and the three views render on desktop and mobile.
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ from playwright.sync_api import expect, sync_playwright  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 HTML = ROOT / "MacGregor-Quote-Audit.html"
 SHOTS = ROOT / "qa" / "screenshots"
-FLIPS = ("H5", "H7", "H8", "H13")
+FLIPS = ("H5", "H8", "H13")
 
 
 def main() -> int:
@@ -44,14 +44,14 @@ def main() -> int:
 
         # --- reality switch -----------------------------------------------------------
         for hid in FLIPS:
-            expect(page.get_by_test_id(f"card-{hid}")).to_contain_text("Myth")
+            expect(page.get_by_test_id(f"card-{hid}")).to_contain_text("Real gap, wrong cause")
         counts = page.get_by_test_id("reality-counts")
         page.get_by_test_id("reality-switch").click()
         page.wait_for_timeout(900)
         for hid in FLIPS:
             expect(page.get_by_test_id(f"card-{hid}")).to_contain_text("Pivot says")
-            expect(page.get_by_test_id(f"card-{hid}")).not_to_contain_text("Myth / Confounded")
-        expect(counts).to_contain_text("Look true")
+            expect(page.get_by_test_id(f"card-{hid}")).not_to_contain_text("Real gap, wrong cause")
+        expect(counts).to_contain_text("Pivot says true")
         page.screenshot(path=SHOTS / "02-findings-raw.png", full_page=False)
         page.get_by_test_id("pillar-product").scroll_into_view_if_needed()
         page.wait_for_timeout(300)
@@ -73,6 +73,7 @@ def main() -> int:
         if "#/findings/H5" not in page.url:
             problems.append(f"drawer did not set hash: {page.url}")
         page.screenshot(path=SHOTS / "05-drawer-H5.png", full_page=False)
+        drawer.get_by_test_id("analyst-details").locator("summary").click()
         drawer.locator("[data-vaul-no-drag]").evaluate("el => el.scrollTo(0, el.scrollHeight)")
         page.wait_for_timeout(300)
         page.screenshot(path=SHOTS / "06-drawer-H5-stats.png", full_page=False)

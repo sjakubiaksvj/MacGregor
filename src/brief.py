@@ -45,19 +45,20 @@ def write_brief(f: dict) -> str:
         f"- {m['outcome_definition']}",
         "- Grains: `clean_quotes` (one row per quotation_number) and `clean_part_lines` (deduplicated part lines, charges removed). No flat table.",
         "",
-        "## 2. Data hygiene (six traps)",
+        "## 2. Data hygiene (outcome definition, join fan-out and five more traps)",
         "",
         "| Trap | What we found | What we did |",
         "|---|---|---|",
     ]
     for t in f["data_traps"]:
         L.append(f"| {t['title']} | {t['what']} | {t['fix']} |")
-    L += ["", "## 3. Verdicts at a glance", "", "| Ref | Business title | Raw view | Verdict | Key comparison | Effect | p |", "|---|---|---|---|---|---:|---|"]
+    L += ["", "## 3. Verdicts at a glance", "", "| Ref | Business title | Simple pivot | Verdict | Key comparison | Effect | p |", "|---|---|---|---|---|---:|---|"]
     for x in f["hypotheses"]:
         c = x["controlled"]
         a, b = c.get("a", {}), c.get("b", {})
         comp = f"{a.get('label', '')}: {_pct(a.get('win_rate'))} vs {b.get('label', '')}: {_pct(b.get('win_rate'))}"
-        p = c.get("p_value") or c.get("p_value_model") or c.get("p_value_test") or c.get("p_value_interaction")
+        # "is not None", not "or": a p-value of 0.0 is a real (very strong) result, not a missing one
+        p = next((c[k] for k in ("p_value", "p_value_model", "p_value_test", "p_value_interaction") if c.get(k) is not None), None)
         L.append(f"| {x['id']} | {x['business_title']} | {x['raw_verdict']} | **{x['verdict']}** | {comp} | {_pp(c.get('gap_pp'))} | {p_label(p) if p is not None else '—'} |")
     L += ["", "## 4. Belief by belief", ""]
     for x in f["hypotheses"]:
@@ -72,7 +73,7 @@ def write_brief(f: dict) -> str:
             f"**Naive sales view — {r['title']}:** {r['a']['label']} {_pct(r['a']['win_rate'])} (n={r['a']['n']:,}) vs {r['b']['label']} {_pct(r['b']['win_rate'])} (n={r['b']['n']:,})"
             + (f"; gap {_pp(r.get('gap_pp'))}, {p_label(r.get('p_value'))}." if r.get("p_value") is not None else "."),
             "",
-            f"**Controlled reality — {c['title']}:** {c['a']['label']} {_pct(c['a']['win_rate'])} (n={c['a']['n']:,}) vs {c['b']['label']} {_pct(c['b']['win_rate'])} (n={c['b']['n']:,})"
+            f"**Like-for-like — {c['title']}:** {c['a']['label']} {_pct(c['a']['win_rate'])} (n={c['a']['n']:,}) vs {c['b']['label']} {_pct(c['b']['win_rate'])} (n={c['b']['n']:,})"
             + (f"; gap {_pp(c.get('gap_pp'))}." if c.get("gap_pp") is not None else "."),
             f"Method: {c.get('method', '')}",
             "",

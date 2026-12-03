@@ -1,11 +1,11 @@
 import NumberFlow from "@number-flow/react";
 import { BeliefCard } from "@/components/BeliefCard";
-import { counts, F } from "@/data";
-import { num } from "@/lib/format";
+import { F, HYP, MODE_LABEL, verdictCounts } from "@/data";
+import { num, pct } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Mode } from "@/types";
 
-const PCT = { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 } as const;
+const ONE_DP = { minimumFractionDigits: 1, maximumFractionDigits: 1 } as const;
 
 function Stat({ label, children, note, className }: { label: string; children: React.ReactNode; note?: string; className?: string }) {
   return (
@@ -19,7 +19,8 @@ function Stat({ label, children, note, className }: { label: string; children: R
 
 export function Findings({ mode, onOpen, onMode }: { mode: Mode; onOpen: (id: string) => void; onMode: (m: Mode) => void }) {
   const m = F.meta;
-  const c = counts(mode);
+  const c = verdictCounts();
+  const s16 = HYP.H16.stats as Record<string, number>;
   return (
     <>
       <section className="pt-10 pb-10 sm:pt-14">
@@ -36,27 +37,32 @@ export function Findings({ mode, onOpen, onMode }: { mode: Mode; onOpen: (id: st
               {F.executive_summary}
             </p>
             <p className="mt-4 text-[13.5px] leading-6 text-ink-3">
-              Every belief is shown twice. <strong className="font-semibold text-ink-2">Sales Intuition</strong> is what a simple pivot table of the export
-              suggests. <strong className="font-semibold text-ink-2">Controlled Statistical Reality</strong> holds price, product line, account and office
-              fixed.{" "}
+              Every belief is shown twice. <strong className="font-semibold text-ink-2">{MODE_LABEL.raw}</strong> is what a simple pivot table of the export
+              suggests. <strong className="font-semibold text-ink-2">{MODE_LABEL.controlled}</strong> compares quotes that are alike in price, size, product line,
+              account and office, so one factor is not blamed for another.{" "}
               <button type="button" className="cursor-pointer font-medium text-steel underline-offset-4 hover:underline" onClick={() => onMode(mode === "raw" ? "controlled" : "raw")}>
-                {mode === "raw" ? "Show the controlled view" : "Show the raw view"}
+                {mode === "raw" ? "Show the like-for-like comparison" : "Show the simple pivot"}
               </button>
             </p>
           </div>
           <div className="grid grid-cols-2 self-start rounded-[3px] border border-line bg-card [&>*:nth-child(-n+2)]:border-b [&>*:nth-child(odd)]:border-r [&>*]:border-line">
-            <Stat label="Decided win rate" note={`${num(m.won_quotes)} won of ${num(m.decided_quotes)} decided`}>
-              <NumberFlow value={m.baseline_win_rate} format={PCT} locales="en-US" />
+            <Stat
+              label="Win rate (won ÷ won + lost)"
+              note={`${num(m.won_quotes)} won of ${num(m.decided_quotes)} decided. ${num(s16.abandoned)} abandoned and ${num(s16.open)} open quotes are left out; counting abandoned as lost would give ${pct(s16.win_rate_if_abandoned_counted_as_lost)}.`}
+            >
+              <NumberFlow value={Number((m.baseline_win_rate * 100).toFixed(1))} format={ONE_DP} suffix="%" locales="en-US" />
             </Stat>
-            <Stat label={mode === "raw" ? "Beliefs that look true" : "Beliefs confirmed"} note={`of ${m.n_hypotheses} tested`}>
-              <NumberFlow value={c.holds} />
-            </Stat>
-            <Stat label="Myths once controlled" note="flip from 'looks true'">
-              <span className={c.myths ? "text-cargo-ink" : undefined}>
-                <NumberFlow value={c.myths} />
+            <Stat label="Beliefs confirmed" note={`of ${m.n_hypotheses} tested${c.partly ? `, plus ${c.partly} partly confirmed` : ""}`}>
+              <span className="text-forest">
+                <NumberFlow value={c.confirmed} />
               </span>
             </Stat>
-            <Stat label="Cannot test with this export" note="missing fields, not missing effort">
+            <Stat label="Real gap, wrong cause" note="the pattern is real, the explanation sales gives is not">
+              <span className={c.wrongCause ? "text-cargo-ink" : undefined}>
+                <NumberFlow value={c.wrongCause} />
+              </span>
+            </Stat>
+            <Stat label="Cannot test with this export" note="the export lacks the fields">
               <NumberFlow value={c.cannot} />
             </Stat>
           </div>
@@ -81,7 +87,8 @@ export function Findings({ mode, onOpen, onMode }: { mode: Mode; onOpen: (id: st
         {F.pillars.map((p, i) => {
           const hs = F.hypotheses.filter((h) => h.pillar === p.id);
           const confirmed = hs.filter((h) => h.tone === "driver").length;
-          const myths = hs.filter((h) => h.tone === "myth").length;
+          const wrong = hs.filter((h) => h.tone === "myth").length;
+          const cannot = hs.filter((h) => h.tone === "cannot").length;
           return (
             <section key={p.id} id={`pillar-${p.id}`} className="scroll-mt-32 border-t-2 border-navy pt-5" data-testid={`pillar-${p.id}`}>
               <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
@@ -90,7 +97,7 @@ export function Findings({ mode, onOpen, onMode }: { mode: Mode; onOpen: (id: st
                   <h2 className="mt-1.5 font-serif text-[27px] leading-tight font-medium text-navy">{p.title}</h2>
                   <p className="mt-2 text-[14px] leading-6 text-ink-2">{p.blurb}</p>
                   <p className="mt-3 text-xs text-ink-3">
-                    {hs.length} beliefs · {confirmed} confirmed{myths ? ` · ${myths} myth${myths > 1 ? "s" : ""}` : ""}
+                    {hs.length} beliefs · {confirmed} confirmed{wrong ? ` · ${wrong} wrong cause` : ""}{cannot ? ` · ${cannot} cannot test` : ""}
                   </p>
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">

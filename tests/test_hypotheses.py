@@ -5,7 +5,7 @@ import pytest
 
 from src.evaluate_hypotheses import PILLARS
 
-VERDICTS = {"Confirmed", "Partly true", "Myth / Confounded", "Refuted", "Cannot test"}
+VERDICTS = {"Confirmed", "Partly confirmed", "Real gap, wrong cause", "Not supported", "Cannot test"}
 REQUIRED = {
     "id", "ref", "pillar", "business_title", "belief", "claim", "grain", "population",
     "raw", "controlled", "chart", "stats", "breakdowns", "cannot_say", "action",
@@ -46,9 +46,33 @@ def test_baseline_matches_definition(findings):
     assert m["won_quotes"] == 5_335
 
 
-def test_raw_vs_controlled_flips_are_the_four_myths(findings):
+def test_raw_vs_controlled_flips_are_the_wrong_cause_beliefs(findings):
     flips = sorted((h["id"] for h in findings["hypotheses"] if h["flips"]), key=lambda s: int(s[1:]))
-    assert flips == ["H5", "H7", "H8", "H13"]
+    assert flips == ["H5", "H8", "H13"]
+
+
+def test_verdict_counts(findings):
+    assert findings["meta"]["verdict_counts"] == {
+        "Confirmed": 8, "Partly confirmed": 1, "Real gap, wrong cause": 3, "Cannot test": 4,
+    }
+
+
+@pytest.mark.parametrize("hid", [f"H{i}" for i in range(1, 17)])
+def test_like_for_like_sides_carry_real_group_sizes(hyp, hid):
+    """A like-for-like estimate shows each group's real size, and separately how many quotes the model used."""
+    c = hyp[hid]["controlled"]
+    if c.get("adjusted"):
+        assert c["model_n"] in (13_262, 5_662)
+        assert c["a"]["n"] < c["model_n"] and c["b"]["n"] < c["model_n"]
+
+
+def test_one_verdict_rule(hyp):
+    """Every testable belief uses the same threshold: Confirmed needs p < 0.05 in the like-for-like view."""
+    for h in hyp.values():
+        if h["verdict"] == "Confirmed" and h["id"] != "H4":
+            c = h["controlled"]
+            p = next(c[k] for k in ("p_value", "p_value_model") if c.get(k) is not None)
+            assert p < 0.05, h["id"]
 
 
 # --- the substantive findings -------------------------------------------------
@@ -76,7 +100,7 @@ def test_h3_speed(hyp):
 
 def test_h5_copyability_is_a_myth_outside_compressors(hyp):
     s = hyp["H5"]["stats"]
-    assert hyp["H5"]["verdict"] == "Myth / Confounded"
+    assert hyp["H5"]["verdict"] == "Real gap, wrong cause"
     assert s["bottom5_all_compressor_share"] == 1.0
     assert s["logit_low_vs_medium_nc"]["p_value"] > 0.05
     assert s["logit_high_vs_medium_nc"]["p_value"] > 0.05
@@ -87,6 +111,7 @@ def test_h7_portfolio_gap_is_compressor_confounding(hyp):
     assert s["share_three_type_ships_with_air_compressor"] == 1.0
     assert s["logit_eq3_raw"]["p_value"] < 1e-6
     assert s["logit_eq3_controlled"]["p_value"] > 0.05
+    assert hyp["H7"]["verdict"] == "Cannot test"  # we only see MacGregor equipment on each ship
 
 
 def test_h8_value_effect_vanishes_with_line_count(hyp):
@@ -103,6 +128,9 @@ def test_h6_line_count_survives_controls(hyp):
 
 def test_h9_tier_and_relationship(hyp):
     s = hyp["H9"]["stats"]
+    c = hyp["H9"]["controlled"]
+    assert c["a"]["n"] == 699 and c["b"]["n"] == 7_030
+    assert c["b"]["win_rate"] > c["a"]["win_rate"] and c["p_value"] < 1e-6
     assert s["lr_test_tier"]["p_value"] < 1e-6
     assert s["mean_rel_price_by_tier"]["Unclassified"] > s["mean_rel_price_by_tier"]["A"]
 
@@ -124,12 +152,18 @@ def test_h11_compressor_gap_not_price(hyp):
 
 def test_h12_risks_add_not_multiply(hyp):
     s = hyp["H12"]["stats"]
+    assert s["definitions"] == {"slow_days_over": 3, "price_premium_at_least_pct": 10, "complex_lines_from": 11}
+    assert s["timed_quotes"] == 5_662
     assert s["lr_test_interactions"]["p_value"] > 0.05
     assert s["lr_test_three_factors_joint"]["p_value"] < 1e-6
 
 
 def test_h13_packaging_flat_outside_compressors(hyp):
-    assert hyp["H13"]["stats"]["controlled_test"]["p_value"] > 0.05
+    h = hyp["H13"]
+    assert h["stats"]["controlled_test"]["p_value"] > 0.05
+    # the card shows the same p-value the text quotes (chi-square across the three packages)
+    assert h["controlled"]["p_value"] == h["stats"]["controlled_test"]["p_value"]
+    assert h["verdict"] == "Real gap, wrong cause"
 
 
 def test_h14_h15_flagged_untestable(hyp):
@@ -142,6 +176,7 @@ def test_h16_abandoned_quotes_separated(hyp):
     s = hyp["H16"]["stats"]
     assert s["abandoned"] == 1_411
     assert s["win_rate_if_abandoned_counted_as_lost"] < s["decided_win_rate"]
+    assert hyp["H16"]["verdict"] == "Partly confirmed"
 
 
 # --- breakdowns, models, playbook ------------------------------------------

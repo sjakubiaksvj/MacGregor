@@ -48,7 +48,7 @@ export function CommandMenu({ open, onOpenChange, mode, onBelief, onView, onPill
               <kbd className="rounded-[3px] border border-line px-1.5 py-0.5 font-mono text-[10.5px] text-ink-3">Esc</kbd>
             </div>
             <Command.List className="max-h-[60vh] overflow-y-auto p-1.5">
-              <Command.Empty className="px-3 py-6 text-center text-sm text-ink-3">No match. Try “price”, “H8” or “myth”.</Command.Empty>
+              <Command.Empty className="px-3 py-6 text-center text-sm text-ink-3">No match. Try “price”, “H8” or “wrong cause”.</Command.Empty>
               <Command.Group heading="Beliefs">
                 {F.hypotheses.map((h) => (
                   <Command.Item
@@ -76,12 +76,12 @@ export function CommandMenu({ open, onOpenChange, mode, onBelief, onView, onPill
                   Data Trust &amp; Hygiene
                 </Command.Item>
                 <Command.Item
-                  value={`Switch to ${mode === "raw" ? "Controlled Statistical Reality" : "Sales Intuition (Raw View)"}`}
+                  value={`Switch to ${mode === "raw" ? "Like-for-like comparison" : "Simple pivot"}`}
                   keywords={["toggle", "raw", "controlled", "reality", "intuition"]}
                   onSelect={() => run(onToggleMode)}
                   className={itemCls}
                 >
-                  Switch to {mode === "raw" ? "Controlled Statistical Reality" : "Sales Intuition (Raw View)"}
+                  Switch to {mode === "raw" ? "Like-for-like comparison" : "Simple pivot"}
                 </Command.Item>
               </Command.Group>
               <Command.Group heading="Business pillars">

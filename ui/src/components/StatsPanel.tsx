@@ -33,7 +33,7 @@ function testLine(v: Record<string, unknown>): string {
     case "Spearman":
       return `ρ = ${v.rho}, n = ${num(v.n as number)}, ${p}`;
     case "two-proportion z":
-      return `gap ${v.gap_pp} pp, z = ${v.z}, ${p}`;
+      return `difference ${Math.abs(Number(v.gap_pp)).toFixed(1)} points, z = ${v.z}, ${p}`;
     default:
       return p;
   }

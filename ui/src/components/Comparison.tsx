@@ -1,9 +1,10 @@
 import NumberFlow from "@number-flow/react";
 import { cn } from "@/lib/utils";
-import { num, pLabel, pp } from "@/lib/format";
+import { num, patternLabel, pLabel, pp } from "@/lib/format";
 import type { Comparison as Cmp, Side } from "@/types";
 
-const PCT = { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 } as const;
+/** Rounded to one decimal before animating, so the card shows exactly what the text says (no banker's-rounding drift). */
+const ONE_DP = { minimumFractionDigits: 1, maximumFractionDigits: 1 } as const;
 
 function scaleMax(c: Cmp) {
   const m = Math.max(c.a.win_rate ?? 0, c.b.win_rate ?? 0, 0.5);
@@ -18,7 +19,7 @@ function Row({ side, max, strong }: { side: Side; max: number; strong: boolean }
         <span className="line-clamp-2">{side.label}</span>
       </div>
       <div className={cn("text-right text-[20px] leading-none font-semibold text-ink", !strong && "text-ink-2")}>
-        {v === null || v === undefined ? "—" : <NumberFlow value={v} format={PCT} locales="en-US" />}
+        {v === null || v === undefined ? "—" : <NumberFlow value={Number((v * 100).toFixed(1))} format={ONE_DP} suffix="%" locales="en-US" />}
       </div>
       <div className="col-span-2 flex items-center gap-2">
         <div className="relative h-[6px] flex-1 bg-wash" aria-hidden="true">
@@ -38,16 +39,24 @@ function Row({ side, max, strong }: { side: Side; max: number; strong: boolean }
 /** Two-row comparison used on cards; NumberFlow animates the values when the reality switch flips. */
 export function Comparison({ c, className }: { c: Cmp; className?: string }) {
   const max = scaleMax(c);
-  const p = c.p_value ?? c.p_value_model ?? c.p_value_interaction ?? null;
+  const p = c.p_value ?? c.p_value_model ?? c.p_value_test ?? c.p_value_interaction ?? null;
   const aHigher = (c.a.win_rate ?? 0) >= (c.b.win_rate ?? 0);
   return (
     <div className={cn("space-y-3", className)}>
       <Row side={c.a} max={max} strong={aHigher} />
       <Row side={c.b} max={max} strong={!aHigher} />
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-ink-3">
-        {c.gap_pp !== null && c.gap_pp !== undefined && <span>Gap {pp(c.gap_pp)}</span>}
-        {p !== null && <span>{pLabel(p)}</span>}
-        {c.adjusted && <span className="text-steel">model-adjusted</span>}
+        {c.gap_pp !== null && c.gap_pp !== undefined && <span>Difference {pp(c.gap_pp)}</span>}
+        {p !== null && (
+          <span title={pLabel(p)} className={p < 0.05 ? "text-ink-2" : undefined}>
+            {patternLabel(p)}
+          </span>
+        )}
+        {c.adjusted && (
+          <span className="text-steel">
+            Like-for-like estimate{c.model_n ? ` from ${num(c.model_n)} quotes` : ""}
+          </span>
+        )}
       </div>
     </div>
   );

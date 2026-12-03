@@ -1,104 +1,104 @@
 {
   "version": "2026-12-03",
-  "generated_by": "claude-opus-5-5, written in-session in Claude Code from outputs/narrative_facts.json (no API key on the build machine; `python run_pipeline.py --refresh-ai` regenerates it through the API)",
-  "facts_hash": "27968d5d10299ad0",
-  "executive_summary": "We win 40.2% of 13,262 decided quotes. Nine of the sixteen sales beliefs hold up, four are myths once the Compressor product line and line count are accounted for, and three cannot be tested with this export. The levers a sales manager controls are price against the same part (44.4% for the lowest-priced fifth vs 25.1% for the highest) and speed (42.7% when answered in 0–3 days vs 22.2% after 11–30 days). The largest single problem is the Compressor line, which wins 31.7% against 42.7% elsewhere at the same relative price.",
+  "generated_by": "claude-opus-5-5, drafted in-session in Claude Code from outputs/narrative_facts.json (no API key on the build machine; `python run_pipeline.py --refresh-ai` regenerates it through the Anthropic API)",
+  "facts_hash": "1683add8b1c45c8f",
+  "executive_summary": "Across 13,262 decided quotes we win 40.2% of quotes (33.8% counted per part line). Of the 16 beliefs, 8 are confirmed, 1 partly confirmed, 3 show a real gap with the wrong explanation (H5, H8, H13) and 4 cannot be tested with this export (H7, H10, H14, H15). The clearest patterns: a quote at the part's usual price wins 40.3% against 33.7% at 10% above it; quotes answered in 0–3 days win 42.7% against 22.2% after 11–30 days; quotes with many lines win less; and Compressor quotes win 31.7% against 42.7% for other lines. These are patterns in past quotes, not proof that changing one thing will change the result; the suggested trials are how to find out.",
   "items": [
     {
       "id": "H1",
-      "headline": "Price against the same part is the strongest lever: 44.4% vs 25.1%.",
-      "narrative": "Sales feel they lose on price, yet a raw euro comparison barely shows it (31.6% vs 35.3%), because expensive lines are simply different parts. Compare each line with what we usually charge for that exact part and the picture is clear: the lowest-priced fifth wins 44.4%, the highest-priced fifth 25.1% (p < 0.0001). With line count, value, product line, account and office held fixed, every 10 points of premium multiplies the odds of winning by 0.75.",
+      "headline": "Price matters once you compare each line with the part's usual price: the fifth of lines priced lowest against it is ordered 44.4% of the time, the fifth priced highest 25.1%.",
+      "narrative": "Sales say we lose on price. Raw euro prices hide it: the most expensive fifth of lines is ordered 31.6% of the time against 35.3% for the cheapest. Compare each line with what we usually charge for the same part and the gap is 19.4 points: 44.4% for the lowest-priced fifth versus 25.1% for the highest. Like for like (same line count, value, product line, account and office), a quote at the usual price wins 40.3% and one 10% above it 33.7%.",
       "action": "Before a quote goes out, flag any line priced 10% or more above that part's usual price and ask for a reason."
     },
     {
       "id": "H2",
-      "headline": "Deeper discounts win more, but it is the same lever as same-part price.",
-      "narrative": "Lines sold 10%+ below list win 46.9%; lines 10%+ above list win 24.6%, and the gap holds outside Compressors (49.2% vs 26.5%). Only 23.4% of lines carry a list price, and where they do, discount to list and premium to the same-part median move together (Spearman rho 0.95). Put both in one model and the list discount keeps its effect (odds ratio 0.76) while the same-part premium adds nothing more (p = 0.40).",
-      "action": "Use the same-part price check as the discount guide, and quote against list price only where one exists."
+      "headline": "Deeper discounts win more (46.9% vs 24.6%), but it is the same price lever as H1.",
+      "narrative": "Lines sold 10%+ below list are ordered 46.9% of the time; lines 10%+ above list 24.6%, and the gap holds outside Compressors (49.2% vs 26.5%). Only 23.4% of lines have a list price at all. Where it exists, discount to list and price against the part's usual price move together almost perfectly, so the data cannot say which one customers react to. Treat them as one price lever.",
+      "action": "Where a part has a list price, check the discount to list; where it has none, use the part's usual price. It is the same check as H1."
     },
     {
       "id": "H3",
-      "headline": "Speed wins: answered in 0–3 days, 42.7%; after 11–30 days, 22.2%.",
-      "narrative": "Requests answered within 0–3 days win 42.7%; those that take 11–30 days win 22.2% (p < 0.0001). Each extra day lowers the odds of winning (odds ratio 0.925 per day) even with price, size, product line and account held fixed: the model predicts 42.5% for a 2-day answer and 26.0% for a 12-day answer. Only 44.8% of decided quotes record a request date, and the 2025-09-12 migration batch is left out because its dates are not real.",
-      "action": "Set a 3-day target for every quote request and review anything still open after 3 days each morning."
+      "headline": "Speed wins: answered in 0–3 days, 42.7% won; after 11–30 days, 22.2%.",
+      "narrative": "Quotes created within 0–3 days of the customer's request win 42.7%; those taking 11–30 days win 22.2%. It holds in every product line and like for like: with price, size, product line and account the same, a 2-day answer wins 42.5% and a 12-day answer 26.0%, about 1.6 points per extra day. Only 5,662 of 13,262 decided quotes have a request date, and the 2025-09-12 migration batch is left out because its dates are not real.",
+      "action": "Target: every quote out within 3 days of the request. Each morning, list open requests older than 3 days; anything older than 6 days goes to the office manager."
     },
     {
       "id": "H4",
-      "headline": "Confirmed for a short list: 10 accounts win far less than expected.",
-      "narrative": "Across 214 accounts with 20+ decided quotes, win rates range from 3.2% to 67.7%. Part of that spread is price, product mix and account tier, but not all of it: 10 accounts still win significantly less than the model expects, 16.6% actual against 36.9% expected, across 434 decided quotes. That fits customers who use us as a price check before buying elsewhere, but the data cannot prove the motive.",
-      "action": "Review the below-expectation accounts with their key account manager before quoting them again."
+      "headline": "10 accounts in 7 customer groups win far less than similar quotes usually do (16.6% vs 36.9%).",
+      "narrative": "Across 214 accounts with 20+ decided quotes, win rates run from 3.2% to 67.7%. Most of that spread is price and product mix, but not all: 10 accounts still win far less than similar quotes usually do (16.6% vs 36.9%, 434 quotes). The largest is Halvard Maritime Group (4 accounts, 189 quotes, 19.6% won vs 38.5% expected). About 1 of the 214 accounts would be flagged by chance.",
+      "action": "This month, go through the 7 customer groups with their key account managers, starting with Halvard Maritime Group: are we a price check for them, and should we keep quoting at full effort?"
     },
     {
       "id": "H5",
-      "headline": "Myth: easy-to-copy wear parts win as often as proprietary parts.",
-      "narrative": "The five weakest part families are all Compressor parts (26.8% vs 35.8% for the rest), which makes some categories look uncompetitive. Outside Compressors the pattern disappears: copyable wear parts win 36.1% and proprietary parts 34.7%, and every non-compressor family sits between 33.2% and 38.4%. With price and product line controlled, neither tier differs from the middle tier (p = 0.46 and p = 0.15).",
-      "action": "Stop treating wear parts as a lost cause; put the effort into the Compressor line, where the real gap is."
+      "headline": "Real gap, wrong cause: the weakest part families are all Compressor parts; outside Compressors, copyable parts win slightly more (36.1% vs 34.7%).",
+      "narrative": "The five lowest-winning part families all belong to the Compressor line and are ordered 26.8% of the time against 35.8% for the rest, which looks like proof that some categories are uncompetitive. Outside Compressors the pattern disappears: easy-to-copy wear parts win 36.1% and proprietary parts 34.7%, and every other family sits between 33.2% and 38.4%. The gap is real, but it belongs to the product line, not to how easy a part is to copy.",
+      "action": "Stop treating wear parts as a lost cause; put the effort into the Compressor line (H11) where the real gap is."
     },
     {
       "id": "H6",
-      "headline": "More lines, lower odds: 1 line wins 43.9%, 11+ lines 32.1%.",
-      "narrative": "Single-line quotes win 43.9%; quotes with 11 or more part lines win 32.1% (p < 0.0001). This survives the controls: each doubling of part lines lowers the odds of winning (odds ratio 0.88) with value, price, product line and account held fixed. The model predicts 45.2% for a 1-line quote and 34.5% for a 13-line quote.",
-      "action": "Give every quote with 11+ part lines a named owner and a scheduled follow-up call."
+      "headline": "More lines, lower odds: 1-line quotes win 43.9%, 11+ lines 32.1%.",
+      "narrative": "Single-line quotes win 43.9%; quotes with 11 or more part lines win 32.1%. Unlike quote value, this holds like for like: with the same value, price, product line and account, each doubling of part lines costs about 3.0 points, from 45.2% for a 1-line quote to 34.5% for a 13-line quote.",
+      "action": "Quotes with 11+ part lines get a named owner and a follow-up call within a week. Run it as a one-office trial for a quarter and compare."
     },
     {
       "id": "H7",
-      "headline": "Confounded: every ship with 3 equipment types carries an air compressor.",
-      "narrative": "Quotes for ships with three MacGregor equipment types win 33.9% against 42.2% for two-type ships, which looks like a coverage penalty. But 100% of three-type ships carry an air compressor, so their quotes are mostly Compressor quotes, the weakest product line. Outside Compressors the gap shrinks to 3.2 pp and is not significant (p = 0.061).",
-      "action": "Do not bundle extra equipment into a quote to 'cover the ship'; nothing in the data says it helps."
+      "headline": "Cannot test: we only see MacGregor equipment on each ship, and the apparent gap is the Compressor line again.",
+      "narrative": "Quotes for ships with three MacGregor equipment types win 33.9% against 42.2% for two-type ships. But 100% of three-type ships carry an air compressor, so they attract the weak Compressor line; outside Compressors the gap shrinks to 3.2 points and could be chance. More importantly, the belief is about what we offer, and the export only records what is installed, so it cannot be tested either way.",
+      "action": "No change to how you quote. When customers ask for items we don't supply, note it on the quote so the next audit can test this."
     },
     {
       "id": "H8",
-      "headline": "Size illusion: euro value has no effect once line count is known.",
-      "narrative": "The largest fifth of quotes wins 34.9% against 44.5% for the smallest, so big quotes look hard to win. But big quotes are big because they have more lines (Spearman rho 0.75). Hold line count, price, product line and account fixed and value stops mattering (odds ratio 1.01 per doubling, p = 0.62): the model predicts 39.8% for a €572 quote and 40.6% for a €23,289 quote.",
-      "action": "Never discount a quote just because it is large; manage it by its line count and its price premium."
+      "headline": "Big quotes do win less (34.9% vs 44.5%), but because they have more lines, not because of the euros.",
+      "narrative": "The largest fifth of quotes wins 34.9% against 44.5% for the smallest, so big quotes look harder to win. But big quotes almost always have many lines. Like for like (same line count, price, product line and account), value makes no difference: 39.8% for a €572 quote and 40.6% for a €23,289 quote.",
+      "action": "Do not discount a quote because it is large; manage it by its number of lines (H6) and its price premium (H1)."
     },
     {
       "id": "H9",
-      "headline": "Relationships matter: Priority accounts win 53.4%, unclassified 33.6%.",
-      "narrative": "Priority (A) accounts win 53.4% of decided quotes and unclassified customers 33.6%; customers with 11+ earlier wins convert 43.8% against 34.5% for first-time buyers. Part of the tier gap is our own pricing: unclassified customers are quoted at 1.038× the same-part median, A accounts at 0.991×. With price and mix held as observed, the model still predicts 51.6% for Priority and 35.5% for unclassified accounts.",
-      "action": "Protect Priority accounts, and quote unclassified customers at the same-part benchmark, not above it."
+      "headline": "Customers who already buy from us win more: 43.8% with 11+ earlier wins vs 34.5% for first-time buyers.",
+      "narrative": "Customers with 11 or more earlier wins convert 43.8% of quotes; first-time buyers convert 34.5%. Priority (A) accounts win 53.4%, unclassified customers 33.6%. Part of the gap is price: unclassified customers are quoted 3.8% above the part's usual price, Priority accounts 0.9% below it. Like for like (same price, size, product line and office), the history still matters: 33.7% for a first-time buyer vs 42.4% for a customer with 31 earlier wins.",
+      "action": "Quote unclassified customers at the part's usual price, not above it: today they are quoted 3.8% above it on average, Priority accounts 0.9% below."
     },
     {
       "id": "H10",
-      "headline": "Cannot test: the export has no salesperson ID.",
-      "narrative": "Without a salesperson field, individual performance cannot be measured. The closest proxy, 16 sales groups, ranges from 29.8% to 43.7%, but adding the group to a model that already holds price, size, product line, account and office does not improve it (p = 0.28), and the group changes between lines on 71% of quotes. Key account manager groups do differ (p = 0.003), but a KAM owns a set of customers, so that mixes the person with the accounts.",
-      "action": "Add the quote owner to the SAP and Salesforce export before judging anyone's performance."
+      "headline": "Cannot test: there is no salesperson field, and team differences disappear once price, product and account are compared like for like.",
+      "narrative": "There is no salesperson field in the data. The closest proxy, the 16 sales teams, ranges from 29.8% to 43.7%, but like for like (same price, size, product line, account and office) the lowest and highest teams come out at 35.5% and 43.2%, and the team adds nothing beyond the office (p = 0.28). The team also changes between lines on 71% of quotes. Key account managers do differ, but that reflects the customers each KAM owns, not how they quote.",
+      "action": "Do not use team or KAM win rates from this report in performance reviews. Ask Sales Ops to add the quote owner to the export."
     },
     {
       "id": "H11",
-      "headline": "Confirmed: Compressors win 31.7% of quotes against 42.7% elsewhere.",
-      "narrative": "GSD Compressors wins 31.7% of decided quotes against 42.7% for all other product lines, and 26.8% vs 35.8% at line level. It is not a pricing artefact: compressor parts are quoted at 1.004× the same-part median, the same as other parts at 1.006×. With every control in place, the model predicts 31.8% if every quote were a Compressor quote and 42.5% if every quote were standard spare parts (p < 0.0001).",
-      "action": "Run a dedicated compressor review (competitor prices, lead times, customer list) instead of generic price cuts."
+      "headline": "Confirmed: Compressor quotes win 31.7% vs 42.7% elsewhere, lower in all eight offices, but barely in M08 (37.7% vs 39.5%).",
+      "narrative": "GSD Compressors wins 31.7% of decided quotes against 42.7% for all other product lines (26.8% vs 35.8% counted per part line). It is not a pricing issue: compressor parts are quoted 0.4% above the part's usual price, much like other parts (0.6% above). Like for like (same price, size, account and office), a compressor quote wins 31.8% against 42.5% for a standard spare-parts quote. The gap shows up in every office, though it nearly closes in M08 (37.7% vs 39.5%).",
+      "action": "Do not cut compressor prices across the board. Send last quarter's lost compressor quotes to the Compressor product line manager, and ask office M08, where the gap is smallest, what it does differently."
     },
     {
       "id": "H12",
-      "headline": "Risks add up: 52.1% with none of the three, 28.6% with all three.",
-      "narrative": "Quotes that are fast, fairly priced and simple win 52.1%; quotes that are slow, above the same-part price and complex win 28.6%. The three risks add up rather than amplify each other (interaction test p = 0.76), so fixing any one of them helps on its own. With product line and account held as observed, the model predicts 50.8% with no risk factor and 27.5% with all three.",
-      "action": "Check every quote for speed, price and line count before it goes out; two or more risks means a manager review."
+      "headline": "Risks add up: 46.5% with none of the three, 19.7% with all three; 13.7% of quotes carry two or more.",
+      "narrative": "Quotes sent within 3 days, at the part's usual price and with up to 10 part lines win 46.5%; quotes that are late, have a line 10% or more above its usual price and have 11+ lines win 19.7%. Each risk costs about the same whether or not the others are present, so fixing any one of them helps on its own. Like for like (same product line, account and office): 46.5% with no risk and 21.2% with all three. 13.7% of quotes carry two or more risks.",
+      "action": "A quote that is late (over 3 days), has a line 10%+ above its usual price, or has 11+ part lines gets a second look; two of the three means the office manager signs it off."
     },
     {
       "id": "H13",
-      "headline": "Myth: packaging does not matter outside Compressors.",
-      "narrative": "Win rates across the four service packages run from 31.7% to 43.2%, which makes packaging look important. The whole spread comes from Compressors: Spare Parts, Spare Parts Express and Service Package win within 0.7 pp of each other (p = 0.85).",
-      "action": "Let the customer choose the package; it is not a win-rate lever outside Compressors."
+      "headline": "Only the Compressor package wins less; the other three win the same (42.5%–43.2%).",
+      "narrative": "Across all four packages, win rates range from 31.7% (Compressors) to 43.2%, which makes packaging look important. The whole spread comes from Compressors (H11). Spare Parts, Spare Parts Express and Service Package all win between 42.5% and 43.2%, a difference that could easily be chance (p = 0.85).",
+      "action": "Keep offering whichever package the customer asks for; changing the package will not change the win rate. Compressors are handled under H11."
     },
     {
       "id": "H14",
-      "headline": "Cannot test: the stock file was taken after the quotes closed.",
-      "narrative": "Lines for parts in stock today win 34.7%; parts missing from the stock table win 32.3%. The stock file is a single snapshot from 2026-11-15, after every one of these quotes was decided, so it cannot show whether the part was on the shelf when we quoted. Treat the 2.5 pp gap as a reason to keep stock history, not as proof.",
-      "action": "Keep a monthly stock history per part and office so the next analysis can test this belief."
+      "headline": "Cannot test: stocked parts win 34.7% vs 32.3%, but the stock file shows stock today, not on the day we quoted.",
+      "narrative": "Lines for parts in stock today win 34.7%; parts not in the stock table win 32.3%, a 2.5 points gap. The stock file is one snapshot from 2026-11-15, after all these quotes were decided, so it cannot show whether the part was on the shelf when we quoted. Treat the gap as a reason to collect stock history, not as proof.",
+      "action": "Ask Sales Ops for a monthly stock snapshot per part and office. Nothing changes in quoting yet."
     },
     {
       "id": "H15",
-      "headline": "Cannot test: the export holds no quoted lead time.",
-      "narrative": "Without a promised delivery date, this belief cannot be tested. The proxies are weak: 'Delivery time or location' is the loss reason on 9.0% of Closed Lost quotes, and SAP code Y2 'Delivery time too long' appears on 13.4% of lost part lines. The Express package wins 43.2% against 42.5% for standard spare parts (p = 0.56), which does not suggest delivery speed decides many deals.",
-      "action": "Add the promised delivery date to every quote."
+      "headline": "Cannot test: no lead-time data. Delivery is the stated reason on 9.0% of lost quotes.",
+      "narrative": "The export has no quoted lead time, so this belief cannot be tested. The available proxies are weak: 'Delivery time or location' is the Salesforce loss reason on 9.0% of Closed Lost quotes, and SAP code Y2 'Delivery time too long' sits on 13.4% of lost part lines. The express product line wins 43.2% against 42.5% for standard spare parts, which does not suggest delivery speed decides many deals.",
+      "action": "From Monday, write the promised delivery date on every quote, and ask Sales Ops to include it in the export."
     },
     {
       "id": "H16",
-      "headline": "Confirmed: 1,411 closed quotes never reached a buying decision.",
-      "narrative": "1,411 closed quotes (15.1% of closed non-won quotes) are Inactive, closed follow-ups or Cancelled: the customer never decided. Inside Closed Lost, 16.0% simply expired and 6.7% were budget quotes, 22.7% together, and 49.6% carry no usable reason. Counting abandoned quotes as losses would understate the win rate: 36.4% instead of 40.2%.",
-      "action": "Make the loss reason mandatory, and close stale follow-ups as 'No decision' rather than 'Lost'."
+      "headline": "Partly confirmed: 1,411 quotes ended with no decision and are not counted as losses here; half of Closed Lost have no reason, so the rest cannot be judged.",
+      "narrative": "1,411 closed quotes (15.1% of closed non-won quotes) are Inactive, closed follow-ups or Cancelled: no purchase decision was made. Inside Closed Lost, 16.0% simply expired and 6.7% were budget quotes, together 22.7%, and 49.6% have no usable reason. Counting abandoned quotes as losses would drop the win rate from 40.2% to 36.4%.",
+      "action": "Make the loss reason mandatory when closing a quote as Closed Lost, and close stale follow-ups as 'Inactive', not 'Closed Lost'."
     }
   ]
 }

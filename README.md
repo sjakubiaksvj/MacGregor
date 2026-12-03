@@ -1,7 +1,7 @@
 # Why do we win or lose quotes?
 
 The sales organisation listed 16 beliefs about why quotes are lost. This project tests each of them against the quote export and
-says which hold up, which are myths and which this data cannot answer.
+says which hold up, which show a real gap with the wrong explanation, and which this data cannot answer.
 
 **The result is one file: [`MacGregor-Quote-Audit.html`](MacGregor-Quote-Audit.html).** Double-click it. It works offline
 (no server, no network, fonts and data inlined) in any current browser on Windows and macOS. It is aimed at a regional sales manager reading
@@ -11,36 +11,39 @@ alone. Analysts get the long form in [`outputs/CORRELATIONS_BRIEF.md`](outputs/C
 
 ## The answer in one paragraph
 
-We win **40.2%** of 13,262 decided quotes. **9** beliefs hold up, **4** are myths once product line and line count are
-taken into account, and **3** cannot be tested with this export. The two levers a sales manager controls are:
+We win **40.2%** of 13,262 decided quotes (33.8% counted per part line). Of the 16 beliefs, **8** are confirmed, **1** is partly
+confirmed, **3** show a real gap with the wrong explanation (H5, H8, H13), and **4** cannot be tested with this export
+(H7, H10, H14, H15). The clearest patterns:
 
-- **Price against the same part.** The lowest-priced fifth of lines wins 44.4%; the highest-priced fifth wins 25.1%.
+- **Price against the part's usual price.** Like for like, a quote at the usual price wins 40.3%; the same quote 10% above it wins 33.7%.
 - **Speed.** Quotes answered in 0–3 days win 42.7%; quotes answered after 11–30 days win 22.2%.
+- **Line count.** 1-line quotes win 43.9%; quotes with 11+ part lines win 32.1%.
+- **The Compressor product line.** It wins 31.7% against 42.7% elsewhere, lower in all eight offices (barely in M08), at the
+  same relative price. Two of the three "wrong cause" beliefs are this compressor effect under another name.
 
-The biggest single problem is the **Compressor product line**. It wins 31.7% against 42.7% elsewhere, in every office, at the
-same relative price. Three of the four myths are that same compressor effect showing up under another name.
+These are patterns in past quotes, not proof that changing one thing changes the result. The Playbook turns them into trials.
 
-| Ref | Belief (as sales wrote it) | Pivot table says | Controlled verdict | Why |
+| Ref | Belief (as sales wrote it) | Pivot table says | Verdict | Why |
 |---|---|---|---|---|
-| H1 | Our price is too high | Looks weak | **Confirmed** | Measured against the *same part's* usual price, it is the strongest lever (44.4% vs 25.1%). |
-| H2 | Our discount is too low | Looks true | **Confirmed** | Deeper discounts win more. It is the same lever as H1; list prices exist for only 25% of part lines. |
-| H3 | We quote too slowly | Looks true | **Confirmed** | 42.7% within 0–3 days vs 22.2% after 11–30 days. Holds after controls. |
-| H4 | Certain customers prefer competitors | Looks true | **Confirmed** | 10 accounts win far below what their price and mix predict (434 quotes). |
-| H5 | Some part categories are uncompetitive | Looks true | **Myth** | The five worst part families are all compressor parts. Outside Compressors, copyable parts win as often as proprietary ones. |
-| H6 | Complex quotes are harder to win | Looks true | **Confirmed** | 1 line wins 43.9%, 11+ lines win 32.1%. Holds after controls. |
-| H7 | We don't offer enough of the portfolio | Looks true | **Myth** | Every ship with 3 equipment types carries an air compressor. The gap disappears outside Compressors. |
-| H8 | Large quotes win less | Looks true | **Myth** | A size illusion: big quotes have many lines. With line count held, euro value has no effect (p = 0.62). |
-| H9 | Existing relationships increase win rate | Looks true | **Confirmed** | Priority accounts win 53.4%, unclassified 33.6%. Prior wins add to that. |
-| H10 | Some salespeople perform differently | Looks true | **Cannot test** | No salesperson ID in the export. Sales groups add nothing beyond office (p = 0.28). |
-| H11 | We are uncompetitive on certain products | Looks true | **Confirmed** | Compressors: 31.7% vs 42.7%, the same after price, size, account and office are controlled. |
-| H12 | Combinations of factors drive losses | Looks true | **Confirmed** | 52.1% with none of slow / over-priced / complex, 28.6% with all three. The risks add up but do not multiply (interaction p = 0.76). |
-| H13 | Service package type changes the outcome | Looks true | **Myth** | Outside Compressors the three packages win within 0.7 pp of each other (p = 0.85). |
-| H14 | Bought-in items lose more than stocked items | Looks true | **Cannot test** | The only stock file was taken after every quote closed, so it cannot explain the outcomes. |
+| H1 | Our price is too high | Looks weak | **Confirmed** | Measured against the part's usual price it is clear: 44.4% for the lowest-priced fifth of lines vs 25.1% for the highest. |
+| H2 | Our discount is too low | Looks true | **Confirmed** | Deeper discounts win more. It is the same lever as H1; list prices exist for only about a quarter of part lines. |
+| H3 | We quote too slowly | Looks true | **Confirmed** | 42.7% within 0–3 days vs 22.2% after 11–30 days; like for like about 1.6 points per extra day. |
+| H4 | Certain customers prefer competitors | Looks true | **Confirmed** | 10 accounts in 7 customer groups win far less than similar quotes usually do (16.6% vs 36.9%); about 1 would be flagged by chance. |
+| H5 | Some part categories are uncompetitive | Looks true | **Real gap, wrong cause** | The five worst part families are all compressor parts. Outside Compressors, copyable parts win as often as proprietary ones. |
+| H6 | Complex quotes are harder to win | Looks true | **Confirmed** | 1 line wins 43.9%, 11+ lines win 32.1%; holds like for like. |
+| H7 | We don't offer enough of the portfolio | Looks true | **Cannot test** | The export only shows MacGregor equipment on each ship, not what we offer; the apparent gap is the Compressor line again. |
+| H8 | Large quotes win less | Looks true | **Real gap, wrong cause** | Big quotes win less (34.9% vs 44.5%) because they have more lines; with line count equal, euro value makes no difference. |
+| H9 | Existing relationships increase win rate | Looks true | **Confirmed** | 43.8% with 11+ earlier wins vs 34.5% for first-time buyers; holds like for like. |
+| H10 | Some salespeople perform differently | Looks true | **Cannot test** | No salesperson field; team differences disappear like for like (p = 0.28). |
+| H11 | We are uncompetitive on certain products | Looks true | **Confirmed** | Compressors: 31.7% vs 42.7%, lower in all eight offices, not explained by price. |
+| H12 | Combinations of factors drive losses | Looks true | **Confirmed** | 46.5% with none of late / 10%+ above usual price / 11+ lines, 19.7% with all three. The risks add up; they do not multiply. |
+| H13 | Service package type changes the outcome | Looks true | **Real gap, wrong cause** | Only Compressors win less; the other three packages win 42.5–43.2% (could be chance, p = 0.85). |
+| H14 | Bought-in items lose more than stocked items | Looks true | **Cannot test** | The only stock file shows stock today, not on the day we quoted. |
 | H15 | Long delivery times lose quotes | Cannot test | **Cannot test** | The export has no quoted lead time. The proxies are reported but do not decide the question. |
-| H16 | Many "lost" quotes are abandoned projects | Looks true | **Confirmed** | 1,411 closed quotes never reached a decision. 49.6% of Closed Lost quotes have no usable loss reason. |
+| H16 | Many "lost" quotes are abandoned projects | Looks true | **Partly confirmed** | 1,411 quotes ended with no decision and are not counted as losses; 49.6% of Closed Lost have no reason, so the rest cannot be judged. |
 
-The page has a switch at the top: **Sales Intuition (Raw View) ↔ Controlled Statistical Reality**. It turns the whole report
-between "what a pivot table shows" and "what survives controls". H5, H7, H8 and H13 change verdict when you flip it.
+The page has a switch at the top: **Simple pivot ↔ Like-for-like comparison**. It turns the whole report between "what a
+pivot table shows" and "what holds when similar quotes are compared". H5, H8 and H13 change verdict when you flip it.
 
 ## Run it
 
@@ -122,15 +125,18 @@ mappings/*.json ─┘  fan-out + 6 traps     clean_part_lines  (69,024 rows, on
   (Inactive, closed Quote Follow-up, Cancelled) and open quotes are not counted as losses. H16 shows what changes if they were.
 - **Two grains, never one flat table.** Quote-level beliefs (speed, size, account, package) use `clean_quotes`. Part-level
   beliefs (price, discount, part family, stock) use `clean_part_lines`, where a line is won if it has a sales order.
-- **Raw view vs controlled view.** The raw view is the pivot table a sales manager would build. The controlled view asks
-  whether the effect survives once product line, account tier, office, price premium, line count and value are held. The main
+- **Simple pivot vs like-for-like comparison.** The pivot is the table a sales manager would build. The like-for-like view asks
+  whether the effect survives once product line, account tier, office, price premium, line count and value are held equal. The main
   model is a quote-level logistic regression. Line-level models use standard errors clustered by quote. Groups of terms are
   tested with likelihood-ratio tests.
-- **Readable controlled numbers.** Odds ratios are hard to read, so controlled comparisons are shown as model-adjusted win
-  rates (g-computation). Example: "if every quote were a Compressor quote, the model predicts 31.8%; as Spare Parts, 42.5%."
-- **Verdict rule.** A belief is *Confirmed* when the controlled effect points the way sales expect and is significant. It is a
-  *Myth / Confounded* when the raw gap disappears or reverses under controls. It is *Cannot test* when the needed field does not
-  exist or would be read with look-ahead bias. The procedure for adding a belief is in
+- **Readable like-for-like numbers.** Odds ratios are hard to read, so like-for-like comparisons are shown as estimated win
+  rates (g-computation, averaged over every decided quote in the model). Each side still shows the real size of its group. Example: "if every quote were a Compressor quote, the model predicts 31.8%; as Spare Parts, 42.5%."
+- **One verdict rule** (`judge()` in `src/evaluate_hypotheses.py`, p < 0.05 throughout). *Confirmed*: the like-for-like effect
+  points the way sales expect and p < 0.05. *Real gap, wrong cause*: the pivot shows the gap (p < 0.05) but it does not survive
+  the like-for-like comparison. *Not supported*: not even the pivot shows it (no belief lands here). *Cannot test*: the needed
+  field does not exist, or the only data was recorded after the fact. *Partly confirmed* (H16 only): half the belief is
+  measurable and holds, the other half is hidden by blank loss reasons. On the page, p-values read as "Clear pattern" (p < 0.01),
+  "Weak pattern" (0.01–0.05) or "Could be chance"; the exact values are in the analyst section. The procedure for adding a belief is in
   `.claude/skills/hypothesis-protocol/SKILL.md`.
 
 ## The join fan-out and six data traps
@@ -150,7 +156,7 @@ All numbers below are recomputed on every run and shown on the *Data Trust & Hyg
 Two more things the data hides. They are handled in the analysis rather than in cleaning:
 
 - **Stock is a single snapshot** taken after every quote was decided. It is never used as a cause, which is why H14 is *Cannot test*.
-- **The request date is logged on only about 45% of lines**, so speed (H3, H12) is measured on the 5,662 decided quotes that have one.
+- **The request date is logged on only 5,662 of 13,262 decided quotes (42.7%)**, so speed (H3, H12) is measured on those; the 2025-09-12 migration batch is left out.
 
 ## Where AI is used, and why you can trust it
 
@@ -174,6 +180,9 @@ tolerance, stale caches and the shipped copy.
 - **The part taxonomy and the narrative cache were written in-session** by Claude Opus 5.5 inside Claude Code, not through
   API calls. There was no API key on the build machine. Each cache records this in its `generated_by` field.
 - **The `--refresh-ai` code path is implemented but was not run against the live API** in this build.
+- **A Claude Code reviewer agent** (`sales-manager-critic`) read the finished page as a sales manager would. Its findings
+  (jargon, inconsistent verdict thresholds, rounding mismatches between cards and text, causal wording) were checked against
+  the data and fixed.
 - **The repository includes Claude Code configuration** that a reviewer can use or ignore:
   - `CLAUDE.md`: project rules;
   - `.claude/skills/hypothesis-protocol`: how to add a belief;
@@ -193,7 +202,7 @@ tolerance, stale caches and the shipped copy.
   not as a single p < 0.05.
 - **Loss reasons are weak.** 49.6% of Closed Lost quotes have no usable reason, so this report does not lean on them.
 - **The denominator changes the level, not the story.** If abandoned quotes are counted as losses, every rate falls by about
-  4 pp: 36.4% overall, Compressors 28.5%, the other lines 38.4–39.0%. The Compressor gap and every verdict stay the same.
+  4 points: 36.4% overall, Compressors 28.5%, the other lines 38.4–39.0%. The Compressor gap stays.
 - **Synthetic data.** The patterns were planted by whoever generated the dataset. The method transfers to real data; the
   numbers do not.
 
@@ -206,7 +215,8 @@ tolerance, stale caches and the shipped copy.
 
   That would turn H10, H14 and H15 into testable questions.
 - Validate the models over time: fit on 2023–2025, check calibration on 2026.
-- Have a sales manager review the copy before it goes wide (`.claude/agents/sales-manager-critic.md` is a starting point).
+- Have a real sales manager read the page before it goes wide. An AI stand-in (`.claude/agents/sales-manager-critic.md`) already
+  reviewed it once; its punch list drove the plain-language pass, the single verdict rule and the trial-based actions.
 
 ## Repository layout
 
@@ -215,7 +225,8 @@ MacGregor-Quote-Audit.html    the deliverable (built, committed)
 run_pipeline.py               one command: clean → evaluate → test → build
 src/                          Python pipeline (paths, cleaning, AI layer, statistics, grounding, brief)
 mappings/                     committed AI caches: part taxonomy, customer map, narrative copy
-outputs/                      findings.json (feeds the UI), CORRELATIONS_BRIEF.md, data_hygiene.json, narrative_facts.json
+outputs/                      findings.json (feeds the UI), CORRELATIONS_BRIEF.md, data_hygiene.json, narrative_facts.json,
+                              usual_price_by_part.csv (the usual-price list Playbook action 1 asks for)
 ui/                           React + TS + Vite source of the page
 tests/                        pytest: data quality, hypotheses, grounding
 qa/browser_qa.py              headless Chromium check of the built page

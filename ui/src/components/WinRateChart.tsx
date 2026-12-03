@@ -74,7 +74,7 @@ function TooltipBox({ active, payload, chart }: { active?: boolean; payload?: Ar
       <div>
         {chart.unit === "count" ? "Accounts" : chart.unit === "win_rate" || chart.unit === "win_rate_vs_expected" ? "Win rate" : "Share"}:{" "}
         <span className="font-semibold text-ink">{fmt(chart, r.value)}</span>
-        {r.adjusted && <span className="ml-1 text-steel">(model-adjusted)</span>}
+        {r.adjusted && <span className="ml-1 text-steel">(like-for-like estimate)</span>}
       </div>
       {r.expected !== null && (
         <div>
